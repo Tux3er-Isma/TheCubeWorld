@@ -16,6 +16,7 @@
     "@fontsource/poppins": "^5.1.1",
     "@fontsource/staatliches": "^5.1.1",
     "@supabase/supabase-js": "^2.48.1",
-    "astro": "^5.2.5"
+    "astro": "^5.2.5",
+    "nodemailer": "^6.10.0"
   }
 }
