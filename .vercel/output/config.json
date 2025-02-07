@@ -1,0 +1,51 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_astro/(.*)$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/reservation\\.json/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/choose/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubeday/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubedelafont/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubefusion/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/$",
+			"dest": "_render"
+		}
+	]
+}
