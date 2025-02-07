@@ -9,6 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/vercel": "^8.0.6",
+    "@fontsource-variable/antonio": "^5.1.1",
+    "@fontsource/abel": "^5.1.1",
+    "@fontsource/bebas-neue": "^5.1.1",
+    "@fontsource/poppins": "^5.1.1",
+    "@fontsource/staatliches": "^5.1.1",
+    "@supabase/supabase-js": "^2.48.1",
     "astro": "^5.2.5"
   }
 }
