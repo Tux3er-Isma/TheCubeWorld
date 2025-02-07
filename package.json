@@ -17,7 +17,11 @@
     "@fontsource/poppins": "^5.1.1",
     "@fontsource/staatliches": "^5.1.1",
     "@supabase/supabase-js": "^2.48.1",
+    "@types/nodemailer": "^6.4.17",
     "astro": "^5.2.5",
     "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "sass-embedded": "^1.83.4"
   }
 }
