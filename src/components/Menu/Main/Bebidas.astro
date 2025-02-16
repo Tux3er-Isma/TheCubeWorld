@@ -1,7 +1,7 @@
 ---
 // Imports
 // Props
-export const prerender = true
+export const prerender = true;
 const { title } = Astro.props;
 
 // Json
@@ -11,7 +11,7 @@ import data from "../../../data/menu.json";
 import Card from "./Card.astro";
 
 // Img
-import aperitivosImg from "../../../assets/Menu/Icons/aperitivos.png";
+import aperitivosImg from "../../../assets/Menu/Icons/bebidas.png";
 
 let domData: any;
 let dataArr: string[];
@@ -24,12 +24,18 @@ dataArr = Object.keys(domData);
 
 let categoryArr: string[] = []; // Definimos el tipo explícitamente
 Object.keys(domData).map((i) => categoryArr.push(i));
-categoryArr.map((category) =>{
-    console.log(category)
-})
+let priceContainerClass: any;
+categoryArr.map((category) => {
+    console.log(category);
+    if (category == "Vinos") {
+        priceContainerClass = "section__main__price-container--flex";
+    } else {
+        priceContainerClass = "section__main__price-container";
+    }
+});
 ---
 
-<section class="section">
+<section class="section" id="bebidas">
     <header class="section__title-container">
         <img
             src={domImg?.src}
@@ -40,40 +46,71 @@ categoryArr.map((category) =>{
     </header>
     <main class="section__main">
         {
-            categoryArr.map((category) => (
-                <div class="section__main__food-container">
-                    <h1 class="section__main__food-container__title">
-                        {category}
-                    </h1>
-                    <div class="section__main__food-container__card-container">
-                        {domData[category].map((i: any) => (
-                            <Card
-                                section={category}
-                                title={i.name}
-                                description={i.description}
-                                price={i.price}
-                                img={i.img}
-                            />
-                        ))}
+            categoryArr.map((category) => {
+                const priceContainerClass =
+                    category === "Vinos"
+                        ? "section__main__price-container"
+                        : "section__main__price-container--hidden";
+
+                return (
+                    <div class="section__main__food-container">
+                        <h1 class="section__main__food-container__title">
+                            {category}
+                        </h1>
+                        <div class="section__main__food-container__card-container">
+                            {domData[category].map((i: any) => (
+                                <Card
+                                    section={category}
+                                    title={i.name}
+                                    description={i.description}
+                                    price={i.price}
+                                    img={i.img}
+                                />
+                            ))}
+                            {/* Se muestra solo si la categoría es "Vinos" */}
+                            {category === "Vinos" && (
+                                <div class={priceContainerClass}>
+                                    <div class="section__main__price-container__container main__price-container__container--cup">
+                                        <span class="section__main__price-container__container__title">
+                                            Copa:
+                                        </span>
+                                        <span class="section__main__price-container__container__price">
+                                            3.50€
+                                        </span>
+                                    </div>
+                                    <div class="section__main__price-container__container section__main__price-container__container--bottle">
+                                        <span class="section__main__price-container__container__title">
+                                            Botella:
+                                        </span>
+                                        <span class="section__main__price-container__container__price">
+                                            17.50€
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
-                </div>
-            ))
+                );
+            })
         }
     </main>
 </section>
 
 <style lang="scss">
     .section {
-        width: 100%;
+        margin-top: 40px;
+        width: 90%;
 
         &__title-container {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 15px;
+            margin-left: 20px;
+            margin-bottom: 20px;
 
             &__icon {
-                width: 48px;
-                height: 48px;
+                width: 30px;
+                height: 30px;
                 object-fit: cover;
             }
 
@@ -84,6 +121,7 @@ categoryArr.map((category) =>{
         }
 
         &__main {
+            margin-left: 20px;
             width: 98%;
             display: flex;
             flex-wrap: wrap;
@@ -95,6 +133,47 @@ categoryArr.map((category) =>{
                     flex-wrap: wrap;
                     gap: 25px;
                 }
+            }
+
+            &__price-container {
+                background-color: #ba16314b;
+                height: fit-content;
+                border-radius: 30px;
+                padding: 15px;
+
+                &__container {
+
+                    &--bottle{
+                        margin-top: 20px;
+                    }
+
+                    &__title {
+                        font-weight: 500;
+                        font-size: 26px;
+                        font-weight: 700;
+                        font-family: "Poppins", sans-serif;
+                        color: #750202;
+                    }
+
+                    &__price {
+                        font-size: 23.33px;
+                        font-weight: bold;
+                        border-radius: 14px;
+                        height: 38px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        width: fit-content;
+                        padding: 10px;
+                        background-color: #ba1631;
+                        color: #fff;
+                    }
+                }
+            }
+
+            &__price-container--flex {
+                display: none;
+                gap: 25px;
             }
         }
     }
@@ -112,6 +191,7 @@ categoryArr.map((category) =>{
                         column-count: 2;
                         gap: 0px;
                         column-gap: 20px;
+                        width: 100%;
                     }
                 }
             }

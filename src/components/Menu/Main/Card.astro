@@ -1,5 +1,7 @@
 ---
-const { section, title, description, price, img } = Astro.props;
+import { undefined } from "astro:schema";
+
+const { section, title, description, price, img, img2 } = Astro.props;
 
 let imgClass = "card__part__img";
 
@@ -8,7 +10,7 @@ if (img == "") {
 }
 ---
 
-<div class="card" data-card={section}>
+<div class="card dish-card" data-card={section} data-arepa={section + title}>
     <div class="card__part card__part--1">
         <h1 class="card__part__title">{title}</h1>
         <p class="card__part__description">{description}</p>
@@ -17,21 +19,34 @@ if (img == "") {
     <div class="card__part card__part--2">
         <img src={img} alt={title} class={imgClass} />
     </div>
+    {
+        img2 && (
+            <img
+                src={img2}
+                alt="TheCubeWorld"
+                class="card__img"
+                data-img2={`${title}-img2`}
+            />
+        )
+    }
 </div>
 
 <style lang="scss">
     .card {
+        position: relative;
         padding: 15px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         width: fit-content;
-        border: 1px solid #000;
-        border-radius: 46px;
+        border-radius: 16px;
         height: 253px;
         break-inside: avoid;
         background-color: #ffffff;
-        border: 1px solid rgba(62, 31, 31, 0.42);
+        border: 1px solid rgba(43, 43, 43, 0.356);
+        box-shadow: 0 4px 30px rgba(3, 3, 3, 0.2);
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(3px);
 
         &__part {
             height: 100%;
@@ -40,13 +55,12 @@ if (img == "") {
             justify-content: space-evenly;
 
             &__title {
-                width: 200px;
                 font-weight: 500;
                 font-size: 26px;
+                font-weight: 700;
             }
 
             &__description {
-                width: 200px;
                 font-size: 15px;
                 font-weight: 400;
             }
@@ -63,24 +77,34 @@ if (img == "") {
                 width: fit-content;
                 padding: 10px;
                 background-color: #f7bc56;
-                color: aliceblue;
+                color: #fff;
             }
 
             &__img {
                 width: 221px;
                 height: 203px;
                 object-fit: cover;
-                border-radius: 30px;
+                border-radius: 10px;
+
+                &--2 {
+                    &--none {
+                        display: none;
+                    }
+                }
 
                 &--none {
                     display: none;
                 }
             }
         }
+
+        &__img {
+            position: absolute;
+        }
     }
 
     [data-card="Nachos"] {
-        background-color: rgba(210, 255, 201, 0.3);
+        background-color: rgb(210, 255, 201);
 
         .card__part {
             &__price {
@@ -114,7 +138,13 @@ if (img == "") {
     }
 
     [data-card="Salchipapa"] {
-        background-color: #df00002b;
+        /* From https://css.glass */
+        background: rgba(223, 0, 0, 0.24);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        border: 1px solid rgba(223, 0, 0, 0.3);
 
         .card__part {
             &__price {
@@ -215,7 +245,7 @@ if (img == "") {
         }
     }
 
-    [data-card=""] {
+    [data-card=" "] {
         background-color: #fff;
 
         .card__part {
@@ -227,13 +257,13 @@ if (img == "") {
     }
 
     [data-card="Creps y Gofres"] {
-        background-color: #e39e7e;
+        background-color: #c519445b;
         height: fit-content;
 
         .card__part {
             &__price {
-                background-color: #ebbfa6;
-                color: #7a5400;
+                background-color: #ffb1be;
+                color: #801538;
             }
         }
     }
@@ -262,10 +292,214 @@ if (img == "") {
         }
     }
 
+    [data-card="Vinos"] {
+        background-color: #ffd2d2;
+        height: 100px;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 0px;
+
+        .card__part {
+            &__title {
+                width: 160px;
+            }
+
+            &__price {
+                display: none;
+            }
+
+            &__img {
+                display: none;
+            }
+        }
+    }
+
+    [data-card="Cervezas"] {
+        background-color: #d068007c;
+        height: fit-content;
+
+        .card__part {
+            &__price {
+                background-color: #b96c28;
+                color: #ffd5a5;
+            }
+        }
+    }
+
+    [data-card="Zumo"] {
+        background-color: #d037007a;
+        height: fit-content;
+
+        .card__part {
+            &__price {
+                background-color: #b96c28;
+                color: #ffd5a5;
+            }
+        }
+    }
+
+    [data-card="Papelon con Limon"] {
+        background-color: #ffdc697a;
+        height: fit-content;
+
+        .card__part {
+            &__price {
+                background-color: #ffd050;
+                color: #262626;
+            }
+        }
+    }
+
+    [data-card="Cocteleria"] {
+        background-color: #a0d1ff;
+        height: fit-content;
+
+        .card__part {
+            &__price {
+                background-color: #5293d0;
+                color: #ffffff;
+            }
+
+            &--2 {
+                display: none;
+            }
+        }
+    }
+
+    [data-arepa=" Bomba Carnívora"] {
+        // margin-right: 20px;
+        width: 1058px;
+        background-color: #ffd6b1;
+        border: 3px solid #3e1f1f28;
+
+        .card__part {
+            &__title {
+                color: #ff6200;
+            }
+
+            &__price {
+                color: #773506;
+                background-color: #fd904d;
+            }
+        }
+    }
+
+    [data-arepa=" Bomba Pelirroja"] {
+        // margin-right: 20px;
+        width: 1058px;
+        background-color: #ffd9c5;
+        border: 3px solid #3e1f1f28;
+
+        .card__part {
+            &__title {
+                color: #ff4400;
+            }
+
+            &__price {
+                color: #6a3304;
+                background-color: #ff8060;
+            }
+        }
+    }
+
+    [data-arepa=" Piolín"] {
+    }
+
+    [data-arepa=" Caballero"] {
+        background-color: #ebebeb;
+    }
+
+    [data-arepa=" Silvestre"] {
+        background-color: #ebebeb;
+    }
+
+    [data-arepa=" A Contracorriente"] {
+        background-color: #ebebeb;
+    }
+
+    [data-arepa=" Mexicana"] {
+        background-color: #ebebeb;
+    }
+
+    [data-arepa=" Pabellón"] {
+        background-color: #ebebeb;
+        position: relative;
+        z-index: -2;
+    }
+
+    [data-arepa=" Platanera"] {
+    }
+
+    [data-arepa=" Mery Veggie"] {
+        position: relative;
+        z-index: -2;
+    }
+
+    [data-arepa=" Napolitana"] {
+        z-index: -2;
+    }
+
+    [data-arepa=" Caballero"] {
+        z-index: -2;
+    }
+
+    [data-arepa=" Bomba de Pollo"] {
+        z-index: -2;
+    }
+
+    [data-img2="Arepa Reina-img2"] {
+        width: 100px;
+        transform: rotate(-45deg);
+        position: absolute;
+        top: -50px;
+        left: -50px;
+    }
+
+    [data-img2="Reina Pepiada-img2"] {
+        width: 100px;
+        position: absolute;
+        right: 0px;
+        transform: rotate(45deg) translateY(-60px);
+    }
+
+    [data-img2="Rey-img2"] {
+        width: 70px;
+        position: absolute;
+        z-index: 10;
+        right: 10px;
+        transform: rotate(30deg) translateY(-70px);
+    }
+
+    [data-img2="Silvestre-img2"] {
+        width: 150px;
+        right: -10px;
+        top: -50px;
+    }
+
+    [data-img2="Piolín-img2"] {
+        width: 200px;
+        left: -60px;
+        z-index: -1;
+        top: -150px;
+    }
+
+    [data-img2="Platanera-img2"] {
+        width: 150px;
+        right: -70px;
+        bottom: -7px;
+    }
+
+    [data-img2="Carnívora-img2"] {
+        width: 150px;
+        bottom: -90px;
+        z-index: -1;
+        transform: rotate(64deg) translateY(-30px);
+    }
+
     @media only screen and (max-width: 480px) {
         .card {
             margin-bottom: 20px;
-            width: 180px;
+            width: 170px;
             height: fit-content;
             flex-direction: column;
             align-items: flex-start;
@@ -303,6 +537,159 @@ if (img == "") {
                     margin-top: 20px;
                     width: 160px;
                     height: 100px;
+                }
+            }
+        }
+
+        [data-card="Tequeños"] {
+            width: 90vw;
+            flex-direction: row;
+
+            .card__part {
+                width: fit-content;
+
+                &__img {
+                    height: 100%;
+                }
+            }
+        }
+
+        [data-card="Platano frito"] {
+            width: 90vw;
+            flex-direction: row;
+
+            .card__part {
+                width: fit-content;
+
+                &__img {
+                    height: 100%;
+                }
+            }
+        }
+
+        [data-card="Mini Arepas Gourmet"] {
+            width: 90vw;
+
+            .card__part {
+                width: 100%;
+
+                &__title {
+                    width: 100%;
+                }
+
+                &__description {
+                    width: 100%;
+                }
+            }
+        }
+
+        [data-card="Platanitos"] {
+            width: 90vw;
+            flex-direction: row;
+
+            .card__part {
+                width: fit-content;
+
+                &__img {
+                    height: 100%;
+                }
+            }
+        }
+
+        [data-card="Sopas"] {
+            width: 90vw;
+
+            .card__part {
+                width: 100%;
+
+                &__title {
+                    width: 100%;
+                }
+
+                &__description {
+                    width: 100%;
+                }
+            }
+        }
+
+        [data-card="Yuka frita"] {
+            width: 90vw;
+            flex-direction: row;
+
+            .card__part {
+                width: fit-content;
+
+                &__img {
+                    height: 100%;
+                }
+            }
+        }
+
+        [data-card="Refresco"] {
+            width: 90vw;
+
+            .card__part {
+                width: fit-content;
+
+                &__title {
+                    width: 100%;
+                }
+            }
+        }
+
+        [data-card="Papelon con Limon"] {
+            width: 90vw;
+
+            .card__part {
+                width: fit-content;
+
+                &__title {
+                    width: 100%;
+                }
+            }
+        }
+
+        [data-arepa=" Bomba Carnívora"] {
+            // margin-right: 20px;
+            width: 90vw;
+            background-color: #ffd6b1;
+            border: 3px solid #3e1f1f28;
+            column-span: all;
+            flex-direction: row;
+            height: 290px;
+            padding-bottom: 20px;
+            position: relative;
+
+            .card__part {
+                width: 180px;
+                min-height: 250px;
+                margin-bottom: 10px;
+
+                &--1 {
+                }
+
+                &__title {
+                    color: #ff6200;
+                }
+
+                &__description {
+                    z-index: 2;
+                }
+
+                &__price {
+                    color: #773506;
+                    background-color: #fd904d;
+                }
+
+                &__img {
+                    border-radius: 0px 0px 0px 14px;
+                    height: 240px;
+                    width: 220px;
+                    transform: rotateY(180deg);
+                    position: absolute;
+                    right: 0px;
+                    bottom: 0px;
+                    z-index: 1;
                 }
             }
         }

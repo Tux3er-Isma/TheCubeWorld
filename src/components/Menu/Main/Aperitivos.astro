@@ -28,7 +28,7 @@ categoryArr.map((category) =>{
 })
 ---
 
-<section class="section">
+<section class="section" id="aperitivos">
     <header class="section__title-container">
         <img
             src={domImg?.src}
@@ -63,9 +63,10 @@ categoryArr.map((category) =>{
 
 <style lang="scss">
     .section {
-        width: 100%;
+        width: 90%;
 
         &__title-container {
+            margin-left: 20px;
             display: flex;
             align-items: center;
             gap: 25px;
@@ -87,12 +88,23 @@ categoryArr.map((category) =>{
             display: flex;
             flex-wrap: wrap;
             gap: 25px;
+            // margin-left: 20px;
 
             &__food-container {
+                width: 100%;
+
+                &__title{
+                    display: inline-block;
+                    width: fit-content;
+                    font-family: 'Staatliches', sans-serif;
+                    font-size: 40px;
+                    color: #603B2A;
+                    margin-top: 20px;
+                    margin-bottom: 10px;
+                }
                 &__card-container {
+                    width: 100%;
                     display: flex;
-                    flex-wrap: wrap;
-                    gap: 25px;
                 }
             }
         }
@@ -101,15 +113,12 @@ categoryArr.map((category) =>{
     @media only screen and (max-width: 480px) {
         .section {
             &__main {
-                // display: block;
-                // column-count: 2;
-                // gap: 0px;
+                margin-left: 20px;
 
                 &__food-container {
                     &__card-container {
                         display: block;
                         column-count: 2;
-                        gap: 0px;
                         column-gap: 20px;
                     }
                 }

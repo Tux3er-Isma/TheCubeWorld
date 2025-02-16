@@ -1,0 +1,173 @@
+---
+
+---
+
+<div class="search-bar">
+    <h1 class="search-bar__title">¿QUÉ TE <br />APETECE COMER?</h1>
+    <div class="search-bar__inpt-container">
+        <i class="fa-solid fa-magnifying-glass search-bar__inpt-container__icon"></i>
+        <input
+            type="text"
+            placeholder="Búsca comida (sabrosa) aquí..."
+            class="search-bar__inpt-container__inpt"
+        />
+    </div>
+</div>
+
+<style lang="scss">
+    .search-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin-top: 20px;
+        background-color: #fff;
+        align-self: center;
+        width: 90vw;
+        padding: 10px;
+        text-align: center;
+        border-radius: 20px;
+
+        &__title {
+            font-weight: 500;
+            color: #603b2a;
+            font-family: "Staatliches", sans-serif;
+            font-size: 50px;
+        }
+
+        &__inpt-container {
+            border-radius: 12px;
+            background-color: #e7e7e7;
+
+            &__icon{
+                color: #9a9a9a;
+            }
+
+            &__inpt {
+                width: 90%;
+                height: 40px;
+                border: 1px solid #603b2a;
+                border-radius: 5px;
+                padding: 0 10px;
+                font-size: 16px;
+                background-color: #e7e7e7;
+                border: none;
+                outline: none;
+                font-family: "Poppins", sans-serif;
+
+                &::placeholder {
+                    color: #9a9a9a;
+                }
+            }
+        }
+    }
+
+    .fixed{
+        width: 100vw;
+        border-radius: 0px;
+        position: fixed;
+        top: 0px;
+        margin-top: 0px;
+        z-index: 3;
+        align-items: center;
+        justify-content: center;
+    }
+
+    
+    @keyframes appear-f{
+            0%{
+                transform: translateY(-100vw);
+            }
+
+            100%{
+                transform: translateY(0px);
+            }
+        }
+</style>
+
+
+<script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+        const searchBarTitle = document.querySelector(".search-bar__title");
+        const searchBarContainer = document.querySelector(".search-bar");
+        const searchBar = document.querySelector(".search-bar__inpt-container__inpt");
+        const sections = document.querySelectorAll(".section"); // Seleccionamos todas las secciones
+
+        searchBar.addEventListener("keyup", (evt) => {
+            const searchText = evt.target.value.toLowerCase();
+
+            // Recorremos todas las secciones
+            sections.forEach((section) => {
+                const foodContainers = section.querySelectorAll(
+                    ".section__main__food-container",
+                );
+                let sectionHasVisibleCards = false; // Para saber si hay tarjetas visibles en esta sección
+
+                // Recorremos todas las categorías (foodContainers)
+                foodContainers.forEach((foodContainer) => {
+                    const cardContainer = foodContainer.querySelector(
+                        ".section__main__food-container__card-container",
+                    );
+                    const cards = cardContainer.querySelectorAll(".dish-card"); // Tarjetas dentro de la sección
+
+                    let categoryHasVisibleCards = false;
+
+                    // Recorremos las tarjetas y las mostramos u ocultamos
+                    cards.forEach((card) => {
+                        const sectionTitle =
+                            card.parentNode.parentNode.parentNode.parentNode.children[0].children[0].textContent.toLowerCase();
+                        const cardTitle =
+                            card.parentNode.parentNode.children[0].textContent.toLowerCase();
+                        const cardText = card.textContent.toLowerCase();
+                        if (
+                            sectionTitle.includes(searchText) ||
+                            cardTitle.includes(searchText) ||
+                            cardText.includes(searchText)
+                        ) {
+                            card.style.display = "flex"; // Mostrar tarjeta si contiene el texto buscado
+                            categoryHasVisibleCards = true;
+                        } else {
+                            card.style.display = "none"; // Ocultar tarjeta si no contiene el texto
+                        }
+                    });
+
+                    // Si la categoría tiene alguna tarjeta visible, dejamos la sección visible
+                    if (categoryHasVisibleCards) {
+                        foodContainer.style.display = "block";
+                    } else {
+                        foodContainer.style.display = "none";
+                    }
+
+                    // Si alguna categoría dentro de la sección tiene tarjetas visibles, marcamos la sección como visible
+                    if (categoryHasVisibleCards) {
+                        sectionHasVisibleCards = true;
+                    }
+                });
+
+                // Si la sección no tiene tarjetas visibles, la ocultamos
+                if (sectionHasVisibleCards) {
+                    section.style.display = "block";
+                } else {
+                    section.style.display = "none";
+                }
+            });
+        });
+        
+        window.addEventListener('scroll', () =>{
+            const scrollPosition = window.scrollY;
+            let treshold = 400;
+
+            if (scrollPosition > treshold){
+                searchBarTitle.style.display = 'none';
+                searchBarContainer.classList.add('fixed');
+                searchBarContainer.style.animation = 'appear-f .5s forwards';
+            } else {
+                if (document.querySelector('.fixed')){
+                    document.querySelector('.fixed').style.animation = 'none';
+                }
+                searchBarTitle.style.display = 'block';
+                searchBarContainer.classList.remove('fixed');
+            }
+        })
+    });
+</script>

@@ -1,0 +1,90 @@
+---
+const { icon, title, section } = Astro.props;
+---
+
+<a class="card" href=`#${section}` data-card={title}>
+    <img src={icon.src} alt={title} class="card__icon">
+</a>
+
+<style lang="scss">
+    .card{ 
+        display: flex;
+        width: 50px;
+        height: 50px; 
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        gap: 5px;
+        transition: all .5s ease-in-out;
+
+        &:hover{
+            scale: 1.5;
+            transform: translateY(-20px);
+            box-shadow: 0px 7px 4px 0px #00000033;
+            border: 1px solid #00000033;
+        }
+
+        &__icon{ 
+            width: 35px;
+            height: 35px;
+            object-fit: cover;
+        }
+
+        &__title{
+            font-size: 25px;
+            font-weight: 500;
+        }
+    }
+
+    [data-card="Todo"]{
+        background-color: #FFCEA0;
+
+        &:hover{
+        }
+
+        .card__icon{
+            // width: 25px;
+            // height: 25px;
+        }
+    }
+
+    [data-card="Más Vendido"]{
+        background-color: #FFF1BB; 
+
+        .card__icon{
+            // width: 45px;
+            // height: 45px;
+        }
+    }
+
+    [data-card="Aperitivos"]{
+        background-color: #D2FFC9;
+        color: #577058;
+
+    }
+
+    [data-card="Arepas"]{
+        background-color: #FEEDDE;
+        color: #745B42;
+
+        // .card__icon{
+        //     width: 25px;
+        //     height: 25px;
+        // }
+    }
+
+    [data-card="Postres"]{
+        background-color: rgb(252, 211, 223);
+        color: #f5f4b5;
+    }
+
+    [data-card="Bebidas"]{
+        background-color: #c8e6ff;
+        color: #8cc7f7;
+
+        .card__icon{
+            // width: 25px;
+            // height: 25px;
+        }
+    }
+</style>

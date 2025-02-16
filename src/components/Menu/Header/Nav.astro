@@ -1,0 +1,41 @@
+---
+//Component
+import Card from "./Card.astro";
+
+//Icons
+import aperitivos from "../../../assets/Menu/Icons/aperitivos.png";
+import arepa from "../../../assets/Menu/Icons/arepa.png";
+import bebidas from "../../../assets/Menu/Icons/bebidas.png";
+import postre from "../../../assets/Menu/Icons/postre.png";
+import masVendido from "../../../assets/Menu/Icons/mas-vendido.png";
+---
+
+<nav class="nav">
+    <Card icon={masVendido} title="Más Vendido" section="mas-vendido" />
+    <Card icon={arepa} title="Arepas" section="arepas" />
+    <Card icon={aperitivos} title="Aperitivos" section="aperitivos" />
+    <Card icon={bebidas} title="Bebidas" section="bebidas" />
+    <Card icon={postre} title="Postres" section="postres" />
+</nav>
+
+<style lang="scss">
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        /* From https://css.glass */
+        background: rgba(14, 6, 0, 0.12);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(6.2px);
+        -webkit-backdrop-filter: blur(6.2px);
+        width: 100%;
+        position: fixed;
+        bottom: 0px;
+        z-index: 3;
+        padding-bottom: 20px;
+        padding-top: 20px;
+        justify-content: center;
+        gap: 20px;
+        border-radius: 40px 40px 0px 0px;
+    }
+</style>

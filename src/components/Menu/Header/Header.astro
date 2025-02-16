@@ -1,31 +1,50 @@
 ---
+import SearchBar from "./SearchBar.astro";
+import Nav from "./Nav.astro";
 ---
 
 <header class="header">
     <div class="header__title-container">
-        <h1 class="header__title-container__title">La Carta</h1>
+        <h1 class="header__title-container__title">La Carta. </h1>
         <div class="header__title-container__underlined"></div>
     </div>
+    <SearchBar />
+    <Nav />
 </header>
 
 <style lang="scss">
-    .header{
-        margin-left: 20px;
+    .header {
+        display: flex;
+        flex-direction: column;
         width: 100vw;
+        align-items: center;
 
-        &__title-container{
+        &__title-container {
+            margin: 20px;
             width: 100%;
+            display: inline-block;
+                width: fit-content;
 
-            &__title{
-                font-family: 'Bebas Neue', sans-serif;
-                font-size: 80px;
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 110px;
+                color: #603B2A;
             }
 
-            &__underlined{
-                width: 80%;
+            &__underlined {
+                width: 100%;
                 height: 4px;
-                background-color: #000;
+                background-color: #603B2A;
             }
+        }
+
+        &__fixed-container {
+        }
+    }
+
+    @media only screen and (min-width: 500px) {
+        .header {
+            display: none;
         }
     }
 </style>

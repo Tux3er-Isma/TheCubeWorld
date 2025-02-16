@@ -1,51 +1,56 @@
 ---
-//Imports
-//Props
-const { title } = Astro.props;
+// Imports
+// Props
+const { title, icon, id } = Astro.props;
 
-//Json
+// Json
 import data from "../../../data/menu.json";
 
-//Components
+// Components
 import Card from "./Card.astro";
 
-//Img
-import aperitivosImg from "../../../assets/Menu/Icons/aperitivos.png";
-
 let domData: any;
-let dataArr;
-let domImg;
+let dataArr: string[];
+let domImg: { src: string };
 let aperitivos = data.aperitivos;
 let arepas = data.arepas;
 let postres = data.postres;
+let bebidas = data.bebidas;
 
-if (title == "Aperitivos") {
+if (title == "Aperitivos"){
     domData = aperitivos;
-    domImg = aperitivosImg;
-    // console.log(Object.keys(domData).map((i) => i));
-    dataArr = Object.keys(domData);
-    // console.log(Object.keys(domData).length);
-} else if (title == "Arepas") {
+} else if (title == "Arepas"){
     domData = arepas;
-    dataArr = Object.keys(domData); 
 } else if (title == "Postres"){
     domData = postres;
-    dataArr = Object.keys(domData);
+} else if (title == "Bebidas"){
+    domData = bebidas;
+} else if (title == "Lo Más Vendido"){
+    domData = data["mas-vendido"];
 }
+
+domImg = icon;
+dataArr = Object.keys(domData);
+
+let categoryArr: string[] = []; // Definimos el tipo explícitamente
+Object.keys(domData).map((i) => categoryArr.push(i));
+categoryArr.map((category) =>{
+    console.log(category)
+})
 ---
 
-<section class="section">
+<section class="section" id={id}>
     <header class="section__title-container">
-        <img
+        <!-- <img
             src={domImg?.src}
             alt={title}
             class="section__title-container__icon"
-        />
-        <h1 class="section__title-container__title">{title}</h1>
+        /> -->
+        <h1 class="section__title-container__title" data-title={title}>{title}</h1>
     </header>
     <main class="section__main">
         {
-            Object.keys(domData || {}).map((category) => (
+            categoryArr.map((category) => (
                 <div class="section__main__food-container">
                     <h1 class="section__main__food-container__title">
                         {category}
@@ -53,11 +58,12 @@ if (title == "Aperitivos") {
                     <div class="section__main__food-container__card-container">
                         {domData[category].map((i: any) => (
                             <Card
-                                section={title}
+                                section={category}
                                 title={i.name}
                                 description={i.description}
                                 price={i.price}
                                 img={i.img}
+                                img2={i.img2}
                             />
                         ))}
                     </div>
@@ -69,36 +75,56 @@ if (title == "Aperitivos") {
 
 <style lang="scss">
     .section {
-        width: 100%;
+        margin-top: 20px;
+        width: 90%;
 
         &__title-container {
+            margin-left: 20px;
             display: flex;
             align-items: center;
-            gap: 25px;
+            justify-content: center;
+            gap: 20px;
 
             &__icon {
                 width: 48px;
                 height: 48px;
                 object-fit: cover;
             }
-
+            
+            //SECCIONES
             &__title {
                 font-weight: 500;
-                font-size: 25px;
+                font-size: 90px;
+                font-family: 'Staatliches', sans-serif;
+                color: #ee4b00;
+                text-align: center;
+                font-weight: bold;
+                
             }
         }
 
+        //SUBSECCIONES
         &__main {
             width: 98%;
             display: flex;
             flex-wrap: wrap;
             gap: 25px;
+            // margin-left: 20px;
 
             &__food-container {
+                width: 100%;
+
+                &__title{
+                    display: inline-block;
+                    width: fit-content;
+                    font-family: 'Outfit Variable', sans-serif;
+                    font-size: 30px;
+                    color: #464646;
+                    margin-top: 20px;
+                }
                 &__card-container {
+                    width: 100%;
                     display: flex;
-                    flex-wrap: wrap;
-                    gap: 25px;
                 }
             }
         }
@@ -107,15 +133,12 @@ if (title == "Aperitivos") {
     @media only screen and (max-width: 480px) {
         .section {
             &__main {
-                // display: block;
-                // column-count: 2;
-                // gap: 0px;
+                margin-left: 20px;
 
                 &__food-container {
                     &__card-container {
                         display: block;
                         column-count: 2;
-                        gap: 0px;
                         column-gap: 20px;
                     }
                 }
@@ -132,28 +155,30 @@ if (title == "Aperitivos") {
             opacity: 1;
         }
     }
+
+    #aperitivos{
+        margin-top: 60px;
+    }
+
+
+    [data-title="Lo Más Vendido"] {
+        color: #FD9337;
+    }
+
+    [data-title="Aperitivos"]{
+        color: #36810a;
+        margin-left: 20px;
+    }
+
+    [data-title="Arepas"]{
+        color: #ee4b00;
+    }
+
+    [data-title="Postres"]{
+        color: rgb(192, 21, 72);
+    }
+
+    [data-title="Bebidas"]{
+        color: #1ab8e4;
+    }
 </style>
-
-<script is:inline>
-    const main = document.querySelectorAll(".section__main");
-    let cards;
-
-    const verifyVisibility = (evt) => {
-        for (let i = 0; i < evt.length; i++) {
-            if (evt[i].isIntersecting) {
-                evt[i].target.style.opacity = 1;
-                evt[i].target.style.animation = "appear 1s forwards";
-            }
-        }
-    };
-
-    const observer = new IntersectionObserver(verifyVisibility);
-
-    main.forEach((container) => {
-        cards = container.children;
-        console.log(cards);
-        for (let i = 0; i < cards.length; i++) {
-            observer.observe(cards[i]);
-        }
-    });
-</script>

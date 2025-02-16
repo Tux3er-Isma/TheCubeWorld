@@ -1,4 +1,28 @@
 {
+    "mas-vendido": {
+        " ": [
+            {
+                "name": "Arepa Reina",
+                "price": "9.50€",
+                "description": "Pollo adobado, aguacate, mayonesa (mezcla homogénea de todos los ingredientes) y queso.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                "img2": "/corona-reina.png"
+            },
+            {
+                "name": "Arepa Clásica",
+                "price": "8.50€",
+                "description": "¡Arepa mañanera! Con queso rallado, huevo frito y jamon dulce. Ideal para un desayuno con energía",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Nachos con queso y guacamole",
+                "price": "9.50€",
+                "description": "Queso rallado, salsa de queso y guacamole aparte",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/689b908280c24badc81bcbc7ff53498d/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            }
+        ]
+    },
+
     "aperitivos": {
         "Nachos": [
             {
@@ -9,19 +33,19 @@
             },
             {
                 "name": "Bolognesa",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Queso rallado, salsa de queso y bolognesa",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Mexicanos",
-                "price": "13.50€",
+                "price": "14.50€",
                 "description": "Queso rallado, salsa de queso y bolognesa picante, judías negras, jalapeños y guacamole",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Reina y Queso",
-                "price": "9.50€",
+                "price": "11.50€",
                 "description": "Queso rallado, salsa de queso y mezcla de reina pepiada",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
@@ -29,25 +53,25 @@
         "Bravas": [
             {
                 "name": "Normales",
-                "price": "9.50€",
+                "price": "10.50€",
                 "description": "Patatas con salsa brava a parte",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/fc6f4a7f8cc03dd0e1dd3ac7c35f3517/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Con Queso",
-                "price": "9.70€",
+                "price": "11.50€",
                 "description": "Patatas con queso rallado y salsa brava a parte",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba Pelirroja",
-                "price": "12.00€",
+                "price": "12.50€",
                 "description": "Patatas con queso rallado, huevo frito, pollo guisado y salsa brava",
                 "img": ""
             },
             {
                 "name": "Con Bacon",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Patatas con queso rallado, bacon cortado y salsa brava a parte",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
@@ -59,7 +83,7 @@
             },
             {
                 "name": "Bomba Pollo",
-                "price": "12.00€",
+                "price": "12.50€",
                 "description": "Patatas con queso rallado, huevo frito, carne pollo estilo Reina y salsa brava",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -163,87 +187,87 @@
         "Empanadas y Pastelitos": [
             {
                 "name": "Queso",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Pollo",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Pollo y Queso",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Carne Mechada",
-                "price": "6.00€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Carne Mechada y Queso",
                 "price": "6.50€",
-                "description": "", 
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Pollo Guisado",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Pollo Guisado y Queso",
                 "price": "6.50€",
-                "description": "", 
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Jamón y Queso",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Bolognesa",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Con Queso y Plátano Frito",
-                "price": "5.50€",
-                "description": "", 
+                "price": "6.50€",
+                "description": "+ 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Pabellón",
-                "price": "7.00€",
+                "price": "8.50€",
                 "description": "Empanada gigante, NO disponible versión pastelito", 
                 "img": ""
             },
             {
                 "name": "Pizza",
                 "price": "6.50€",
-                "description": "Salsa Bolognesa, jamon y queso", 
+                "description": "Salsa Bolognesa, jamon y queso + 0,5€ extra", 
                 "img": ""
             },
             {
                 "name": "Domino",
-                "price": "5.50€",
-                "description": "Caraotas y queso", 
+                "price": "6.50€",
+                "description": "Caraotas y queso + 0,5€ extra", 
                 "img": ""
             }
         ],
         "Platano frito": [
             {
                 "name": "Plátano Frito con Queso",
-                "price": "9.50€",
+                "price": "10.50€",
                 "description": "Plátano típicpo de Venezuela, es una delicia, no podrás parar de comer!",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/63d45b471f974956d1667c2cb46664f8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -256,10 +280,10 @@
                 "img": ""
             }
         ],
-        "Patacones": [
+        "Patacones": [ 
             {
                 "name": "Queso",
-                "price": "9.50€",
+                "price": "10.50€",
                 "description": "",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ecbcd0ec8d70bd1febf25a1eac737c6c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
@@ -270,7 +294,7 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16cf656767c52fc5ad27f2a09c9dd06c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "A Contracorriente",
+                "name": "A Contra corriente",
                 "price": "9.50€",
                 "description": "",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8e3a8b777c5da864d98835f88f12f4bc/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
@@ -423,7 +447,7 @@
         "Platanitos": [
             {
                 "name": "Platanitos con salsa guacamole",
-                "price": "9.50€",
+                "price": "10.50€",
                 "description": "Parecido a los nachos pero con plátano, ¿Te atreves a probar algo nuevo?",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/0c65e6d5cfb1a2041599a70c4b784161/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -439,7 +463,7 @@
         "Yuka frita": [
             {
                 "name": "Yuka Frita",
-                "price": "9.50€",
+                "price": "10.50€",
                 "description": "Combínala con verduras, ternera y salsa guasaca +1€",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/20059da5de28d7a8c6e4bf56c0e1db8c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -447,12 +471,19 @@
     },
 
     "arepas": {
-            "": [
+            " ": [
+                {
+                    "name": "Bomba Carnívora",
+                    "price": "11.50€",
+                    "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?",
+                    "img": "/src/assets/Header/hero-img.png"
+                },
                 {
                     "name": "Reina Pepiada",
                     "price": "10.50€",
                     "description": "Pollo mechado con aguacate, mayonesa y queso rallado. 100% venezolana.",
-                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                    "img2": "/corona-reina.png"
                 },
                 {
                     "name": "Princesa",
@@ -462,9 +493,10 @@
                 },
                 {
                     "name": "Rey",
-                    "price": "10.50€",
+                    "price": "11.50€",
                     "description": "Carne mechada con ensalada (repollo, zanahoria y mayonesa).",
-                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ee9c2cf94f3e66c609e7a8f699cb43ea/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ee9c2cf94f3e66c609e7a8f699cb43ea/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                    "img2": "/corona-rey.png"
                 },
                 {
                     "name": "Clásica",
@@ -486,21 +518,23 @@
                 },
                 {
                     "name": "Carnívora",
-                    "price": "10.50€",
+                    "price": "11.50€",
                     "description": "Carne mechada guisada con pimientos, cebolla, cilantro y queso rallado.",
-                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/6b4b7f3bde903d12806d798cc3460a9c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/6b4b7f3bde903d12806d798cc3460a9c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                    "img2": "/planta.png"
+                },
+                {
+                    "name": "Mery Veggie",
+                    "price": "11.50€",
+                    "description": "Arepa vegana con lechuga, tomate, aguacate, perejil y heura.",
+                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
                 },
                 {
                     "name": "Platanera",
                     "price": "10.50€",
                     "description": "Plátano maduro con queso amarillo rallado y bacon a la plancha.",
-                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-                },
-                {
-                    "name": "Mery Veggie",
-                    "price": "10.50€",
-                    "description": "Arepa vegana con lechuga, tomate, aguacate, perejil y heura.",
-                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                    "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                    "img2": "/minion.png"
                 },
                 {
                     "name": "Vegetariana",
@@ -510,7 +544,7 @@
                 },
                 {
                     "name": "Vegetata",
-                    "price": "10.50€",
+                    "price": "11.50€",
                     "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie).",
                     "img": ""
                 },
@@ -540,7 +574,7 @@
                 },
                 {
                     "name": "Caballero",
-                    "price": "12.50€",
+                    "price": "13.50€",
                     "description": "Carne mechada con plátano frito, huevo, caraotas y queso blanco (opción aguacate).",
                     "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
                 },
@@ -552,21 +586,16 @@
                 },
                 {
                     "name": "Piolín",
-                    "price": "10.50€",
+                    "price": "11.50€",
                     "description": "Pollo con crema de queso, cebolla caramelizada y plátano frito (opción queso rallado).",
                     "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
                 },
                 {
                     "name": "Silvestre",
-                    "price": "11.50€",
+                    "price": "12.50€",
                     "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
-                    "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-                },
-                {
-                    "name": "Bomba Carnívora",
-                    "price": "11.50€",
-                    "description": "Carne mechada, queso rallado, plátano frito y huevo frito.",
-                    "img": "https://glovo.dhmedia.io/image/menus-glovo/products/79e201add3ec9fbc28431101861157dc51825805bb1c81c930e3aa81d1e8ee07?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                    "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                    "img2": "/silvestre.png"
                 },
                 {
                     "name": "Bomba Pelirroja",
@@ -575,8 +604,8 @@
                     "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
                 },
                 {
-                    "name": "A Contracorriente",
-                    "price": "10.50€",
+                    "name": "A Contra corriente",
+                    "price": "12.50€",
                     "description": "Queso de cabra, salmón ahumado y cebolla caramelizada. ¿Añadimos aguacate molido?",
                     "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
                 },
@@ -612,7 +641,7 @@
                 },
                 {
                     "name": "Mexicana",
-                    "price": "10.50€",
+                    "price": "12.50€",
                     "description": "Mezcla de carne mechada y ají, con salsa agria y judías negras (caraotas).",
                     "img": ""
                 }
@@ -698,104 +727,7 @@
 
     "bebidas": {
 
-        "Vinos": [
-            {
-                "name": "Clos Del Pinell Terra Alta - Tinto"
-            },
-            {
-                "name": "Laurentia Monsant - Tinto"
-            },
-            {
-                "name": "Beronía Crianza Rioja - Tinto"
-            },
-            {
-                "name": "Clos Del Pinell Terra Alta - Blanco/Seco"
-            },
-            {
-                "name": "Embrunas Verdejo - Blanco/Dulce"
-            }
-        ],
-
-        "Cervezas": [
-            {
-                "name": "Ipa Laguinta (California)",
-                "price": "4.50€"
-            },
-            {
-                "name": "Alcázar",
-                "price": "3.20€"
-            },
-            {
-                "name": "Amstel Sin Alcohol Tostada",
-                "price": "2.50€"
-            },
-            {
-                "name": "Águila",
-                "price": "2.50€"
-            },
-            {
-                "name": "Águila sin Filtrar",
-                "price": "3.25€"
-            },
-            {
-                "name": "18/70 'La Rubia'",
-                "price": "3.25€"
-            },
-            {
-                "name": "Desperados",
-                "price": "3.50€"
-            },
-            {
-                "name": "Sol (Similar a Corona)",
-                "price": "3.50€"
-            },
-            {
-                "name": "Cerveza sin Gluten",
-                "price": "2.80€"
-            },
-            {
-                "name": "Caña (Águila o Radler)",
-                "price": "2.20€"
-            },
-            {
-                "name": "Jarrita (Águila o Radler)",
-                "price": "2.70€"
-            },
-            {
-                "name": "Jarra (Águila o Radler)",
-                "price": "3.20"
-            }
-        ],
-
-        "Refresco": [
-            {
-                "name": "Refresco",
-                "price": "2.20€"
-            }
-        ],
-
-        "Zumo": [
-            {
-                "name": "Piña",
-                "price": "2.20€"
-            },
-            {
-                "name": "Naranja",
-                "price": "2.20€"
-            },
-            {
-                "name": "Melocotón",
-                "price": "2.20€"
-            }
-        ],
-
-        "Papelon con Limon": [
-            {
-                "name": "Papelon con Limon",
-                "price": "3.60€"
-            }
-        ],
-
+        
         "Cocteleria": [
             {
                 "name": "Maracuyito",
@@ -841,6 +773,121 @@
                 "name": "Michelada",
                 "price": "6.00",
                 "description": "Zumo de limón exprimido, cerveza y sal en la capa"
+            }
+        ],
+
+        "Vinos": [
+            {
+                "name": "Clos Del Pinell Terra Alta - Tinto"
+            },
+            {
+                "name": "Laurentia Monsant - Tinto"
+            },
+            {
+                "name": "Beronía Crianza Rioja - Tinto"
+            },
+            {
+                "name": "Clos Del Pinell Terra Alta - Blanco/Seco"
+            },
+            {
+                "name": "Embrunas Verdejo - Blanco/Dulce"
+            }
+        ],
+
+        "Cervezas": [
+            {
+                "name": "Ipa Laguinta (California)",
+                "price": "4.50€",
+                "img": ""
+            },
+            {
+                "name": "Alcázar",
+                "price": "3.20€",
+                "img": ""
+            },
+            {
+                "name": "Amstel Sin Alcohol Tostada",
+                "price": "2.50€",
+                "img": ""
+            },
+            {
+                "name": "Águila",
+                "price": "2.50€",
+                "img": ""
+            },
+            {
+                "name": "Águila sin Filtrar",
+                "price": "3.25€",
+                "img": ""
+            },
+            {
+                "name": "18/70 'La Rubia'",
+                "price": "3.25€",
+                "img": ""
+            },
+            {
+                "name": "Desperados",
+                "price": "3.50€",
+                "img": ""
+            },
+            {
+                "name": "Sol (Similar a Corona)",
+                "price": "3.50€",
+                "img": ""
+            },
+            {
+                "name": "Cerveza sin Gluten",
+                "price": "2.80€",
+                "img": ""
+            },
+            {
+                "name": "Caña (Águila o Radler)",
+                "price": "2.20€",
+                "img": ""
+            },
+            {
+                "name": "Jarrita (Águila o Radler)",
+                "price": "2.70€",
+                "img": ""
+            },
+            {
+                "name": "Jarra (Águila o Radler)",
+                "price": "3.20",
+                "img": ""
+            }
+        ],
+
+        "Refresco": [
+            {
+                "name": "Coca Cola, Pepsi, Fanta, Aquarius ...",
+                "price": "2.20€",
+                "img": ""
+            }
+        ],
+
+        "Zumo": [
+            {
+                "name": "Piña",
+                "price": "2.20€",
+                "img": ""
+            },
+            {
+                "name": "Naranja",
+                "price": "2.20€",
+                "img": ""
+            },
+            {
+                "name": "Melocotón",
+                "price": "2.20€",
+                "img": ""
+            }
+        ],
+
+        "Papelon con Limon": [
+            {
+                "name": "Papelon con Limon",
+                "price": "3.60€",
+                "img": ""
             }
         ]
     }
