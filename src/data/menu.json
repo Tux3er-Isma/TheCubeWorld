@@ -476,7 +476,7 @@
                     "name": "Bomba Carnívora",
                     "price": "11.50€",
                     "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?",
-                    "img": "/src/assets/Header/hero-img.png"
+                    "img": "/hero-img.png"
                 },
                 {
                     "name": "Reina Pepiada",
