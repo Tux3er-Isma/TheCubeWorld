@@ -1,0 +1,53 @@
+---
+const { name, link } = Astro.props;
+---
+
+<a class="item" href={`#${link}`}>
+    <h1 class="item__title">{name}</h1>
+</a>
+
+<style lang="scss">
+.item {
+    position: relative;
+    text-align: center;
+    font-size: 12px;
+    min-width: fit-content;
+    flex-shrink: 0;
+    display: flex;
+    z-index: 2;
+    transform: translateY(-5px);
+    color: #fff;
+
+    &__title{
+        font-weight: 400;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 28px;
+    }
+}
+
+.active{
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 100%; //100%
+        height: 5px;
+        background-color: #000; // Marrón
+        bottom: -21.5px;
+        left: 0;
+        z-index: 2;
+        transform-origin: center; /* Expansión desde el centro */
+        animation: appear .5s forwards;
+
+        @keyframes appear{
+            0%{
+                transform: scaleX(0);
+            }
+            
+            100%{
+                transform: scaleX(1);
+            }
+        }
+    }
+}
+</style>

@@ -1,0 +1,78 @@
+---
+const { title, txt, asideTitle, asideTxt, itemsArr, titlePlate } = Astro.props;
+import Nav from "./Nav.astro";
+import bg from "../../../assets/Carta/aside-bg.png";
+import Leafs from "../../../assets/Restaurants/Map/r-1/leafs-1.png";
+import Aside from "./Aside.astro";
+---
+
+<header class="header">
+    <Nav txt={txt} itemsArr={itemsArr} titlePlate={titlePlate} />
+    <h1 class="header__title">{title}</h1>
+    <div class="header__video-container">
+        <img
+            src={Leafs.src}
+            alt="TheCubeWorld"
+            class="header__video-container__leafs"
+        />
+        <video class="header__video-container__video" autoplay muted loop playsinline>
+            <source src="/thecubeday.mp4" type="video/mp4" />
+        </video>
+    </div>
+    <!-- <img src={bg.src} alt="TheCubeWorld" class="aside__bg" /> -->
+    <Aside title={asideTitle} txt={asideTxt} titlePlate={titlePlate} />
+</header>
+
+<style lang="scss">
+    .header {
+        &__title {
+            padding-top: 140px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            margin-left: 30px;
+            color: #fff;
+            font-family: "Bebas Neue";
+            font-size: 87.69px;
+        }
+
+        &__video-container {
+            width: 100vw;
+            height: 434px;
+            position: relative;
+            z-index: 1;
+
+            &__leafs {
+                width: 308px;
+                height: 138px;
+                object-fit: cover;
+                position: absolute;
+                transform: rotate(91deg);
+                left: -150px;
+                top: 150px;
+            }
+
+            &__video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .aside {
+        &__bg {
+            z-index: -1;
+            position: absolute;
+            width: 100vw;
+            height: 120vh;
+            object-fit: cover;
+            top: 50px;
+        }
+    }
+
+    @media only screen and (min-width: 900px){
+        .header{
+            display: none;
+        }
+    }
+</style>

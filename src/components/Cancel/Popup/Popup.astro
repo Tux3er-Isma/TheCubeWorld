@@ -1,0 +1,67 @@
+<div class="popup">
+    <h1 class="popup__title">HAS CANCELADO LA RESERVA</h1>
+    <a href="/" class="popup__link"
+        ><button type="button" class="popup__link__btn">Aceptar</button></a
+    >
+</div>
+
+<style lang="scss">
+    .popup {
+        background-color: #f6eae4;
+        outline: 10px solid #674028;
+        position: absolute;
+        width: 80vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 60vh;
+        border-radius: 10px;
+        opacity: 0;
+        z-index: -1;
+
+        &__title {
+            color: #674028;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 100px;
+            text-align: center;
+        }
+
+        &__link {
+            width: 50%;
+
+            &__btn {
+                background-color: #674028;
+                color: #fff;
+                border: 10px solid #3c1a05;
+                font-size: 20px;
+                width: 100%;
+                padding-top: 20px;
+                padding-bottom: 20px;
+                font-family: "Poppins", sans-serif;
+                border-radius: 10px;
+            }
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        .popup {
+            gap: 40px;
+
+            &__title {
+                font-size: 60px;
+            }
+        }
+    }
+
+    @media only screen and (min-width: 481px) and (max-width: 1000px){
+        .popup{
+            gap: 40px;
+            height: 95vh;
+            
+            &__title{
+                font-size: 60px;
+            }
+        }
+    }
+</style>

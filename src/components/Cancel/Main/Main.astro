@@ -1,0 +1,203 @@
+---
+import Popup from "../Popup/Popup.astro"
+---
+
+<main class="main">
+    <h2 class="main__title">
+        Introduzca el código de la reserva proporcionada en el email
+    </h2>
+    <input type="text" placeholder="A834U0JFAFJ983" class="main__inpt" />
+    <button type="submit" class="main__btn">CANCELAR RESERVA</button>
+</main>
+<Popup></Popup>
+
+<style lang="scss">
+    .main {
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        align-items: center;
+
+        &__title {
+            font-size: 20px;
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+            font-weight: 200;
+            text-align: center;
+        }
+
+        &__inpt {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            background-color: #ffdfb1;
+            border: none;
+            outline: none;
+            text-align: center;
+            border-radius: 106px;
+            height: 102px;
+            font-family: "Bebas Neue", sans-serif;
+            color: #000;
+            font-size: 60px;
+            width: 50%;
+        }
+
+        &__btn {
+            background-color: #ff8c8c;
+            color: #320d0d;
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 400;
+            font-size: 26px;
+            padding: 10px;
+            width: 230px;
+            border-radius: 13px;
+            border: 1px solid #000;
+            transition: all 0.5s;
+
+            &:hover {
+                background-color: #000;
+                border: 1px solid #ff8c8c;
+                color: #ff8c8c;
+            }
+        }
+
+        &__canceled {
+            background-color: #cfffcc;
+            color: #2c5a2c;
+            border: 1px solid #cfffcc;
+
+            &:hover {
+                border: 1px solid #2c5a2c;
+                background-color: #2c5a2c;
+                color: #cfffcc;
+            }
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        .main {
+            &__inpt {
+                width: 90%;
+            }
+        }
+    }
+</style>
+
+<script is:inline>
+    const inpt = document.querySelector(".main__inpt");
+    const btn = document.querySelector(".main__btn");
+    const popup = document.querySelector('.popup');
+    let cookiesCode = localStorage.getItem("code");
+    let allowed;
+
+    // if (cookiesCode != null) {
+    //     inpt.value = cookiesCode;
+    //     localStorage.removeItem("code");
+    // }
+
+    if (inpt.value.trim() == "") {
+        btn.style.cursor = "not-allowed";
+        allowed = false;
+    }
+
+// Fix the event listener for input validation
+inpt.addEventListener("keyup", async (evt) => {
+    // Inicializar Supabase
+    const { createClient } = supabase;
+
+    const SUPABASE_URL = "https://ntihsielwhbvsdrakvhb.supabase.co";
+    const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aWhzaWVsd2hidnNkcmFrdmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjg4MjU5ODIsImV4cCI6MjA0NDQwMTk4Mn0.LhveM1sPAh2P3pxAbK2EyXcJWah56V6_4L01T6mmQtU";
+
+    const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Basic length validation
+    if (evt.target.value.length < 14) {
+        btn.style.cursor = "not-allowed";
+        allowed = false;
+        return;
+    }
+
+    // Get reservations that match the code (more efficient than getting all)
+    let { data: reservation, error } = await supabaseClient
+        .from("reservation")
+        .select("*")
+        .eq("code", evt.target.value.trim());
+
+    if (error) {
+        console.log("Error al obtener las reservas:", error);
+        btn.style.cursor = "not-allowed";
+        allowed = false;
+        return;
+    }
+
+    // Check if any reservation with this code exists
+    if (reservation && reservation.length > 0) {
+        console.log("Reserva encontrada");
+        btn.style.cursor = "pointer";
+        allowed = true;
+    } else {
+        console.log("No existe la reserva");
+        btn.style.cursor = "not-allowed";
+        allowed = false;
+    }
+});
+
+// Fix the click event handler for actual cancellation
+btn.addEventListener("click", async () => {
+    if (!allowed) {
+        console.log("No existe la reserva");
+        return;
+    }
+
+    let code = inpt.value.trim();
+    // Inicializar Supabase
+    const { createClient } = supabase;
+
+    const SUPABASE_URL = "https://ntihsielwhbvsdrakvhb.supabase.co";
+    const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aWhzaWVsd2hidnNkcmFrdmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjg4MjU5ODIsImV4cCI6MjA0NDQwMTk4Mn0.LhveM1sPAh2P3pxAbK2EyXcJWah56V6_4L01T6mmQtU";
+
+    const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Delete the reservation
+    const { data: deletedReservation, error } = await supabaseClient
+        .from("reservation")
+        .delete()
+        .eq("code", code)
+        .select()
+
+    if (error) {
+        console.log("Error al cancelar la reserva:", error);
+        return;
+    }
+
+    // Show success state
+    popup.style.opacity= '1';
+    popup.style.zIndex = "2";
+    console.log("Reserva cancelada exitosamente");
+    console.log("Detalles de la reserva cancelada:", deletedReservation);
+    btn.classList.add("main__canceled");
+    btn.innerHTML = "Reserva Cancelada";
+
+    const serverResponse = await fetch("/api/cancelation.json", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            details: deletedReservation
+        })
+    })
+
+    const data = await serverResponse.json();
+    console.log(data);
+    
+    setTimeout(() => {
+        inpt.value = "";
+        btn.classList.remove("main__canceled");
+        btn.innerHTML = "CANCELAR RESERVA";
+        allowed = false;
+        btn.style.cursor = "not-allowed";
+    }, 2000);
+});
+</script>

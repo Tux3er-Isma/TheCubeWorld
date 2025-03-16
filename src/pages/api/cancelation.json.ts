@@ -1,0 +1,243 @@
+import nodemailer from "nodemailer";
+import type { APIRoute } from "astro";
+
+const part1 = "re_bJkGNcSk";
+const part2 = "_CCwuGhcDx6L2AqxNmvLvkSBR";
+const key = part1 + part2;
+
+export const POST: APIRoute = async ({ params, request }) => {
+    if (request.headers.get('Content-Type') === 'application/json') {
+        const body = await request.json();
+        const { details } = body;
+
+        let mailTransporter = nodemailer.createTransport({
+            host: "smtp.resend.com",
+            port: 587,
+            secure: false,
+            auth: {
+                user: "resend",
+                pass: key
+            },
+            tls: {
+                rejectUnauthorized: false
+            }
+        })
+
+        mailTransporter.verify((error, success) =>{
+            if (error){
+                console.log(error)
+            } else {
+                console.log("All is ready")
+            }
+        })
+
+        let direction;
+        if (details[0].restaurant == "DAY"){
+            direction = "Carrer dels Castellers de Tarragona, 1, local 3, 43002 Tarragona"
+        } else if (details[0].restaurant == "FUSION"){
+            direction = "43002 Tarragona"
+        } else {
+            direction = "Plaça de la Font, 31, 43003 Tarragona";
+        }
+
+        let mailDetails = ([
+            {
+                from: "noreply@thecubeworld.net",
+                to: details[0].email,
+                subject: "Tu reserva se ha cancelado correctamente",
+                html: `
+                <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de Reserva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .date-header {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        .info-container {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 30px 0;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        .info-icon {
+            width: 60px;
+            vertical-align: top;
+        }
+        
+        .info-icon img {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .info-content {
+            display: inline-block;
+            vertical-align: top;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 3px;
+            font-weight: 400;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+        }
+        
+        .feedback-text {
+            display: inline-block;
+            margin-right: 15px;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .feedback-button {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .feedback-button img {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .cancel-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .cancel-button {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <h1>Datos de la cancelación de la reserva en THE CUBE ${details[0].restaurant}</h1>
+    <div class="date-header">${details[0].date}, ${details[0].hour}</div>
+    
+    <div class="info-container">
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://img.icons8.com/ios-filled/50/0066ff/clock--v1.png" alt="Hora">
+            </div>
+            <div class="info-content">
+                <div class="info-label">Reserva</div>
+                <div class="info-value">${details[0].date}, ${details[0].hour}</div>
+            </div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://img.icons8.com/ios-filled/50/0066ff/marker.png" alt="Ubicación">
+            </div>
+            <div class="info-content">
+                <div class="info-label">Dirección</div>
+                <div class="info-value">${direction}</div>
+                <div class="info-value">Tarragona</div>
+            </div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://img.icons8.com/ios-filled/50/0066ff/phone.png" alt="Teléfono">
+            </div>
+            <div class="info-content">
+                <div class="info-label">Número de teléfono</div>
+                <div class="info-value">${details[0].phone}</div>
+            </div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://thumb.ac-illust.com/68/68c13c4b5108ada9e71db678a4e70167_t.jpeg" alt="Personas" style="object-fit: cover;">
+            </div>
+            <div class="info-content">
+                <div class="info-label">Número de personas</div>
+                <div class="info-value">${details[0].people}</div>
+            </div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://img.icons8.com/ios-filled/50/0066ff/calendar.png" alt="Confirmación">
+            </div>
+            <div class="info-content">
+                <div class="info-label">Número de confirmación</div>
+                <div class="info-value">${details[0].code}</div>
+            </div>
+        </div>
+        
+        <div class="info-row">
+            <div class="info-icon">
+                <img src="https://img.icons8.com/ios-filled/50/0066ff/user.png" alt="Nombre">
+            </div>
+            <div class="info-content">
+                <div class="info-label">A nombre de</div>
+                <div class="info-value">${details[0].name}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+                `
+            }
+        ])
+
+        let mailresult;
+        try{
+            for (let i = 0; i < mailDetails.length; i++){
+                mailresult = await mailTransporter.sendMail(mailDetails[i]);
+            }
+        } catch (error) {
+            console.log('******* Error: ', error)
+        }
+
+        console.log('Message sent: %s', mailresult?.messageId)
+
+        console.log(details);
+        return new Response(JSON.stringify(mailDetails), {
+            status: 200,
+        })
+    }
+
+    return new Response("Bad Request", { status: 400 });
+}

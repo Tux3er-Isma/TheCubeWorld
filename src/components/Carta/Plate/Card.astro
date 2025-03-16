@@ -1,0 +1,300 @@
+---
+const { id, img, name, description, price } = Astro.props;
+let part1Classes;
+let part2Classes;
+let infoContainerClasses;
+let titleClasses;
+let interactiveContainerClasses;
+
+if (!img) {
+    part1Classes = "card__part card__part--1 card__part--1__no-image";
+    part2Classes = "card__part card__part--2 card__part--2__no-image";
+    infoContainerClasses =
+        "card__part__info-container card__part__info-container__full-width";
+} else {
+    part1Classes = "card__part card__part--1";
+    part2Classes = "card__part card__part--2";
+    infoContainerClasses = "card__part__info-container";
+}
+
+if (!description) {
+    titleClasses = "card__part__info-container__title";
+    interactiveContainerClasses =
+        "card__part__interactive-container card__part__interactive-container--row";
+} else {
+    titleClasses =
+        "card__part__info-container__title card__part__info-container__title--bold";
+    interactiveContainerClasses = "card__part__interactive-container";
+}
+---
+
+{
+    name && (
+        <div class="card" data-card={id}>
+            <div class={part1Classes}>
+                {img && (
+                    <img
+                        src={img}
+                        alt="Imagen del plato"
+                        class="card__part__img"
+                    />
+                )}
+            </div>
+            <div class={part2Classes}>
+                <div class={infoContainerClasses}>
+                    <h2 class={titleClasses}>{name}</h2>
+                    <p class="card__part__info-container__txt">{description}</p>
+                </div>
+                <div class={interactiveContainerClasses}>
+                    {price && (
+                        <div class="card__part__interactive-container__price">
+                            {price}
+                        </div>
+                    )}
+                    <button
+                        type="button"
+                        class="card__part__interactive-container__btn--remove"
+                    >
+                        -
+                    </button>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+<style lang="scss">
+    .card {
+        display: flex;
+        border: 1px solid #ddd;
+        padding: 10px;
+        align-items: center;
+        background-color: #fff;
+        gap: 15px;
+        border: 0.2px solid #55657c30;
+    }
+
+    .card__part {
+        &--1 {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            overflow: hidden;
+
+            &__no-image {
+                display: none;
+            }
+        }
+
+        &--2 {
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        &__img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        &__info-container {
+            flex: 1;
+
+            &__full-width {
+                flex: 1;
+            }
+
+            &__title {
+                font-size: 18px;
+                font-weight: 500;
+
+                &--bold {
+                    font-weight: bold;
+                }
+            }
+
+            &__txt {
+                font-size: 14px;
+                color: #0000009b;
+            }
+        }
+
+        &__interactive-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 25px;
+
+            &--row {
+                flex-direction: row;
+            }
+
+            &__price {
+                font-size: 16px;
+                font-weight: bold;
+                border-radius: 7.18px;
+                padding: 5px;
+            }
+
+            &__btn--remove {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                font-size: 20px;
+                background-color: #000;
+                color: #fff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .card[data-card="0"] {;
+        .card__part {
+
+            &__info-container{
+                
+                &__title{
+                    color: #255917;
+                }
+            }
+
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #0B863A;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #0B863A;
+                    background-color: #fff;
+                    color: #0B863A;
+                }
+            }
+        }
+    }
+
+    .card[data-card="1"] {;
+        .card__part {
+
+            &__info-container{
+                
+                &__title{
+                    color: #1F703E;
+                }
+            }
+
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #309758;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #309758;
+                    background-color: #fff;
+                    color: #309758;
+                }
+            }
+        }
+    }
+
+    .card[data-card="2"] {
+        .card__part {
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #ffa500;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #ffa500;
+                    background-color: #fff;
+                    color: #ffa500;
+                }
+            }
+        }
+    }
+
+    .card[data-card="3"] {;
+        .card__part {
+
+            &__info-container{
+                
+                &__title{
+                    color: #674028;
+                }
+            }
+
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #BE7344;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #BE7344;
+                    background-color: #fff;
+                    color: #BE7344;
+                }
+            }
+        }
+    }
+
+    .card[data-card="4"] {
+        // background-color: #FFCDF8;
+
+        .card__part {
+            &__info-container {
+                &__title {
+                    color: #823752;
+                }
+            }
+
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #bd5f82;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #bd5f82;
+                    background-color: #fff;
+                    color: #bd5f82;
+                }
+            }
+        }
+    }
+
+    .card[data-card="5"] {
+        // background-color: #C3EFFF;
+
+        .card__part {
+            &__info-container {
+                &__title {
+                    color: #325767;
+                }
+            }
+
+            &__interactive-container {
+                &__price {
+                    color: #fff;
+                    background-color: #5fb7dd;
+                }
+
+                &__btn--remove {
+                    border: 1px solid #5fb7dd;
+                    background-color: #fff;
+                    color: #5fb7dd;
+                }
+            }
+        }
+    }
+</style>

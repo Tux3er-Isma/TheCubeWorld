@@ -1,0 +1,84 @@
+---
+const { title, txt, img } = Astro.props;
+---
+
+{
+    title && (
+        <header class="header">
+            <h1 class="header__title">{title}</h1>
+        </header>
+    )
+}
+
+{
+    title && (
+        <main class="main">
+            <p class="main__txt">
+                Un <b>patacón</b> es una rodaja de plátano aplastada y frita
+                hasta quedar crujiente.
+                <br />
+                los patacones pueden tener de sabor el topping que tu quieras.{" "}
+                <b>
+                    (el nombre de los toppings son el{" "}
+                    <a href="#3-1" class="main__txt__link">
+                        {" "}
+                        nombre de las arepas
+                    </a>
+                    )
+                </b>
+            </p>
+            {img && <img src={img} alt="PymeWebTeam" class="main__img" />}
+        </main>
+    )
+}
+
+<style lang="scss">
+    .header {
+        &__title {
+            font-size: 33px;
+            color: #fff;
+            margin-left: 10px;
+            font-family: "Bebas Neue", sans-serif;
+        }
+    }
+
+    .main {
+        background-color: #0000004f;
+        border-top: 2px solid #ffa600;
+        border-bottom: 2px solid #ffa600;
+        border-left: 0px;
+        border-right: 0px;
+        color: #ffffff;
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        margin-bottom: 50px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+        &__txt {
+            width: 70vw;
+            font-size: 14px;
+            margin-left: 10px;
+
+            &__link {
+                color: #1ebbff;
+                text-decoration: underline;
+
+                &:visited, &:active {
+                    color: #1ebbff;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &__img {
+            position: absolute;
+            width: 60vw;
+            height: 250px;
+            object-fit: cover;
+            right: -30vw;
+        }
+    }
+</style>

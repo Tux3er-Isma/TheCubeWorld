@@ -1,0 +1,165 @@
+---
+import Card from "./Card.astro";
+import PataconCard from "./PataconCard.astro";
+
+const { data, id, linkId } = Astro.props;
+const dataArr = Object.values(data);
+const section: any = dataArr[id];
+const sectionArr = Object.values(section);
+
+// sectionArr.slice(2).map((item, index) => console.log(typeof item));
+---
+
+<section class="section" data-section={id} id={linkId}>
+    <header class="section__header">
+        <img
+            src={section.icon}
+            alt="TheCubeWorld"
+            class="section__header__icon"
+        />
+        <h1 class="section__header__title">{section.title} <span class="section__header__title__span">{section.title2}</span></h1>
+    </header>
+    <main class="section__main">
+        {
+            sectionArr.slice(3).map((category: any, categoryIndex) => (
+                <aside class="section__main__aside" id={category[0].id}>
+                    <h2 class="section__main__aside__title">
+                        {category[0].title}
+                    </h2>
+                    <div class="section__main__aside__card-container">
+                        {category.map((item: any) => (
+                            <Card
+                                id={id}
+                                img={item.img}
+                                name={item.name}
+                                description={item.description}
+                                price={item.price}
+                            />
+                            <PataconCard 
+                                title={item.pataconTitle}
+                                txt={item.pataconTxt}
+                                img={item.pataconImg}
+                            />
+                        ))}
+                    </div>
+                </aside>
+            ))
+        }
+    </main>
+</section>
+
+<style lang="scss">
+    .section {
+        &__header {
+            margin-top: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            &__icon {
+                width: 67px;
+                height: 67px;
+            }
+
+            &__title {
+                font-size: 33px;
+                font-family: "Holtwood One SC", serif;
+                color: #fff;
+                text-align: center;
+                width: 70vw;
+                line-height: 37px;
+                padding-top: 20px;
+                padding-bottom: 20px;
+
+                &__span{
+                    margin-top: 5px;
+                    font-family: 'Kavoon', system-ui;
+                    font-size: 40px;
+                }
+            }
+        }
+
+        &__main {
+            margin-top: 20px;
+
+            &__aside {
+                &__title {
+                    color: #fff;
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: 20px;
+                    text-align: center;
+                    margin-top: 25px;
+                    margin-bottom: 20px;
+                }
+            }
+        }
+    }
+
+    [data-section="0"]{
+        .section{
+            &__header{
+                margin-top: 0px;
+                background-color:#0B863A;
+
+                &__icon{
+                    width: 50px;
+                    height: 50px;
+                }
+            }
+        }
+    }
+
+    [data-section="1"]{
+        .section{
+            &__header{
+                background-color: #309758;
+            }
+        }
+    }
+
+    [data-section="2"] {
+        .section {
+            &__header {
+                background-color: #ffa500;
+            }
+        }
+    }
+
+    [data-section="3"]{
+        .section{
+            &__header{
+                background-color: #BE7344;
+
+                &__title{
+                    width: 72vw;
+                    font-size: 30px;
+                }
+            }
+        }
+    }
+
+    [data-section="4"] {
+        .section {
+            &__header {
+                background-color: #bd5f82;
+            }
+        }
+    }
+
+    [data-section="5"] {
+        .section {
+            &__header {
+                background-color: #5293d0;
+            }
+        }
+    }
+
+    // [data-section="1"]{
+    //     .section{
+    //         &__header{
+    //             background-color: #0B863A;
+    //         }
+    //     }
+    // }
+</style>

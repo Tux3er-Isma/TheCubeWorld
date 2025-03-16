@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Cancel/Header/Header.astro";
+import Main from "../components/Cancel/Main/Main.astro";
+import Popup from "../components/Cancel/Popup/Popup.astro";
+---
+
+<Layout title="Cancelación">
+    <Header></Header>
+    <Main></Main>
+</Layout>
+
+<style is:global lang="scss">
+    body{
+        overflow: hidden;
+        background-color: #151515;
+        width: 100vw;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+</style>

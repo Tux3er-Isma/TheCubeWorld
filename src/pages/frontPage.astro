@@ -1,0 +1,122 @@
+---
+import Layout from "../layouts/Layout.astro";
+import bg from "../assets/FrontPage/repeat-bg.png";
+import Languages from "../components/FrontPage/Languages.astro";
+import Quim from "../assets/Header/hero-img.png";
+---
+
+<Layout title="Escoge un idioma">
+    <img src={bg.src} alt="TheCubeWorld" class="bg">
+    <header class="header">
+        <h1 class="header__title">LA CARTA</h1>
+        <p class="header__subtitle">Escoge un idioma</p>
+    </header>
+    <main class="main">
+        <div class="main__container">
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/8/89/Bandera_de_Espa%C3%B1a.svg"
+                link="/carta"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg"
+                link="/en/menu"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Catalonia.svg"
+                link="/cat/carta"
+            />
+        </div>
+        <div class="main__container">
+            <Languages
+            flag="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/255px-Flag_of_France.svg.png"
+            link="/fr/menu"
+        />
+        <Languages
+            flag="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/255px-Flag_of_Germany.svg.png"
+            link="/al/speisekarte"
+        />
+        <Languages
+            flag="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/1200px-Flag_of_Italy.svg.png"
+            link="/it/menu"
+        />
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__bg"></div>
+        <img src={Quim.src} alt="TheCubeWorld" class="footer__img">
+    </footer>
+</Layout>
+
+<style lang="scss">
+    body{
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100vh;
+        overflow-y: hidden;
+    }
+
+    .bg{
+        z-index: -1;
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+    }
+
+    .header{
+        margin-top: 85px;
+        margin-bottom: 25px;
+        width: 100%;
+        text-align: center;
+
+        &__title{
+            color: #fff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 87.69px;
+        }
+
+        &__subtitle{
+            color: #fff;
+            font-size: 17.94px;
+        }
+    }
+
+    .main{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 30px;
+
+        &__container{
+            display: flex;
+            gap: 30px;
+        }
+    }
+
+    .footer{
+        position: relative;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+
+        &__bg{
+            width: 15  0vw;
+            height: 228px;
+            background-color: #f70;
+            position: absolute;
+            bottom: 0px;
+            border-radius: 80%;
+
+        }
+
+        &__img{
+            width: 100vw;
+            transform: rotateY(180deg);
+            bottom: 0px;
+        }
+    }
+</style>

@@ -1,0 +1,115 @@
+---
+const { txt } = Astro.props;
+---
+
+<div class="search-bar">
+    <i class="fa-solid fa-magnifying-glass search-bar__icon"></i>
+    <input type="text" placeholder={txt} class="search-bar__inpt" />
+</div>
+
+<style lang="scss">
+    .search-bar {
+        background-color: #fff;
+        color: #000;
+        height: 40px;
+        width: 65vw;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        &__icon {
+            margin-left: 10px;
+            font-size: 15px;
+        }
+
+        &__inpt {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 15px;
+            font-family: "Poppins", sans-serif;
+            color: #000000;
+            padding: 0 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            &::placeholder {
+                font-family: "Poppins", sans-serif;
+            }
+        }
+    }
+</style>
+
+<script is:inline>
+document.addEventListener("DOMContentLoaded", () => {
+    const searchBarInpt = document.querySelector(".search-bar__inpt");
+    const sections = document.querySelectorAll(".section");
+    
+    searchBarInpt.addEventListener("keyup", (evt) => {
+        const searchText = evt.target.value.toLowerCase().trim();
+        
+        // Handle empty search - show everything
+        if (searchText === "") {
+            sections.forEach(section => {
+                section.style.display = "block";
+                section.querySelectorAll(".section__main__aside").forEach(aside => {
+                    aside.style.display = "block";
+                });
+                section.querySelectorAll(".section__main__aside__card-container").forEach(container => {
+                    container.style.display = "block";
+                });
+                section.querySelectorAll(".dish-card").forEach(card => {
+                    card.style.display = "flex";
+                });
+            });
+            return;
+        }
+        
+        // Process search
+        sections.forEach((section) => {
+            let sectionHasVisibleAsides = false;
+            const asides = section.querySelectorAll(".section__main__aside");
+            
+            asides.forEach((aside) => {
+                const categoryTitle = aside.querySelector(".section__main__aside__title").textContent.toLowerCase();
+                const cardContainer = aside.querySelector(".section__main__aside__card-container");
+                const cards = cardContainer.querySelectorAll(".dish-card");
+                
+                // Verificar si el título de la categoría coincide
+                const categoryTitleMatches = categoryTitle.includes(searchText);
+                
+                // Verificar si alguna tarjeta coincide
+                let hasVisibleCards = false;
+                cards.forEach((card) => {
+                    const cardTitle = card.querySelector(".dish-card__title").textContent.toLowerCase();
+                    const cardText = card.querySelector(".dish-card__txt").textContent.toLowerCase();
+                    
+                    const cardMatches = cardTitle.includes(searchText) || cardText.includes(searchText);
+                    
+                    // Si el título de categoría coincide, mostrar todas las tarjetas
+                    // Si no, mostrar solo las tarjetas que coincidan
+                    card.style.display = (categoryTitleMatches || cardMatches) ? "flex" : "none";
+                    
+                    if (cardMatches) {
+                        hasVisibleCards = true;
+                    }
+                });
+                
+                // Mostrar la categoría si el título coincide o si hay tarjetas visibles
+                const asideIsVisible = categoryTitleMatches || hasVisibleCards;
+                aside.style.display = asideIsVisible ? "block" : "none";
+                
+                if (asideIsVisible) {
+                    sectionHasVisibleAsides = true;
+                }
+            });
+            
+            // Mostrar la sección solo si tiene categorías visibles
+            section.style.display = sectionHasVisibleAsides ? "block" : "none";
+        });
+    });
+});
+</script>

@@ -1,0 +1,88 @@
+---
+import { SignIn } from "auth-astro/components";
+import { getSession } from "auth-astro/server";
+const session = await getSession(Astro.request);
+---
+
+<div class="popup">
+    <header class="popup__header">
+        <h1 class="popup__header__title">¡ESPERA!</h1>
+        <p class="popup__header__txt">
+            Antes de girar la ruleta tendrás que <a
+                class="popup__header__txt__link">iniciar sesión</a
+            > y<br /> poner una reseña positiva ;)
+        </p>
+    </header>
+    <SignIn type="button" class="popup__btn" provider={"google"}>
+        <img
+            src="https://img.icons8.com/?size=512&id=17949&format=png"
+            alt="Google"
+            class="popup__btn__icon"
+        />
+        Iniciar sesión con Google
+    </SignIn>
+    <div class="popup-credentials">
+        {session?.user?.name && (
+            <p class="popup-credentials__name">{session.user.name}</p>
+        )}
+    </div>
+</div>
+
+
+<style lang="scss">
+    .popup {
+        width: 666px;
+        height: 415px;
+        position: absolute;
+        border: 9px solid #603b2a;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 77px;
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 22px;
+                text-align: center;
+
+                &__link {
+                    text-decoration: underline;
+                    color: #603b2a;
+                    font-weight: 100;
+                }
+            }
+        }
+
+        &__btn {
+            background-color: #fff;
+            border: 3px solid #7b4902;
+            border-radius: 39.5px;
+            width: 338px;
+            height: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            font-size: 19px;
+            color: #7b4902;
+
+            &__icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+</style>

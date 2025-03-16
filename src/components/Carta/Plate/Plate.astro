@@ -1,0 +1,441 @@
+---
+// Usamos node-fetch para hacer el GET desde el servidor
+const { title } = Astro.props;
+---
+
+<div class="plate-container">
+    <i class="fa-solid fa-x plate-container__close-icon"></i>
+    <h1 class="plate-container__title">{title}</h1>
+    <div class="plate-container__card-container"></div>
+    <div class="plate-container__total-container">
+        <h2 class="plate-container__total-container__title">TOTAL:</h2>
+        <div class="plate-container__total-container__price-container">
+            <span class="plate-container__total-container__price"></span>
+            <span class="plate-container__total-container__price--icon">€</span>
+        </div>
+    </div>
+</div>
+
+<style lang="scss">
+    .plate-container {
+        transform: translateY(-85vh);
+        position: fixed;
+        width: 100vw;
+        background-color: #fff4eb;
+        top: 0px;
+        z-index: 3;
+        height: 80vh;
+        border-radius: 0px 0px 49px 49px;
+        outline: 2px solid #989898;
+        box-shadow: 1px 1px 10px 0px #686868;
+        overflow-y: scroll;
+
+        @keyframes go-down {
+            0% {
+                transform: translateY(-85vh);
+            }
+            100% {
+                transform: translateY(0vh);
+            }
+        }
+
+        @keyframes go-up {
+            0% {
+                transform: translateY(0vh);
+            }
+            100% {
+                transform: translateY(-85vh);
+            }
+        }
+
+        &__close-icon {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-weight: 900;
+            font-size: 25px;
+        }
+
+        &__title {
+            margin-top: 2%;
+            color: #603b2a;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 70px;
+            font-weight: 400;
+            text-align: center;
+            position: relative;
+            top: 18px;
+        }
+
+        &__card-container {
+            margin-left: 5px;
+            height: 60vh;
+            overflow-y: scroll;
+            margin-top: 30px;
+        }
+
+        &__total-container {
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            bottom: 10px;
+            background-color: #fff4eb;
+            padding-top: 5px;
+            box-shadow: 0 -5px 10px rgba(119, 119, 119, 0.3); /* Sombra hacia arriba */
+
+            &__title{
+                font-weight: 500;
+                font-size: 16px;
+            }
+
+            &__price-container{
+                display: flex;
+                background-color: #52D060;
+                border: 1.05px solid #0D6010;
+                color: #0D6010;
+                width: fit-content;
+                padding: 5px;
+                border-radius: 30px;
+                text-align: center;
+                font-weight: 500;
+            }
+        }
+    }
+</style>
+
+<script is:inline>
+    let plateData = JSON.parse(localStorage.getItem("dishes"));
+    const plateMenuContainer = document.querySelector(".plate-container");
+    const cardContainer = document.querySelector(
+        ".plate-container__card-container",
+    );
+    const totalPrice = document.querySelector(
+        ".plate-container__total-container__price",
+    );
+
+    let priceStorageData = JSON.parse(localStorage.getItem("dishes"));
+    let priceArr = [];
+    priceStorageData.forEach((data) => {
+        let priceStr = data[2];
+        let price = priceStr.replace("€", "");
+        priceArr.push(parseFloat(price));
+    });
+
+    // Usar un acumulador para la suma
+    let total = 0;
+    for (let i = 0; i < priceArr.length; i++) {
+        total += priceArr[i];
+    }
+
+    // Actualizar el total en el HTML
+    totalPrice.innerHTML = total.toFixed(2); // .toFixed(2) para mostrar dos decimales
+    const createCard = (
+                name,
+                description,
+                priceContent,
+                imgSource,
+                dataCardId,
+            ) => {
+                console.log(imgSource);
+                //Creando Elementos
+                const card = document.createElement("DIV");
+                const part1 = document.createElement("DIV");
+                const img = document.createElement("IMG");
+                const part2 = document.createElement("DIV");
+                const infoContainer = document.createElement("DIV");
+                const title = document.createElement("H2");
+                const txt = document.createElement("P");
+                const interactiveContainer = document.createElement("DIV");
+                const priceCard = document.createElement("DIV");
+                const btn = document.createElement("BUTTON");
+
+                //Clases
+                card.classList.add("card");
+                part1.classList.add("card__part", "card__part--1");
+                img.classList.add("card__part__img");
+                part2.classList.add("card__part", "card__part--2");
+                infoContainer.classList.add("card__part__info-container");
+                txt.classList.add("card__part__info-container__txt");
+                if (description == "") {
+                    interactiveContainer.classList.add(
+                        "card__part__interactive-container",
+                        "card__part__interactive-container--row",
+                    );
+                    title.classList.add("card__part__info-container__title");
+                } else {
+                    interactiveContainer.classList.add(
+                        "card__part__interactive-container",
+                    );
+                    title.classList.add(
+                        "card__part__info-container__title",
+                        "card__part__info-container__title--bold",
+                    );
+                }
+                priceCard.classList.add(
+                    "card__part__interactive-container__price",
+                );
+                btn.classList.add(
+                    "card__part__interactive-container__btn--remove",
+                );
+
+                //Content
+                card.setAttribute("data-card", dataCardId);
+                title.innerHTML = name;
+                txt.innerHTML = description;
+                priceCard.innerHTML = priceContent;
+                if (imgSource != "") {
+                    img.setAttribute("src", imgSource);
+                } else {
+                    part1.style.display = "none";
+                }
+                btn.innerHTML = "-";
+
+                infoContainer.appendChild(title);
+                infoContainer.appendChild(txt);
+                interactiveContainer.appendChild(priceCard);
+                interactiveContainer.appendChild(btn);
+                part1.appendChild(img);
+                part2.appendChild(infoContainer);
+                part2.appendChild(interactiveContainer);
+                card.appendChild(part1);
+                card.appendChild(part2);
+                cardContainer.appendChild(card);
+
+                //Estilos
+                const styles = document.createElement("STYLE");
+                styles.innerHTML = `
+        .card {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    background-color: #fff4eb;
+    gap: 15px;
+}
+
+.card__part--1 {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card__part--1__no-image {
+    display: none;
+}
+
+.card__part--2 {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__part__img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.card__part__info-container {
+    flex: 1;
+}
+
+.card__part__info-container__full-width {
+    flex: 1;
+}
+
+.card__part__info-container__title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.card__part__info-container__title--bold {
+    font-weight: bold;
+}
+
+.card__part__info-container__txt {
+    font-size: 14px;
+    color: #0000009b;
+}
+
+.card__part__interactive-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.card__part__interactive-container--row {
+    flex-direction: row;
+}
+
+.card__part__interactive-container__price {
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 7.18px;
+    padding: 5px;
+}
+
+.card__part__interactive-container__btn--remove {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 20px;
+    background-color: #fff;
+    color: #C70E0E;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #C70E0E;
+}
+.card[data-card="0"] .card__part__info-container__title {
+    color: #255917;
+}
+
+.card[data-card="0"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #0B863A;
+}
+
+.card[data-card="1"] .card__part__info-container__title {
+    color: #1F703E;
+}
+
+.card[data-card="1"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #309758;
+}
+
+.card[data-card="2"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #ffa500;
+}
+
+
+.card[data-card="3"] .card__part__info-container__title {
+    color: #674028;
+}
+
+.card[data-card="3"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #BE7344;
+}
+
+
+.card[data-card="4"] .card__part__info-container__title {
+    color: #823752;
+}
+
+.card[data-card="4"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #bd5f82;
+}
+
+
+.card[data-card="5"] .card__part__info-container__title {
+    color: #325767;
+}
+
+.card[data-card="5"] .card__part__interactive-container__price {
+    color: #fff;
+    background-color: #5fb7dd;
+}
+
+
+
+        `;
+                document.body.appendChild(styles);
+
+                //Funcionalidad botones eliminar
+                function updateTotalPrice() {
+                    let priceStorageData = JSON.parse(
+                        localStorage.getItem("dishes"),
+                    );
+                    let priceArr = [];
+                    priceStorageData.forEach((data) => {
+                        let priceStr = data[2];
+                        let price = priceStr.replace("€", "");
+                        priceArr.push(parseFloat(price));
+                    });
+
+                    // Usar un acumulador para la suma
+                    let total = priceArr.reduce((acc, price) => acc + price, 0);
+
+                    // Actualizar el total en el HTML
+                    totalPrice.innerHTML = total.toFixed(2); // .toFixed(2) para mostrar dos decimales
+                }
+
+                // Funcionalidad para el botón de eliminar
+                // Funcionalidad para el botón de eliminar
+                btn.addEventListener("click", () => {
+                    let finalDishesArr = JSON.parse(
+                        localStorage.getItem("dishes"),
+                    );
+                    let dishArr = [
+                        name,
+                        description,
+                        priceContent,
+                        imgSource,
+                        dataCardId, // Este ID es importante para identificar el plato
+                    ];
+
+                    // Buscar el índice del primer plato que coincida con el nombre y el ID
+                    const dishIndex = finalDishesArr.findIndex(
+                        (dish) =>
+                            dish[0] === dishArr[0] && dish[4] === dishArr[4],
+                    );
+
+                    if (dishIndex !== -1) {
+                        // Eliminar el plato encontrado
+                        finalDishesArr.splice(dishIndex, 1);
+
+                        // Guardar el array actualizado de platos en localStorage
+                        localStorage.setItem(
+                            "dishes",
+                            JSON.stringify(finalDishesArr),
+                        );
+
+                        // Eliminar la tarjeta del DOM
+                        card.style.display = "none";
+
+                        // Actualizar la cantidad de platos en el menú
+                        let plateAmount = document.querySelector(
+                            ".nav__part__plate-container__amount",
+                        );
+                        plateAmount.innerHTML = finalDishesArr.length;
+
+                        // Actualizar el total después de la eliminación
+                        updateTotalPrice();
+                    }
+                });
+            };
+
+    plateData.forEach((plate) => {
+        createCard(plate[0], plate[1], plate[2], plate[3], plate[4]);
+    });
+
+    //     let startY = 0;
+
+    // plateMenuContainer.addEventListener("touchstart", (e) => {
+    //     startY = e.touches[0].clientY; // Guardar la posición inicial del toque
+    // }, { passive: true });
+
+    // plateMenuContainer.addEventListener("touchmove", (e) => {
+    //     let currentY = e.touches[0].clientY;
+    //     let deltaY = startY - currentY; // Diferencia entre inicio y posición actual
+
+    //     if (deltaY < 10) { // Si el usuario desliza hacia arriba más de 50px
+    //         console.log("Swipe detectado");
+    //         plateMenuContainer.style.animation = 'go-up .3s forwards ease-in-out';
+    //         document.body.style.overflow = 'hidden'; // Agregar la animación
+    //     }
+
+    // });
+</script>

@@ -1,0 +1,99 @@
+---
+const { itemsArr } = Astro.props;
+import Item from "./Item.astro"
+---
+
+<menu class="container">
+    {itemsArr.map((item: [string, string]) => {
+        const [name, link] = item;
+        return <Item name={name} link={link} />;
+    })}    
+    
+    <div class="container__bar">
+        <div class="container__bar__mini-bar"></div>
+    </div>
+</menu>
+
+<style lang="scss">
+    .container{
+        width: 100%;
+        height: 70px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        gap: 20px;
+        flex-wrap: nowrap;
+        padding: 0 10px;
+        align-items: center;
+        
+        /* Hide scrollbar but maintain functionality */
+        -ms-overflow-style: none;  /* For Internet Explorer and Edge */
+        scrollbar-width: none;  /* For Firefox */
+        
+        &::-webkit-scrollbar {
+            display: none;  /* For Chrome, Safari, and Opera */
+        }
+
+        &__bar{
+            width: 100vw;
+            background-color: #eee;
+            height: 5px;
+            position: absolute;
+            bottom: 0px;
+            left: 0px;
+
+            &__mini-bar{
+                width: 50px;
+                height: 5px;
+                position: absolute;
+                left: 0px;
+                bottom: 0px;
+                background-color: #FFA500;
+                transition: all .5s;
+            }
+        }
+    }
+</style>
+<script is:inline>
+    const items = document.querySelectorAll(".item");
+    const miniBar = document.querySelector(".container__bar__mini-bar");
+    const container = document.querySelector(".container");
+    let activeItem = null;
+
+    function updateMiniBarPosition(animate = true) {
+        if (!activeItem) return;
+
+        const rect = activeItem.getBoundingClientRect();
+        const offsetLeft = rect.left + window.scrollX;
+
+        if (!animate) {
+            miniBar.style.transition = "none"; // Sin animación al hacer scroll
+        } else {
+            miniBar.style.transition = "left 0.5s ease"; // Animación al cambiar de item
+        }
+
+        miniBar.style.left = `${offsetLeft}px`;
+    }
+
+    items.forEach((item) => {
+        item.addEventListener("click", () => {
+            activeItem = item;
+            updateMiniBarPosition(true); // Con animación al cambiar de item
+        });
+    });
+
+    container.addEventListener("scroll", () => {
+        updateMiniBarPosition(false); // Sin animación al hacer scroll
+    });
+
+    window.addEventListener('scroll', (evt) => {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        // Comprobar si la sección está visible
+        if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
+            console.log('Sección visible:', section.id);
+        }
+    });
+});
+</script>

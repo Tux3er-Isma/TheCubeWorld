@@ -358,11 +358,10 @@ import "@fontsource-variable/antonio";
 
 	.content {
 		position: relative;
-		bottom: 35px;
+		// bottom: 35px;
 		/* Este es el inner shadow */
 		margin-left: 5vw;
 		&__header {
-			height: fit-content;
 			&__title {
 				font-family: "Bebas Neue", sans-serif;
 				font-size: 102px;
@@ -719,13 +718,15 @@ import "@fontsource-variable/antonio";
 			&__header {
 				// margin-top: 80px;
 				// margin-bottom: 20px;
+				height: 16no0px;
 
 				&__title {
 					font-size: 80px;
-					line-height: 100px;
+					line-height: 1.1;
 				}
 
 				&__subtitle {
+					line-height: 1.1;
 				}
 			}
 
@@ -841,6 +842,14 @@ import "@fontsource-variable/antonio";
 		".content__header__subtitle--color",
 	).innerHTML;
 	console.log(restaurant);
+
+	const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+	const code = Array.from(
+		{ length: 14 },
+		() => caracteres[Math.floor(Math.random() * caracteres.length)],
+	).join("");
+
+	console.log(code); // Ejemplo de salida: A834U0JFAFJ983
 
 	const today = new Date();
 	const oneYearLater = new Date();
@@ -997,6 +1006,8 @@ import "@fontsource-variable/antonio";
 
 		if (isValid) {
 			successPopup.style.display = "flex";
+			localStorage.setItem("code", code);
+			localStorage.setItem("restaurant", restaurant);
 			try {
 				const res = await fetch("/api/reservation.json", {
 					method: "POST",
@@ -1012,6 +1023,7 @@ import "@fontsource-variable/antonio";
 						hour: timeValue,
 						restaurant: restaurant,
 						allergy: allergyValue,
+						code: code,
 					}),
 				});
 				const data = await res.json();
@@ -1022,6 +1034,8 @@ import "@fontsource-variable/antonio";
 					dateInput.value = "";
 					timeInput.value = "";
 					allergyInput.value = "";
+					emailInput.value = "";
+					phoneInput.value = ""
 				}, 1000);
 			} catch (err) {
 				console.error(err);

@@ -1,0 +1,98 @@
+---
+const { txt, itemsArr, titlePlate } = Astro.props;
+import SearchBar from "./SearchBar.astro";
+import PlateIcon from "../../../assets/Carta/Plate.png";
+import Menu from "./Menu.astro";
+import Plate from "../Plate/Plate.astro";
+---
+
+<nav class="nav">
+    <div class="nav__part">
+        <Plate title={titlePlate} />
+        <a href="/frontPage"><i class="fa-solid fa-chevron-left nav__part__return"></i></a>
+        <SearchBar txt={txt} />
+        <div class="nav__part__plate-container">
+            <img
+                src={PlateIcon.src}
+                alt="TheCubeWorld"
+                class="nav__part__plate-container__plate"
+            />
+            <div class="nav__part__plate-container__amount">0</div>
+        </div>
+    </div>
+    <div class="nav__part">
+        <Menu itemsArr={itemsArr} />
+    </div>
+</nav>
+
+<style lang="scss">
+    .nav {
+        position: fixed;
+        z-index: 2;
+        background: rgba(0, 0, 0, 0.51);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(15.1px);
+        -webkit-backdrop-filter: blur(15.1px);
+        border: 1px solid rgba(0, 0, 0, 0.17);
+
+        &__part {
+            width: 100vw;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            background-color: transparent;
+
+            &__return {
+                color: #fff;
+                font-size: 17px;
+                font-weight: bold;
+            }
+
+            &__plate-container {
+                position: relative;
+                display: flex;
+                justify-content: flex-end;
+                align-items: flex-end;
+
+                &__plate {
+                    width: 45px;
+                    height: 45px;
+                    object-fit: cover;
+                }
+
+                &__amount {
+                    position: absolute;
+                    background-color: #61ff61;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 5px;
+                    font-size: 12px;
+                    text-align: center;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+</style>
+
+<script is:inline>
+    const iconPlateContainer = document.querySelector('.nav__part__plate-container');
+    const plateContainer = document.querySelector('.plate-container');
+    const plateCloseIcon = document.querySelector('.plate-container__close-icon');
+    iconPlateContainer.addEventListener('click', () =>{
+        plateContainer.style.animation = 'go-down .3s forwards ease-in-out';
+    })
+
+    plateCloseIcon.addEventListener('click', () =>{
+        plateContainer.style.animation = 'go-up .3s forwards ease-in-out';
+    })
+    let plateAmount = document.querySelector(
+        ".nav__part__plate-container__amount",
+    );
+    plateAmount.innerHTML = JSON.parse(localStorage.getItem("dishes")).length;
+</script>
