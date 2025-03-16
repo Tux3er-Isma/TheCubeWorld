@@ -405,8 +405,6 @@ if (!initialData || initialData.length === 0) {
                     return {
                         nombre: match[1].trim(), // Nombre completo
                         numero: parseInt(match[2], 10), // Número de estrellas
-                        comentario: match[3]?.trim() || null, // Comentario (si hay)
-                        imagen: match[4]?.trim() || null, // Imagen (si hay)
                     };
                 }
 
@@ -450,7 +448,10 @@ if (!initialData || initialData.length === 0) {
                         }
                         deleteUser();
                     } else {
-                        alert("No se ha registrado el usuario");
+                        console.log("No se ha registrado al ususario")
+                        spin.addEventListener('click', () =>{
+                            alert("No existes en la base de datos")
+                        })
                     }
 
                     console.log(googleName);

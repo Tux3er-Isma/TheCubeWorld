@@ -130,10 +130,6 @@ export const POST: APIRoute = async ({ params, request }) => {
         <p><strong>Alergias:</strong> ${allergyTxt}</p>
         <p><strong>Restaurante:</strong> ${restaurant}</p>
       </div>
-      <div class="footer">
-        <p>Para más detalles, visita nuestro sitio web.</p>
-        <p><a href="https://www.thecubeday.com" target="_blank">Visita THECUBE</a></p>
-      </div>
     </div>
   </body>
 </html>

@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Cancel/Header/Header.astro";
 import Main from "../components/Cancel/Main/Main.astro";
-import Popup from "../components/Cancel/Popup/Popup.astro";
 ---
 
 <Layout title="Cancelación">
@@ -10,10 +9,10 @@ import Popup from "../components/Cancel/Popup/Popup.astro";
     <Main></Main>
 </Layout>
 
-<style is:global lang="scss">
+<style lang="scss">
     body{
         overflow: hidden;
-        background-color: #151515;
+        background-color: #151515 !important;
         width: 100vw;
         min-height: 100vh;
         display: flex;

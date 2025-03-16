@@ -32,15 +32,83 @@ export const POST: APIRoute = async ({ params, request }) => {
         })
 
         let direction;
+        let from;
         if (details[0].restaurant == "DAY"){
+            from = "thecubeday@thecubeworld.net";
             direction = "Carrer dels Castellers de Tarragona, 1, local 3, 43002 Tarragona"
         } else if (details[0].restaurant == "FUSION"){
+            from = "thecubefusion@thecubeworld.net";
             direction = "43002 Tarragona"
         } else {
+            from = "thecubedelafont@thecubeworld.net";
             direction = "Plaça de la Font, 31, 43003 Tarragona";
         }
 
         let mailDetails = ([
+            {
+                from: from,
+                to: "thecubedayday@gmail.com",
+                subject: `Se ha cancelado la reserva de THECUBE${details[0].restaurant.toUpperCase()}`,
+                html: `
+                <html>
+          <head>
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                padding: 20px;
+              }
+              .container {
+                background-color: #ffffff;
+                border-radius: 8px;
+                padding: 20px;
+                max-width: 600px;
+                margin: 0 auto;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+              }
+              h1 {
+                color: #333;
+                text-align: center;
+              }
+              .reservation-details {
+                margin-top: 20px;
+                font-size: 16px;
+                color: #555;
+              }
+              .reservation-details p {
+                margin: 8px 0;
+              }
+              .footer {
+                text-align: center;
+                font-size: 14px;
+                color: #777;
+                margin-top: 40px;
+              }
+              .footer a {
+                color: #007BFF;
+                text-decoration: none;
+              }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <h1>Detalles de la cancelación en THECUBE${details[0].restaurant.toUpperCase()}</h1>
+              <div class="reservation-details">
+                <p><strong>Nombre del cliente:</strong> ${details[0].name}</p>
+                <p><strong>Email del cliente:</strong> ${details[0].email}</p>
+                <p><strong>Número de Teléfono del cliente:</strong> ${details[0].phone}</p>
+                <p><strong>Fecha:</strong> ${details[0].date}</p>
+                <p><strong>Hora:</strong> ${details[0].hour}</p>
+                <p><strong>Número de personas:</strong> ${details[0].people}</p>
+                <p><strong>Alergias:</strong> ${details[0].allergyTxt}</p>
+                <p><strong>Restaurante:</strong> ${details[0].restaurant}</p>
+              </div>
+            </div>
+          </body>
+        </html>
+        
+                `
+            },
             {
                 from: "noreply@thecubeworld.net",
                 to: details[0].email,
