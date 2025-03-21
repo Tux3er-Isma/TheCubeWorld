@@ -245,12 +245,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Ibèrica",
-                "price": "10.50€",
-                "description": "Formatge ratllat, ou fregit i pernil ibèric (opcional tomàquet en rodanxes).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Napolitana",
                 "price": "10.50€",
                 "description": "El sabor italià amb salsa bolonyesa, una mica de formatge parmesà i formatge ratllat."
@@ -266,11 +260,6 @@
                 "name": "Americana",
                 "price": "10.50€",
                 "description": "Un toc americà amb bacó, ou fregit, formatge ratllat."
-            },
-            {
-                "name": "Bomba Carnívora",
-                "price": "11.50€",
-                "description": "Si t'agrada la carnívora, però vols pujar el nivell. Carn mechada, formatge ratllat, plàtan fregit i ou fregit. Podràs amb ella?"
             },
             {
                 "name": "Reina Pepiada",
@@ -306,45 +295,10 @@
                 "img2": "/planta.png"
             },
             {
-                "name": "Mery Veggie",
-                "price": "11.50€",
-                "description": "Arepa vegana amb enciam, tomàquet, alvocat, julivert i heura.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Vegetata",
-                "price": "11.50€",
-                "description": "Plàtan fregit, barreja d'heura i formatge ratllat (opció de formatge veggie)."
-            },
-            {
-                "name": "Bomba de Pollastre",
-                "price": "11.50€",
-                "description": "Barreja de 'Reina' amb plàtan fregit, ou fregit i formatge ratllat.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Piolín",
                 "price": "11.50€",
                 "description": "Pollastre esfilagarsat prèviament bullit amb crema de formatge, ceba caramel·litzada i plàtan fregit (opció formatge ratllat).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Bomba Pèl-roja",
-                "price": "11.50€",
-                "description": "Pollastre guisat amb plàtan fregit, ou fregit i formatge ratllat.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Pabellón",
-                "price": "12.50€",
-                "description": "Carn mechada amb plàtan fregit, fesols negres i formatge blanc."
-            },
-            {
-                "name": "Silvestre",
-                "price": "12.50€",
-                "description": "Carn mechada amb crema de formatge, salsa brava, formatge ratllat, ceba fregida i ou fregit.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
-                "img2": "/silvestre.png"
             },
             {
                 "name": "A Contra corrent",
@@ -358,8 +312,54 @@
                 "description": "Barreja de carn esmicolada i ají, amb guacamole i mongetes negres (caraotas)."
             },
             {
-                "name": "Cavaller",
+                "name": "Bomba Carnívora",
                 "price": "13.50€",
+                "description": "Si t'agrada la carnívora, però vols pujar el nivell. Carn mechada, formatge ratllat, plàtan fregit i ou fregit. Podràs amb ella?"
+            },
+            {
+                "name": "Silvestre",
+                "price": "13.50€",
+                "description": "Carn mechada amb crema de formatge, salsa brava, formatge ratllat, ceba fregida i ou fregit.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                "img2": "/silvestre.png"
+            },
+            {
+                "name": "Bomba Pèl-roja",
+                "price": "13.50€",
+                "description": "Pollastre guisat amb plàtan fregit, ou fregit i formatge ratllat.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Ibèrica",
+                "price": "13.50€",
+                "description": "Formatge ratllat, ou fregit i pernil ibèric (opcional tomàquet en rodanxes).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Mery Veggie",
+                "price": "13.50€",
+                "description": "Arepa vegana amb enciam, tomàquet, alvocat, julivert i heura.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Vegetata",
+                "price": "13.50€",
+                "description": "Plàtan fregit, barreja d'heura i formatge ratllat (opció de formatge veggie)."
+            },
+            {
+                "name": "Bomba de Pollastre",
+                "price": "13.50€",
+                "description": "Barreja de 'Reina' amb plàtan fregit, ou fregit i formatge ratllat.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pabellón",
+                "price": "13.50€",
+                "description": "Carn mechada amb plàtan fregit, fesols negres i formatge blanc."
+            },
+            {
+                "name": "Cavaller",
+                "price": "14.50€",
                 "description": "Carn mechada amb plàtan fregit, ou, fesols negres i formatge blanc (opció alvocat).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -429,19 +429,19 @@
             },
             {
                 "name": "Pollastre i Formatge",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carn Esmicolada",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carn Esmicolada i Formatge",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -453,7 +453,7 @@
             },
             {
                 "name": "Pollastre Guisat i Formatge",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
@@ -483,7 +483,7 @@
             },
             {
                 "name": "Pizza",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "Salsa Bolonyesa, pernil i formatge.",
                 "img": ""
             },

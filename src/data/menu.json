@@ -233,12 +233,6 @@
                 "img2": "/minion.png"
             },
             {
-                "name": "Ibérica",
-                "price": "10.50€",
-                "description": "Queso rallado, huevo frito y jamón ibérico (opcional tomate en rodajas).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Vegetariana",
                 "price": "10.50€",
                 "description": "Queso rallado, huevo frito y aguacate molido (opcional tomate en rodajas).",
@@ -270,11 +264,6 @@
                 "name": "Americana",
                 "price": "10.50€",
                 "description": "Un toque americano con bacon, huevo frito, queso rallado."
-            },
-            {
-                "name": "Bomba Carnívora",
-                "price": "11.50€",
-                "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?"
             },
             {
                 "name": "Reina Pepiada",
@@ -310,33 +299,10 @@
                 "img2": "/planta.png"
             },
             {
-                "name": "Mery Veggie",
-                "price": "11.50€",
-                "description": "Arepa vegana con lechuga, tomate, aguacate, perejil y heura.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Vegetata",
-                "price": "11.50€",
-                "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie)."
-            },
-            {
-                "name": "Bomba de Pollo",
-                "price": "11.50€",
-                "description": "Mezcla de ‘Reina’ con plátano frito, huevo frito y queso rallado.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Piolín",
                 "price": "11.50€",
                 "description": "Pollo mechado previamente hervido con crema de queso, cebolla caramelizada y plátano frito (opción queso rallado).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Bomba Pelirroja",
-                "price": "11.50€",
-                "description": "Pollo guisado con plátano frito, huevo frito y queso rallado.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "A Contra corriente",
@@ -350,20 +316,54 @@
                 "description": "Carne mechada con plátano frito, caraotas y queso blanco."
             },
             {
-                "name": "Silvestre",
-                "price": "12.50€",
-                "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
-                "img2": "/silvestre.png"
-            },
-            {
                 "name": "Mexicana",
                 "price": "12.50€",
                 "description": "Mezcla de carne mechada y ají, con guacamole y judías negras (caraotas)."
             },
             {
-                "name": "Caballero",
+                "name": "Bomba de Pollo",
                 "price": "13.50€",
+                "description": "Mezcla de ‘Reina’ con plátano frito, huevo frito y queso rallado.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Mery Veggie",
+                "price": "13.50€",
+                "description": "Arepa vegana con lechuga, tomate, aguacate, perejil y heura.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Vegetata",
+                "price": "13.50€",
+                "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie)."
+            },
+            {
+                "name": "Bomba Pelirroja",
+                "price": "13.50€",
+                "description": "Pollo guisado con plátano frito, huevo frito y queso rallado.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Ibérica",
+                "price": "13.50€",
+                "description": "Queso rallado, huevo frito y jamón ibérico (opcional tomate en rodajas).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Silvestre",
+                "price": "13.50€",
+                "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                "img2": "/silvestre.png"
+            },
+            {
+                "name": "Bomba Carnívora",
+                "price": "13.50€",
+                "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?"
+            },
+            {
+                "name": "Caballero",
+                "price": "14.50€",
                 "description": "Carne mechada con plátano frito, huevo, caraotas y queso blanco (opción aguacate).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -433,19 +433,19 @@
             },
             {
                 "name": "Pollo y Queso",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Mechada",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Mechada y Queso",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -457,7 +457,7 @@
             },
             {
                 "name": "Pollo Guisado y Queso",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -487,7 +487,7 @@
             },
             {
                 "name": "Pizza",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "Salsa Bolognesa, jamon y queso.",
                 "img": ""
             },

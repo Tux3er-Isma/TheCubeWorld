@@ -245,12 +245,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Ibérique",
-                "price": "10.50€",
-                "description": "Fromage râpé, œuf au plat et jambon ibérique (tomate en rondelles en option).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Napolitaine",
                 "price": "10.50€",
                 "description": "La saveur italienne avec sauce bolognaise, un peu de parmesan et fromage râpé."
@@ -265,11 +259,6 @@
                 "name": "Americana",
                 "price": "10.50€",
                 "description": "Une touche américaine avec du bacon, un œuf au plat, du fromage râpé."
-            },
-            {
-                "name": "Bomba Carnivore",
-                "price": "11.50€",
-                "description": "Si vous aimez la carnivore, mais que vous voulez passer au niveau supérieur. Viande effilochée, fromage râpé, banane plantain frite et œuf au plat. Pourrez-vous la terminer ?"
             },
             {
                 "name": "Reine Pepiada",
@@ -292,12 +281,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Rousse",
-                "price": "11.50€",
-                "description": "Poulet mijoté avec fromage râpé.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Carnivore",
                 "price": "11.50€",
                 "description": "Viande effilochée mijotée avec poivrons, oignon, coriandre et fromage râpé.",
@@ -305,21 +288,10 @@
                 "img2": "/planta.png"
             },
             {
-                "name": "Mery Veggie",
+                "name": "Rousse",
                 "price": "11.50€",
-                "description": "Arepa végane avec laitue, tomate, avocat, persil et heura.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Vegetata",
-                "price": "11.50€",
-                "description": "Banane plantain frite, mélange de heura et fromage râpé (option fromage végétal)."
-            },
-            {
-                "name": "Bomba de Poulet",
-                "price": "11.50€",
-                "description": "Mélange de 'Reine' avec banane plantain frite, œuf au plat et fromage râpé.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                "description": "Poulet mijoté avec fromage râpé.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Titi",
@@ -328,28 +300,10 @@
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Bomba Rousse",
-                "price": "11.50€",
-                "description": "Poulet mijoté avec banane plantain frite, œuf au plat et fromage râpé.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "À Contre-courant",
                 "price": "12.50€",
                 "description": "Fromage de chèvre, saumon fumé et oignon caramélisé. Ajoutons de l'avocat écrasé ?",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Sylvestre",
-                "price": "12.50€",
-                "description": "Viande effilochée avec crème de fromage, sauce brava, fromage râpé, oignon frit et œuf au plat.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
-                "img2": "/silvestre.png"
-            },
-            {
-                "name": "Pavillon",
-                "price": "12.50€",
-                "description": "Viande effilochée avec banane plantain frite, haricots noirs et fromage blanc."
             },
             {
                 "name": "Mexicaine",
@@ -357,8 +311,54 @@
                 "description": "Mélange de viande effilochée et de piment, avec guacamole et haricots noirs (caraotas)."
             },
             {
-                "name": "Chevalier",
+                "name": "Ibérique",
                 "price": "13.50€",
+                "description": "Fromage râpé, œuf au plat et jambon ibérique (tomate en rondelles en option).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Mery Veggie",
+                "price": "13.50€",
+                "description": "Arepa végane avec laitue, tomate, avocat, persil et heura.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Vegetata",
+                "price": "13.50€",
+                "description": "Banane plantain frite, mélange de heura et fromage râpé (option fromage végétal)."
+            },
+            {
+                "name": "Bomba de Poulet",
+                "price": "13.50€",
+                "description": "Mélange de 'Reine' avec banane plantain frite, œuf au plat et fromage râpé.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pavillon",
+                "price": "13.50€",
+                "description": "Viande effilochée avec banane plantain frite, haricots noirs et fromage blanc."
+            },
+            {
+                "name": "Sylvestre",
+                "price": "13.50€",
+                "description": "Viande effilochée avec crème de fromage, sauce brava, fromage râpé, oignon frit et œuf au plat.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                "img2": "/silvestre.png"
+            },
+            {
+                "name": "Bomba Rousse",
+                "price": "13.50€",
+                "description": "Poulet mijoté avec banane plantain frite, œuf au plat et fromage râpé.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Bomba Carnivore",
+                "price": "13.50€",
+                "description": "Si vous aimez la carnivore, mais que vous voulez passer au niveau supérieur. Viande effilochée, fromage râpé, banane plantain frite et œuf au plat. Pourrez-vous la terminer ?"
+            },
+            {
+                "name": "Chevalier",
+                "price": "14.50€",
                 "description": "Viande effilochée avec banane plantain frite, œuf, haricots noirs et fromage blanc (option avocat).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }, 
@@ -428,19 +428,19 @@
             },
             {
                 "name": "Poulet et Fromage",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Viande Effilochée",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Viande Effilochée et Fromage",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -452,7 +452,7 @@
             },
             {
                 "name": "Poulet Mijoté et Fromage",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -482,7 +482,7 @@
             },
             {
                 "name": "Pizza",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "Sauce Bolognaise, jambon et fromage.",
                 "img": ""
             },

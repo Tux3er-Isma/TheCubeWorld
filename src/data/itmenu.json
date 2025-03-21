@@ -245,12 +245,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Ibérica",
-                "price": "10.50€",
-                "description": "Formaggio grattugiato, uovo fritto e prosciutto iberico (pomodoro a fette opzionale).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Napolitana",
                 "price": "10.50€",
                 "description": "Il sapore italiano con salsa bolognese, un po' di parmigiano e formaggio grattugiato."
@@ -265,11 +259,6 @@
                 "name": "Americana",
                 "price": "10.50€",
                 "description": "Un tocco americano con bacon, uovo fritto, formaggio grattugiato."
-            },
-            {
-                "name": "Bomba Carnivora",
-                "price": "11.50€",
-                "description": "Se ti piace la carnivora, ma vuoi alzare il livello. Carne sfilacciata, formaggio grattugiato, platano fritto e uovo fritto. Potrai gestirla?"
             },
             {
                 "name": "Reina Pepiada",
@@ -305,40 +294,10 @@
                 "img2": "/planta.png"
             },
             {
-                "name": "Mery Veggie",
-                "price": "11.50€",
-                "description": "Arepa vegana con lattuga, pomodoro, avocado, prezzemolo e heura.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Vegetata",
-                "price": "11.50€",
-                "description": "Platano fritto, mix di heura e formaggio grattugiato (opzione formaggio vegano)."
-            },
-            {
-                "name": "Bomba de Pollo",
-                "price": "11.50€",
-                "description": "Mix di 'Reina' con platano fritto, uovo fritto e formaggio grattugiato.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Piolín",
                 "price": "11.50€",
                 "description": "Pollo sfilacciato precedentemente bollito con crema di formaggio, cipolla caramellata e platano fritto (opzione formaggio grattugiato).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Silvestre",
-                "price": "12.50€",
-                "description": "Carne sfilacciata con crema di formaggio, salsa brava, formaggio grattugiato, cipolla fritta e uovo fritto.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
-                "img2": "/silvestre.png"
-            },
-            {
-                "name": "Bomba Pelirroja",
-                "price": "11.50€",
-                "description": "Pollo in umido con platano fritto, uovo fritto e formaggio grattugiato.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "A Contra corriente",
@@ -347,18 +306,59 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pabellón",
-                "price": "12.50€",
-                "description": "Carne sfilacciata con platano fritto, fagioli neri e formaggio bianco."
-            },
-            {
                 "name": "Mexicana",
                 "price": "12.50€",
                 "description": "Mix di carne sfilacciata e peperoncino, con guacamole e fagioli neri."
             },
             {
-                "name": "Caballero",
+                "name": "Silvestre",
                 "price": "13.50€",
+                "description": "Carne sfilacciata con crema di formaggio, salsa brava, formaggio grattugiato, cipolla fritta e uovo fritto.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                "img2": "/silvestre.png"
+            },
+            {
+                "name": "Bomba Pelirroja",
+                "price": "13.50€",
+                "description": "Pollo in umido con platano fritto, uovo fritto e formaggio grattugiato.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Pabellón",
+                "price": "13.50€",
+                "description": "Carne sfilacciata con platano fritto, fagioli neri e formaggio bianco."
+            },
+            {
+                "name": "Ibérica",
+                "price": "13.50€",
+                "description": "Formaggio grattugiato, uovo fritto e prosciutto iberico (pomodoro a fette opzionale).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Mery Veggie",
+                "price": "13.50€",
+                "description": "Arepa vegana con lattuga, pomodoro, avocado, prezzemolo e heura.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Vegetata",
+                "price": "13.50€",
+                "description": "Platano fritto, mix di heura e formaggio grattugiato (opzione formaggio vegano)."
+            },
+            {
+                "name": "Bomba de Pollo",
+                "price": "13.50€",
+                "description": "Mix di 'Reina' con platano fritto, uovo fritto e formaggio grattugiato.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Bomba Carnivora",
+                "price": "13.50€",
+                "description": "Se ti piace la carnivora, ma vuoi alzare il livello. Carne sfilacciata, formaggio grattugiato, platano fritto e uovo fritto. Potrai gestirla?"
+            },
+            {
+                "name": "Caballero",
+                "price": "14.50€",
                 "description": "Carne sfilacciata con platano fritto, uovo, fagioli neri e formaggio bianco (opzione avocado).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -428,19 +428,19 @@
             },
             {
                 "name": "Pollo e Formaggio",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Sfilacciata",
-                "price": "6.50€",
+                "price": "7.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Sfilacciata e Formaggio",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -452,7 +452,7 @@
             },
             {
                 "name": "Pollo in Umido e Formaggio",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "",
                 "img": ""
             },
@@ -482,7 +482,7 @@
             },
             {
                 "name": "Pizza",
-                "price": "6.50€",
+                "price": "7.50€",
                 "description": "Salsa Bolognese, prosciutto e formaggio.",
                 "img": ""
             },
