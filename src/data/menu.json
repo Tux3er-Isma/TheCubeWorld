@@ -21,16 +21,16 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mexicanos",
-                "price": "14.50€",
-                "description": "Queso rallado, salsa de queso y bolognesa picante, judías negras, jalapeños y guacamole",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Reina y Queso",
                 "price": "11.50€",
                 "description": "Queso rallado, salsa de queso y mezcla de reina pepiada",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Mexicanos",
+                "price": "14.50€",
+                "description": "Queso rallado, salsa de queso y bolognesa picante, judías negras, jalapeños y guacamole",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
@@ -51,28 +51,28 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Pelirroja",
-                "price": "13.00€",
-                "description": "Patatas con queso rallado, huevo frito, pollo guisado y salsa brava",
-                "img": ""
-            },
-            {
                 "name": "Con Bacon",
                 "price": "11.50€",
                 "description": "Patatas con queso rallado, bacon cortado y salsa brava a parte",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Carnívora",
+                "name": "Bomba Pelirroja",
                 "price": "13.00€",
-                "description": "Patatas con queso rallado, huevo frito, carne mechada y salsa brava",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "description": "Patatas con queso rallado, huevo frito, pollo guisado y salsa brava",
+                "img": ""
             },
             {
                 "name": "Bomba Pollo",
-                "price": "14.00€",
+                "price": "13.00€",
                 "description": "Patatas con queso rallado, huevo frito, carne pollo estilo Reina y salsa brava",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Bomba Carnívora",
+                "price": "14.00€",
+                "description": "Patatas con queso rallado, huevo frito, carne mechada y salsa brava",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Salchipapa": [
@@ -93,12 +93,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "11.50€",
-                "description": "Salchicha vegana, ketchup, mayonesa vegana, queso vegano y Heura",
-                "img": ""
-            },
-            {
                 "name": "Huevo y Queso",
                 "price": "9.90€",
                 "description": "Ketchup, mayonesa, queso rallado y huevo frito",
@@ -111,26 +105,32 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Mixta",
-                "price": "11.50€",
-                "description": "Ketchup, mayonesa, queso rallado, huevo frito y mezcla de mechada y Reina",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Bomba Pollo",
-                "price": "9.50€",
+                "price": "12.00€",
                 "description": "Ketchup, mayonesa, queso rallado, huevo frito y Reina Pepiada",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba Pelirroja",
-                "price": "10.50€",
+                "price": "12.00€",
                 "description": "Ketchup, mayonesa, queso rallado, huevo frito y pollo guisado",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
+                "name": "Salchiveggie",
+                "price": "13.00€",
+                "description": "Salchicha vegana, ketchup, mayonesa vegana, queso vegano y Heura",
+                "img": ""
+            },
+            {
+                "name": "Bomba Mixta",
+                "price": "13.00€",
+                "description": "Ketchup, mayonesa, queso rallado, huevo frito y mezcla de mechada y Reina",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
                 "name": "Bomba Carnívora",
-                "price": "11.50€",
+                "price": "14.00€",
                 "description": "Ketchup, mayonesa, queso rallado, huevo frito y carne mechada",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -173,168 +173,6 @@
             {
                 "pataconTitle": "¿QUÉ ES UN PATACÓN?",
                 "pataconImg": "/patacon.png"
-            },
-            {
-                "name": "Queso",
-                "price": "10.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ecbcd0ec8d70bd1febf25a1eac737c6c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Reina Pepiada",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16cf656767c52fc5ad27f2a09c9dd06c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "A Contra corriente",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8e3a8b777c5da864d98835f88f12f4bc/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Bomba Carnívora",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Pelirroja",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Silvestre",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Marinera",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Clásica",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Rey",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetariana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mery Veggie",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mexicana",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Iberica",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Princesa",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Príncipe",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Platanera",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Torija",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pabellón",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pata Pata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Napolitana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Americana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Piolin",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Tun Tun",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Carnivora",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Domino",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Pollo",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
             }
         ],
         "Platanitos": [
@@ -377,21 +215,73 @@
                 "id": "3-1"
             },
             {
+                "name": "Princesa",
+                "price": "10.50€",
+                "description": "Pollo mechado con tomate, perejil y mayonesa, con o sin queso."
+            },
+            {
+                "name": "Clásica",
+                "price": "10.50€",
+                "description": "Queso rallado, huevo frito y jamón dulce.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Platanera",
+                "price": "10.50€",
+                "description": "Plátano maduro con queso amarillo rallado y bacon a la plancha.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                "img2": "/minion.png"
+            },
+            {
+                "name": "Ibérica",
+                "price": "10.50€",
+                "description": "Queso rallado, huevo frito y jamón ibérico (opcional tomate en rodajas).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Vegetariana",
+                "price": "10.50€",
+                "description": "Queso rallado, huevo frito y aguacate molido (opcional tomate en rodajas).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pata Pata",
+                "price": "10.50€",
+                "description": "Aguacate en láminas, caraotas y queso rallado."
+            },
+            {
+                "name": "Dominó",
+                "price": "10.50€",
+                "description": "Caraotas y queso blanco.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Napolitana",
+                "price": "10.50€",
+                "description": "El sabor italiano con salsa boloñesa, un poco de queso parmesano y queso rallado."
+            },
+            {
+                "name": "Tun Tun",
+                "price": "10.50€",
+                "description": "Arepa que lleva atún, tomate, lechuga y aguacate, cilantro, con un toque de mayonesa para darle un toque cremoso.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Americana",
+                "price": "10.50€",
+                "description": "Un toque americano con bacon, huevo frito, queso rallado."
+            },
+            {
                 "name": "Bomba Carnívora",
                 "price": "11.50€",
                 "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?"
             },
             {
                 "name": "Reina Pepiada",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Pollo mechado con aguacate, mayonesa y queso rallado. 100% venezolana.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
-            },
-            {
-                "name": "Princesa",
-                "price": "10.50€",
-                "description": "Pollo mechado con tomate, perejil y mayonesa, con o sin queso."
             },
             {
                 "name": "Rey",
@@ -401,20 +291,14 @@
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Clásica",
-                "price": "10.50€",
-                "description": "Queso rallado, huevo frito y jamón dulce.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Príncipe",
-                "price": "10.50€",
-                "description": "Pollo mechado con aguacate triturado, mayonesa, ensalada y cebolla caramelizada.",
+                "price": "11.50€",
+                "description": "Pollo mechado con aguacate molido y mayonesa para darle cremosidad, acompañada con una ensalada venezolana con repollo, zanahoria y cebolla caramelizada.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Pelirroja",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Pollo guisado con queso rallado.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -432,39 +316,9 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Platanera",
-                "price": "10.50€",
-                "description": "Plátano maduro con queso amarillo rallado y bacon a la plancha.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
-                "img2": "/minion.png"
-            },
-            {
-                "name": "Vegetariana",
-                "price": "10.50€",
-                "description": "Queso rallado, huevo frito y aguacate molido (opcional tomate en rodajas).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Vegetata",
                 "price": "11.50€",
                 "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie)."
-            },
-            {
-                "name": "Pata Pata",
-                "price": "10.50€",
-                "description": "Aguacate en láminas, caraotas y queso rallado."
-            },
-            {
-                "name": "Dominó",
-                "price": "10.50€",
-                "description": "Caraotas y queso blanco.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Ibérica",
-                "price": "10.50€",
-                "description": "Queso rallado, huevo frito y jamón serrano (opcional tomate en rodajas).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba de Pollo",
@@ -473,28 +327,10 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Caballero",
-                "price": "13.50€",
-                "description": "Carne mechada con plátano frito, huevo, caraotas y queso blanco (opción aguacate).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Pabellón",
-                "price": "12.50€",
-                "description": "Carne mechada con plátano frito, caraotas y queso blanco."
-            },
-            {
                 "name": "Piolín",
                 "price": "11.50€",
-                "description": "Pollo con crema de queso, cebolla caramelizada y plátano frito (opción queso rallado).",
+                "description": "Pollo mechado previamente hervido con crema de queso, cebolla caramelizada y plátano frito (opción queso rallado).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Silvestre",
-                "price": "12.50€",
-                "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
-                "img2": "/silvestre.png"
             },
             {
                 "name": "Bomba Pelirroja",
@@ -509,36 +345,32 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Marinera",
-                "price": "10.50€",
-                "description": "Atún, cebolla picada, aguacate en cuadros, cilantro, queso rallado y un toque de mayonesa para darle cremosidad."
+                "name": "Pabellón",
+                "price": "12.50€",
+                "description": "Carne mechada con plátano frito, caraotas y queso blanco."
             },
             {
-                "name": "Napolitana",
-                "price": "10.50€",
-                "description": "El sabor italiano con salsa boloñesa, un poco de queso parmesano y queso rallado."
-            },
-            {
-                "name": "Tun Tun",
-                "price": "10.50€",
-                "description": "Arepa que lleva atún, tomate y cebolla picada, cilantro, con un toque de mayonesa para darle un toque cremoso.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Americana",
-                "price": "10.50€",
-                "description": "Un toque americano con bacon, huevo frito, queso rallado. ¡Mejórala si quieres con salsa bbq y cebolla crujiente!"
-            },
-            {
-                "name": "Torrija",
-                "price": "10.50€",
-                "description": "Una deliciosa combinación de salsa sriracha, bacon, huevo frito, lechuga, tomate y queso rallado.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/82d90b0f02e868496b687ed35cfd2df83663aa6d8e52cf5b400c70853b01682d?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "name": "Silvestre",
+                "price": "12.50€",
+                "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
+                "img2": "/silvestre.png"
             },
             {
                 "name": "Mexicana",
                 "price": "12.50€",
-                "description": "Mezcla de carne mechada y ají, con salsa agria y judías negras (caraotas)."
+                "description": "Mezcla de carne mechada y ají, con guacamole y judías negras (caraotas)."
+            },
+            {
+                "name": "Caballero",
+                "price": "13.50€",
+                "description": "Carne mechada con plátano frito, huevo, caraotas y queso blanco (opción aguacate).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Rambo",
+                "price": "14.50€",
+                "description": "Queso rallado, caraotas(judías negras), bacon, guacamole y huevo."
             }
         ]
     },
@@ -590,61 +422,61 @@
             {
                 "name": "Queso",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo y Queso",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Mechada",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Mechada y Queso",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo Guisado",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo Guisado y Queso",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Jamón y Queso",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognesa",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Con Queso y Plátano Frito",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
@@ -656,13 +488,13 @@
             {
                 "name": "Pizza",
                 "price": "6.50€",
-                "description": "Salsa Bolognesa, jamon y queso + 0,5€ extra",
+                "description": "Salsa Bolognesa, jamon y queso.",
                 "img": ""
             },
             {
                 "name": "Domino",
                 "price": "6.50€",
-                "description": "Caraotas y queso + 0,5€ extra",
+                "description": "Caraotas y queso.",
                 "img": ""
             }
         ],
@@ -769,12 +601,6 @@
             {
                 "name": "Banofee Grande",
                 "price": "6.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Banofee",
-                "price": "4.50€",
                 "description": "",
                 "img": ""
             }

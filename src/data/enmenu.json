@@ -21,16 +21,16 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mexican",
-                "price": "14.50€",
-                "description": "Grated cheese, cheese sauce and spicy bolognese, black beans, jalapeños and guacamole",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Queen and Cheese",
                 "price": "11.50€",
                 "description": "Grated cheese, cheese sauce and reina pepiada mix",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Mexican",
+                "price": "14.50€",
+                "description": "Grated cheese, cheese sauce and spicy bolognese, black beans, jalapeños and guacamole",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
@@ -51,28 +51,28 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Redhead Bomb",
-                "price": "13.00€",
-                "description": "Potatoes with grated cheese, fried egg, stewed chicken and brava sauce",
-                "img": ""
-            },
-            {
                 "name": "With Bacon",
                 "price": "11.50€",
                 "description": "Potatoes with grated cheese, chopped bacon and brava sauce on the side",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Carnivore Bomb",
+                "name": "Redhead Bomb",
                 "price": "13.00€",
-                "description": "Potatoes with grated cheese, fried egg, pulled meat and brava sauce",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "description": "Potatoes with grated cheese, fried egg, stewed chicken and brava sauce",
+                "img": ""
             },
             {
                 "name": "Chicken Bomb",
-                "price": "14.00€",
+                "price": "13.00€",
                 "description": "Potatoes with grated cheese, fried egg, Queen-style chicken meat and brava sauce",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Carnivore Bomb",
+                "price": "14.00€",
+                "description": "Potatoes with grated cheese, fried egg, pulled meat and brava sauce",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Salchipapa": [
@@ -93,12 +93,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "11.50€",
-                "description": "Vegan sausage, ketchup, vegan mayonnaise, vegan cheese and Heura",
-                "img": ""
-            },
-            {
                 "name": "Egg and Cheese",
                 "price": "9.90€",
                 "description": "Ketchup, mayonnaise, grated cheese and fried egg",
@@ -111,26 +105,32 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mixed Bomb",
-                "price": "11.50€",
-                "description": "Ketchup, mayonnaise, grated cheese, fried egg and mix of pulled meat and Queen",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Chicken Bomb",
-                "price": "9.50€",
+                "price": "12.00€",
                 "description": "Ketchup, mayonnaise, grated cheese, fried egg and Reina Pepiada",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Redhead Bomb",
-                "price": "10.50€",
+                "price": "12.00€",
                 "description": "Ketchup, mayonnaise, grated cheese, fried egg and stewed chicken",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
+                "name": "Salchiveggie",
+                "price": "13.00€",
+                "description": "Vegan sausage, ketchup, vegan mayonnaise, vegan cheese and Heura",
+                "img": ""
+            },
+            {
+                "name": "Mixed Bomb",
+                "price": "13.00€",
+                "description": "Ketchup, mayonnaise, grated cheese, fried egg and mix of pulled meat and Queen",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
                 "name": "Carnivore Bomb",
-                "price": "11.50€",
+                "price": "14.00€",
                 "description": "Ketchup, mayonnaise, grated cheese, fried egg and pulled meat",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -171,166 +171,8 @@
                 "id": "2-3"
             },
             {
-                "name": "Cheese",
-                "price": "10.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ecbcd0ec8d70bd1febf25a1eac737c6c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Reina Pepiada",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16cf656767c52fc5ad27f2a09c9dd06c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Against The Current",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8e3a8b777c5da864d98835f88f12f4bc/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Carnivore Bomb",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Redhead Bomb",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Sylvester",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Sailor",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Classic",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "King",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetarian",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mery Veggie",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mexican",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Iberian",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Princess",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Prince",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Plantain",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Torrija",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pabellón",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pata Pata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Neapolitan",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "American",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Tweety",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Tun Tun",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Carnivore",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Domino",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Chicken Bomb",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
+                "pataconTitle": "WHAT IS A PATACON?",
+                "pataconImg": "/patacon.png"
             }
         ],
         "Platanitos": [
@@ -368,21 +210,73 @@
                 "id": "3-1"
             },
             {
+                "name": "Princess",
+                "price": "10.50€",
+                "description": "Shredded chicken with tomato, parsley and mayonnaise, with or without cheese."
+            },
+            {
+                "name": "Classic",
+                "price": "10.50€",
+                "description": "Grated cheese, fried egg and ham.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Plantain",
+                "price": "10.50€",
+                "description": "Ripe plantain with grated yellow cheese and grilled bacon.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                "img2": "/minion.png"
+            },
+            {
+                "name": "Vegetarian",
+                "price": "10.50€",
+                "description": "Grated cheese, fried egg and mashed avocado (optional sliced tomato).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pata Pata",
+                "price": "10.50€",
+                "description": "Avocado slices, black beans and grated cheese."
+            },
+            {
+                "name": "Domino",
+                "price": "10.50€",
+                "description": "Black beans and white cheese.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Iberian",
+                "price": "10.50€",
+                "description": "Grated cheese, fried egg and iberian ham (optional sliced tomato).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Neapolitan",
+                "price": "10.50€",
+                "description": "The Italian flavor with bolognese sauce, a bit of parmesan cheese and grated cheese."
+            },
+            {
+                "name": "Tun Tun",
+                "price": "10.50€",
+                "description": "Arepa with tuna, tomato, lettuce and avocado, cilantro, with a touch of mayonnaise to add creaminess.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "American",
+                "price": "10.50€",
+                "description": "An American touch with bacon, fried egg, grated cheese."
+            },
+            {
                 "name": "Carnivore Bomb",
                 "price": "11.50€",
                 "description": "If you like the carnivore, but want to level up. Pulled meat, grated cheese, fried plantain and fried egg. Can you handle it?"
             },
             {
                 "name": "Reina Pepiada",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Shredded chicken with avocado, mayonnaise and grated cheese. 100% Venezuelan.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
-            },
-            {
-                "name": "Princess",
-                "price": "10.50€",
-                "description": "Shredded chicken with tomato, parsley and mayonnaise, with or without cheese."
             },
             {
                 "name": "King",
@@ -392,20 +286,14 @@
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Classic",
-                "price": "10.50€",
-                "description": "Grated cheese, fried egg and ham.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Prince",
-                "price": "10.50€",
-                "description": "Shredded chicken with mashed avocado, mayonnaise, salad and caramelized onion.",
+                "price": "11.50€",
+                "description": "Shredded chicken with mashed avocado and mayonnaise for creaminess, accompanied by a Venezuelan salad with cabbage, carrot, and caramelized onion.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Redhead",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Stewed chicken with grated cheese.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -423,39 +311,9 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Plantain",
-                "price": "10.50€",
-                "description": "Ripe plantain with grated yellow cheese and grilled bacon.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
-                "img2": "/minion.png"
-            },
-            {
-                "name": "Vegetarian",
-                "price": "10.50€",
-                "description": "Grated cheese, fried egg and mashed avocado (optional sliced tomato).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Vegetata",
                 "price": "11.50€",
                 "description": "Fried plantain, heura mix and grated cheese (veggie cheese option)."
-            },
-            {
-                "name": "Pata Pata",
-                "price": "10.50€",
-                "description": "Avocado slices, black beans and grated cheese."
-            },
-            {
-                "name": "Domino",
-                "price": "10.50€",
-                "description": "Black beans and white cheese.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Iberian",
-                "price": "10.50€",
-                "description": "Grated cheese, fried egg and serrano ham (optional sliced tomato).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Chicken Bomb",
@@ -464,21 +322,21 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Gentleman",
-                "price": "13.50€",
-                "description": "Pulled meat with fried plantain, egg, black beans and white cheese (avocado option).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "name": "Tweety",
+                "price": "11.50€",
+                "description": "Previously boiled shredded chicken with cream cheese, caramelized onion and fried plantain (grated cheese option).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Redhead Bomb",
+                "price": "11.50€",
+                "description": "Stewed chicken with fried plantain, fried egg and grated cheese.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Pabellón",
                 "price": "12.50€",
                 "description": "Pulled meat with fried plantain, black beans and white cheese."
-            },
-            {
-                "name": "Tweety",
-                "price": "11.50€",
-                "description": "Chicken with cream cheese, caramelized onion and fried plantain (grated cheese option).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Sylvester",
@@ -488,48 +346,26 @@
                 "img2": "/silvestre.png"
             },
             {
-                "name": "Redhead Bomb",
-                "price": "11.50€",
-                "description": "Stewed chicken with fried plantain, fried egg and grated cheese.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Against The Current",
                 "price": "12.50€",
                 "description": "Goat cheese, smoked salmon and caramelized onion. Shall we add mashed avocado?",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Sailor",
-                "price": "10.50€",
-                "description": "Tuna, chopped onion, diced avocado, cilantro, grated cheese and a touch of mayonnaise for creaminess."
-            },
-            {
-                "name": "Neapolitan",
-                "price": "10.50€",
-                "description": "The Italian flavor with bolognese sauce, a bit of parmesan cheese and grated cheese."
-            },
-            {
-                "name": "Tun Tun",
-                "price": "10.50€",
-                "description": "Arepa with tuna, tomato and chopped onion, cilantro, with a touch of mayonnaise to add creaminess.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "American",
-                "price": "10.50€",
-                "description": "An American touch with bacon, fried egg, grated cheese. Improve it if you want with bbq sauce and crispy onion!"
-            },
-            {
-                "name": "Torrija",
-                "price": "10.50€",
-                "description": "A delicious combination of sriracha sauce, bacon, fried egg, lettuce, tomato and grated cheese.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/82d90b0f02e868496b687ed35cfd2df83663aa6d8e52cf5b400c70853b01682d?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Mexican",
                 "price": "12.50€",
-                "description": "Mix of pulled meat and chili, with sour cream and black beans."
+                "description": "Mix of pulled meat and chili, with guacamole and black beans."
+            },
+            {
+                "name": "Gentleman",
+                "price": "13.50€",
+                "description": "Pulled meat with fried plantain, egg, black beans and white cheese (avocado option).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Rambo",
+                "price": "14.50€",
+                "description": "Grated cheese, black beans, bacon, guacamole, and egg."
             }
         ]
     },
@@ -540,7 +376,7 @@
         "Ensaladas": [
             {
                 "title": "Salads",
-		 "id": "4-1"
+		        "id": "4-1"
             },
             {
                 "name": "With Chicken",
@@ -581,61 +417,61 @@
             {
                 "name": "Cheese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Chicken",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Chicken and Cheese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Shredded Beef",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Shredded Beef and Cheese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Stewed Chicken",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Stewed Chicken and Cheese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Ham and Cheese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "With Cheese and Fried Plantain",
                 "price": "6.50€",
-                "description": "+ 0.5€ extra",
+                "description": "",
                 "img": ""
             },
             {
@@ -647,13 +483,13 @@
             {
                 "name": "Pizza",
                 "price": "6.50€",
-                "description": "Bolognese sauce, ham and cheese + 0.5€ extra",
+                "description": "Bolognese sauce, ham and cheese.",
                 "img": ""
             },
             {
                 "name": "Domino",
                 "price": "6.50€",
-                "description": "Black beans and cheese + 0.5€ extra",
+                "description": "Black beans and cheese.",
                 "img": ""
             }
         ],
@@ -760,12 +596,6 @@
             {
                 "name": "Large Banoffee",
                 "price": "6.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Small Banoffee",
-                "price": "4.50€",
                 "description": "",
                 "img": ""
             }

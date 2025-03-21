@@ -21,16 +21,16 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Messicani",
-                "price": "14.50€",
-                "description": "Formaggio grattugiato, salsa di formaggio e bolognese piccante, fagioli neri, jalapeños e guacamole",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Regina e Formaggio",
                 "price": "11.50€",
                 "description": "Formaggio grattugiato, salsa di formaggio e miscela di regina pepiada",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Messicani",
+                "price": "14.50€",
+                "description": "Formaggio grattugiato, salsa di formaggio e bolognese piccante, fagioli neri, jalapeños e guacamole",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
@@ -51,28 +51,28 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Rossa",
-                "price": "13.00€",
-                "description": "Patate con formaggio grattugiato, uovo fritto, pollo stufato e salsa piccante",
-                "img": ""
-            },
-            {
                 "name": "Con Pancetta",
                 "price": "11.50€",
                 "description": "Patate con formaggio grattugiato, pancetta tagliata e salsa piccante a parte",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Carnivora",
+                "name": "Bomba Rossa",
                 "price": "13.00€",
-                "description": "Patate con formaggio grattugiato, uovo fritto, carne sfilacciata e salsa piccante",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "description": "Patate con formaggio grattugiato, uovo fritto, pollo stufato e salsa piccante",
+                "img": ""
             },
             {
                 "name": "Bomba Pollo",
-                "price": "14.00€",
+                "price": "13.00€",
                 "description": "Patate con formaggio grattugiato, uovo fritto, carne di pollo stile Regina e salsa piccante",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Bomba Carnivora",
+                "price": "14.00€",
+                "description": "Patate con formaggio grattugiato, uovo fritto, carne sfilacciata e salsa piccante",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Salchipapa": [
@@ -93,12 +93,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "11.50€",
-                "description": "Salsiccia vegana, ketchup, maionese vegana, formaggio vegano e Heura",
-                "img": ""
-            },
-            {
                 "name": "Uovo e Formaggio",
                 "price": "9.90€",
                 "description": "Ketchup, maionese, formaggio grattugiato e uovo fritto",
@@ -111,26 +105,32 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Mista",
-                "price": "11.50€",
-                "description": "Ketchup, maionese, formaggio grattugiato, uovo fritto e mix di carne sfilacciata e Regina",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Bomba Pollo",
-                "price": "9.50€",
+                "price": "12.00€",
                 "description": "Ketchup, maionese, formaggio grattugiato, uovo fritto e Regina Pepiada",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba Rossa",
-                "price": "10.50€",
+                "price": "12.00€",
                 "description": "Ketchup, maionese, formaggio grattugiato, uovo fritto e pollo stufato",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
+                "name": "Salchiveggie",
+                "price": "13.00€",
+                "description": "Salsiccia vegana, ketchup, maionese vegana, formaggio vegano e Heura",
+                "img": ""
+            },
+            {
+                "name": "Bomba Mista",
+                "price": "13.00€",
+                "description": "Ketchup, maionese, formaggio grattugiato, uovo fritto e mix di carne sfilacciata e Regina",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
                 "name": "Bomba Carnivora",
-                "price": "11.50€",
+                "price": "14.00€",
                 "description": "Ketchup, maionese, formaggio grattugiato, uovo fritto e carne sfilacciata",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -171,166 +171,8 @@
                 "id": "2-3"
             },
             {
-                "name": "Formaggio",
-                "price": "10.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ecbcd0ec8d70bd1febf25a1eac737c6c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Regina Pepiada",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16cf656767c52fc5ad27f2a09c9dd06c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Controcorrente",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8e3a8b777c5da864d98835f88f12f4bc/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Bomba Carnivora",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Rossa",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Silvestre",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Marinara",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Classica",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Re",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetariana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mery Veggie",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Messicana",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Iberica",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Principessa",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Principe",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Platanera",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Torija",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pabellón",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pata Pata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Napoletana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Americana",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Piolin",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Tun Tun",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Carnivora",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Domino",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Pollo",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
+                "pataconTitle": "COS'È UN PATACON?",
+                "pataconImg": "/patacon.png"
             }
         ],
         "Platanitos": [
@@ -368,21 +210,73 @@
                 "id": "3-1"
             },
             {
+                "name": "Princesa",
+                "price": "10.50€",
+                "description": "Pollo sfilacciato con pomodoro, prezzemolo e maionese, con o senza formaggio."
+            },
+            {
+                "name": "Clásica",
+                "price": "10.50€",
+                "description": "Formaggio grattugiato, uovo fritto e prosciutto cotto.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Platanera",
+                "price": "10.50€",
+                "description": "Platano maturo con formaggio giallo grattugiato e bacon alla piastra.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                "img2": "/minion.png"
+            },
+            {
+                "name": "Vegetariana",
+                "price": "10.50€",
+                "description": "Formaggio grattugiato, uovo fritto e avocado schiacciato (pomodoro a fette opzionale).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pata Pata",
+                "price": "10.50€",
+                "description": "Avocado a fette, fagioli neri e formaggio grattugiato."
+            },
+            {
+                "name": "Dominó",
+                "price": "10.50€",
+                "description": "Fagioli neri e formaggio bianco.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Ibérica",
+                "price": "10.50€",
+                "description": "Formaggio grattugiato, uovo fritto e prosciutto iberico (pomodoro a fette opzionale).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Napolitana",
+                "price": "10.50€",
+                "description": "Il sapore italiano con salsa bolognese, un po' di parmigiano e formaggio grattugiato."
+            },
+            {
+                "name": "Tun Tun",
+                "price": "10.50€",
+                "description": "Arepa con tonno, pomodoro, lattuga e avocado, coriandolo, con un tocco di maionese per dargli un sapore cremoso.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Americana",
+                "price": "10.50€",
+                "description": "Un tocco americano con bacon, uovo fritto, formaggio grattugiato."
+            },
+            {
                 "name": "Bomba Carnivora",
                 "price": "11.50€",
                 "description": "Se ti piace la carnivora, ma vuoi alzare il livello. Carne sfilacciata, formaggio grattugiato, platano fritto e uovo fritto. Potrai gestirla?"
             },
             {
                 "name": "Reina Pepiada",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Pollo sfilacciato con avocado, maionese e formaggio grattugiato. 100% venezuelana.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
-            },
-            {
-                "name": "Princesa",
-                "price": "10.50€",
-                "description": "Pollo sfilacciato con pomodoro, prezzemolo e maionese, con o senza formaggio."
             },
             {
                 "name": "Rey",
@@ -392,20 +286,14 @@
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Clásica",
-                "price": "10.50€",
-                "description": "Formaggio grattugiato, uovo fritto e prosciutto cotto.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Príncipe",
-                "price": "10.50€",
-                "description": "Pollo sfilacciato con avocado tritato, maionese, insalata e cipolla caramellata.",
+                "price": "11.50€",
+                "description": "Pollo sfilacciato con avocado schiacciato e maionese per renderlo cremoso, accompagnato da un'insalata venezuelana con cavolo, carota e cipolla caramellata.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Pelirroja",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Pollo in umido con formaggio grattugiato.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -423,39 +311,9 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Platanera",
-                "price": "10.50€",
-                "description": "Platano maturo con formaggio giallo grattugiato e bacon alla piastra.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
-                "img2": "/minion.png"
-            },
-            {
-                "name": "Vegetariana",
-                "price": "10.50€",
-                "description": "Formaggio grattugiato, uovo fritto e avocado schiacciato (pomodoro a fette opzionale).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Vegetata",
                 "price": "11.50€",
                 "description": "Platano fritto, mix di heura e formaggio grattugiato (opzione formaggio vegano)."
-            },
-            {
-                "name": "Pata Pata",
-                "price": "10.50€",
-                "description": "Avocado a fette, fagioli neri e formaggio grattugiato."
-            },
-            {
-                "name": "Dominó",
-                "price": "10.50€",
-                "description": "Fagioli neri e formaggio bianco.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Ibérica",
-                "price": "10.50€",
-                "description": "Formaggio grattugiato, uovo fritto e prosciutto crudo (pomodoro a fette opzionale).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba de Pollo",
@@ -464,20 +322,9 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Caballero",
-                "price": "13.50€",
-                "description": "Carne sfilacciata con platano fritto, uovo, fagioli neri e formaggio bianco (opzione avocado).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Pabellón",
-                "price": "12.50€",
-                "description": "Carne sfilacciata con platano fritto, fagioli neri e formaggio bianco."
-            },
-            {
                 "name": "Piolín",
                 "price": "11.50€",
-                "description": "Pollo con crema di formaggio, cipolla caramellata e platano fritto (opzione formaggio grattugiato).",
+                "description": "Pollo sfilacciato precedentemente bollito con crema di formaggio, cipolla caramellata e platano fritto (opzione formaggio grattugiato).",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
@@ -500,36 +347,25 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Marinera",
-                "price": "10.50€",
-                "description": "Tonno, cipolla tritata, avocado a cubetti, coriandolo, formaggio grattugiato e un tocco di maionese per dargli cremosità."
-            },
-            {
-                "name": "Napolitana",
-                "price": "10.50€",
-                "description": "Il sapore italiano con salsa bolognese, un po' di parmigiano e formaggio grattugiato."
-            },
-            {
-                "name": "Tun Tun",
-                "price": "10.50€",
-                "description": "Arepa con tonno, pomodoro e cipolla tritata, coriandolo, con un tocco di maionese per dargli un sapore cremoso.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Americana",
-                "price": "10.50€",
-                "description": "Un tocco americano con bacon, uovo fritto, formaggio grattugiato. Migliorala se vuoi con salsa bbq e cipolla croccante!"
-            },
-            {
-                "name": "Torrija",
-                "price": "10.50€",
-                "description": "Una deliziosa combinazione di salsa sriracha, bacon, uovo fritto, lattuga, pomodoro e formaggio grattugiato.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/82d90b0f02e868496b687ed35cfd2df83663aa6d8e52cf5b400c70853b01682d?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "name": "Pabellón",
+                "price": "12.50€",
+                "description": "Carne sfilacciata con platano fritto, fagioli neri e formaggio bianco."
             },
             {
                 "name": "Mexicana",
                 "price": "12.50€",
-                "description": "Mix di carne sfilacciata e peperoncino, con salsa acida e fagioli neri."
+                "description": "Mix di carne sfilacciata e peperoncino, con guacamole e fagioli neri."
+            },
+            {
+                "name": "Caballero",
+                "price": "13.50€",
+                "description": "Carne sfilacciata con platano fritto, uovo, fagioli neri e formaggio bianco (opzione avocado).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Rambo",
+                "price": "14.50€",
+                "description": "Formaggio grattugiato, fagioli neri, bacon, guacamole e uovo."
             }
         ]
     },
@@ -581,61 +417,61 @@
             {
                 "name": "Formaggio",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo e Formaggio",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Sfilacciata",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Carne Sfilacciata e Formaggio",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo in Umido",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Pollo in Umido e Formaggio",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Prosciutto e Formaggio",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Con Formaggio e Platano Fritto",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
@@ -647,13 +483,13 @@
             {
                 "name": "Pizza",
                 "price": "6.50€",
-                "description": "Salsa Bolognese, prosciutto e formaggio + 0,5€ extra",
+                "description": "Salsa Bolognese, prosciutto e formaggio.",
                 "img": ""
             },
             {
                 "name": "Domino",
                 "price": "6.50€",
-                "description": "Fagioli neri e formaggio + 0,5€ extra",
+                "description": "Fagioli neri e formaggio.",
                 "img": ""
             }
         ],
@@ -760,12 +596,6 @@
             {
                 "name": "Banofee Grande",
                 "price": "6.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Banofee Piccolo",
-                "price": "4.50€",
                 "description": "",
                 "img": ""
             }

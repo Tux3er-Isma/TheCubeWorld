@@ -21,16 +21,16 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mexikanisch",
-                "price": "14.50€",
-                "description": "Geriebener Käse, Käsesauce und scharfe Bolognese, schwarze Bohnen, Jalapeños und Guacamole",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Reina und Käse",
                 "price": "11.50€",
                 "description": "Geriebener Käse, Käsesauce und Reina Pepiada-Mischung",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Mexikanisch",
+                "price": "14.50€",
+                "description": "Geriebener Käse, Käsesauce und scharfe Bolognese, schwarze Bohnen, Jalapeños und Guacamole",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
@@ -50,6 +50,12 @@
                 "description": "Kartoffeln mit geriebenem Käse und Brava-Sauce separat",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
+                        {
+                "name": "Mit Speck",
+                "price": "11.50€",
+                "description": "Kartoffeln mit geriebenem Käse, geschnittenem Speck und Brava-Sauce separat",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
             {
                 "name": "Bomba Pelirroja",
                 "price": "13.00€",
@@ -57,22 +63,16 @@
                 "img": ""
             },
             {
-                "name": "Mit Speck",
-                "price": "11.50€",
-                "description": "Kartoffeln mit geriebenem Käse, geschnittenem Speck und Brava-Sauce separat",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                "name": "Bomba Hähnchen",
+                "price": "13.00€",
+                "description": "Kartoffeln mit geriebenem Käse, Spiegelei, Hähnchenfleisch im Reina-Stil und Brava-Sauce",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba Carnívora",
-                "price": "13.00€",
+                "price": "14.00€",
                 "description": "Kartoffeln mit geriebenem Käse, Spiegelei, Pulled Meat und Brava-Sauce",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Bomba Hähnchen",
-                "price": "14.00€",
-                "description": "Kartoffeln mit geriebenem Käse, Spiegelei, Hähnchenfleisch im Reina-Stil und Brava-Sauce",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
         "Salchipapa": [
@@ -93,12 +93,6 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "11.50€",
-                "description": "Vegane Wurst, Ketchup, vegane Mayonnaise, veganer Käse und Heura",
-                "img": ""
-            },
-            {
                 "name": "Ei und Käse",
                 "price": "9.90€",
                 "description": "Ketchup, Mayonnaise, geriebener Käse und Spiegelei",
@@ -111,26 +105,32 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Mixta",
-                "price": "11.50€",
-                "description": "Ketchup, Mayonnaise, geriebener Käse, Spiegelei und Mischung aus Pulled Meat und Reina",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Bomba Hähnchen",
-                "price": "9.50€",
+                "price": "12.00€",
                 "description": "Ketchup, Mayonnaise, geriebener Käse, Spiegelei und Reina Pepiada",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba Pelirroja",
-                "price": "10.50€",
+                "price": "12.00€",
                 "description": "Ketchup, Mayonnaise, geriebener Käse, Spiegelei und geschmortes Hähnchen",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
+                "name": "Salchiveggie",
+                "price": "13.00€",
+                "description": "Vegane Wurst, Ketchup, vegane Mayonnaise, veganer Käse und Heura",
+                "img": ""
+            },
+            {
+                "name": "Bomba Mixta",
+                "price": "13.00€",
+                "description": "Ketchup, Mayonnaise, geriebener Käse, Spiegelei und Mischung aus Pulled Meat und Reina",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
                 "name": "Bomba Carnívora",
-                "price": "11.50€",
+                "price": "14.00€",
                 "description": "Ketchup, Mayonnaise, geriebener Käse, Spiegelei und Pulled Meat",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
@@ -170,166 +170,8 @@
                 "id": "2-3"
             },
             {
-                "name": "Käse",
-                "price": "10.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ecbcd0ec8d70bd1febf25a1eac737c6c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Reina Pepiada",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16cf656767c52fc5ad27f2a09c9dd06c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Gegen den Strom",
-                "price": "9.50€",
-                "description": "",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8e3a8b777c5da864d98835f88f12f4bc/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Bomba Carnívora",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Pelirroja",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Silvestre",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Marinera",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Klassisch",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "König",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetarisch",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Vegetata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mery Veggie",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Mexikanisch",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Iberisch",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Prinzessin",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Prinz",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bananenplantage",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Torija",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pabellón",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Pata Pata",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Napolitanisch",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Amerikanisch",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Piolin",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Tun Tun",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Fleischfresser",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Domino",
-                "price": "9.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Bomba Hähnchen",
-                "price": "10.50€",
-                "description": "",
-                "img": ""
+                "pataconTitle": "WAS IST EIN PATACON?",
+                "pataconImg": "/patacon.png"
             }
         ],
         "Platanitos": [
@@ -367,21 +209,73 @@
                 "id": "3-1"
             },
             {
+                "name": "Princesa",
+                "price": "10.50€",
+                "description": "Gezupftes Hähnchen mit Tomate, Petersilie und Mayonnaise, mit oder ohne Käse."
+            },
+            {
+                "name": "Clásica",
+                "price": "10.50€",
+                "description": "Geriebener Käse, Spiegelei und Kochschinken.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Platanera",
+                "price": "10.50€",
+                "description": "Reife Banane mit geriebenem gelbem Käse und gegrilltem Speck.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
+                "img2": "/minion.png"
+            },
+            {
+                "name": "Vegetariana",
+                "price": "10.50€",
+                "description": "Geriebener Käse, Spiegelei und pürierte Avocado (optional Tomatenscheiben).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Pata Pata",
+                "price": "10.50€",
+                "description": "Avocadoscheiben, schwarze Bohnen und geriebener Käse."
+            },
+            {
+                "name": "Dominó",
+                "price": "10.50€",
+                "description": "Schwarze Bohnen und weißer Käse.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Ibérica",
+                "price": "10.50€",
+                "description": "Geriebener Käse, Spiegelei und Iberischer-Schinken (optional Tomatenscheiben).",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Napolitana",
+                "price": "10.50€",
+                "description": "Der italienische Geschmack mit Bolognese-Sauce, etwas Parmesan und geriebenem Käse."
+            },
+            {
+                "name": "Tun Tun",
+                "price": "10.50€",
+                "description": "Arepa mit Thunfisch, Tomate, Kopsfalat und avocado, Koriander, mit einem Hauch Mayonnaise für einen cremigen Touch.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Americana",
+                "price": "10.50€",
+                "description": "Ein amerikanischer Touch mit Speck, Spiegelei, geriebenem Käse."
+            },
+            {
                 "name": "Bomba Carnívora",
                 "price": "11.50€",
                 "description": "Wenn du die Fleischliche magst, aber das Niveau steigern willst. Gezupftes Fleisch, geriebener Käse, gebratene Banane und Spiegelei. Schaffst du es?"
             },
             {
                 "name": "Reina Pepiada",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Gezupftes Hähnchen mit Avocado, Mayonnaise und geriebenem Käse. 100% venezolanisch.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
-            },
-            {
-                "name": "Princesa",
-                "price": "10.50€",
-                "description": "Gezupftes Hähnchen mit Tomate, Petersilie und Mayonnaise, mit oder ohne Käse."
             },
             {
                 "name": "Rey",
@@ -391,20 +285,14 @@
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Clásica",
-                "price": "10.50€",
-                "description": "Geriebener Käse, Spiegelei und Kochschinken.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Príncipe",
-                "price": "10.50€",
-                "description": "Gezupftes Hähnchen mit pürierter Avocado, Mayonnaise, Salat und karamellisierten Zwiebeln.",
+                "price": "11.50€",
+                "description": "Hähnchen mit zerdrückter Avocado und Mayonnaise für Cremigkeit, serviert mit einem venezolanischen Salat aus Kohl, Karotten und karamellisierten Zwiebeln.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Pelirroja",
-                "price": "10.50€",
+                "price": "11.50€",
                 "description": "Geschmortes Hähnchen mit geriebenem Käse.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
@@ -422,39 +310,9 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Platanera",
-                "price": "10.50€",
-                "description": "Reife Banane mit geriebenem gelbem Käse und gegrilltem Speck.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
-                "img2": "/minion.png"
-            },
-            {
-                "name": "Vegetariana",
-                "price": "10.50€",
-                "description": "Geriebener Käse, Spiegelei und pürierte Avocado (optional Tomatenscheiben).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
                 "name": "Vegetata",
                 "price": "11.50€",
                 "description": "Gebratene Banane, Heura-Mischung und geriebener Käse (veganer Käse optional)."
-            },
-            {
-                "name": "Pata Pata",
-                "price": "10.50€",
-                "description": "Avocadoscheiben, schwarze Bohnen und geriebener Käse."
-            },
-            {
-                "name": "Dominó",
-                "price": "10.50€",
-                "description": "Schwarze Bohnen und weißer Käse.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Ibérica",
-                "price": "10.50€",
-                "description": "Geriebener Käse, Spiegelei und Serrano-Schinken (optional Tomatenscheiben).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Bomba de Pollo",
@@ -463,21 +321,21 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Caballero",
-                "price": "13.50€",
-                "description": "Gezupftes Fleisch mit gebratener Banane, Ei, schwarzen Bohnen und weißem Käse (Avocado optional).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+                "name": "Piolín",
+                "price": "11.50€",
+                "description": "Zuvor gekochtes, geschreddertes Hähnchen mit Käsecreme, karamellisierten Zwiebeln und gebratener Banane (geriebenem Käse optional).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Bomba Pelirroja",
+                "price": "11.50€",
+                "description": "Geschmortes Hähnchen mit gebratener Banane, Spiegelei und geriebenem Käse.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Pabellón",
                 "price": "12.50€",
                 "description": "Gezupftes Fleisch mit gebratener Banane, schwarzen Bohnen und weißem Käse."
-            },
-            {
-                "name": "Piolín",
-                "price": "11.50€",
-                "description": "Hähnchen mit Käsecreme, karamellisierten Zwiebeln und gebratener Banane (geriebenem Käse optional).",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
                 "name": "Silvestre",
@@ -487,48 +345,26 @@
                 "img2": "/silvestre.png"
             },
             {
-                "name": "Bomba Pelirroja",
-                "price": "11.50€",
-                "description": "Geschmortes Hähnchen mit gebratener Banane, Spiegelei und geriebenem Käse.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "A Contra corriente",
                 "price": "12.50€",
                 "description": "Ziegenkäse, geräucherter Lachs und karamellisierte Zwiebeln. Sollen wir pürierte Avocado hinzufügen?",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Marinera",
-                "price": "10.50€",
-                "description": "Thunfisch, gehackte Zwiebeln, Avocadowürfel, Koriander, geriebener Käse und ein Hauch Mayonnaise für Cremigkeit."
-            },
-            {
-                "name": "Napolitana",
-                "price": "10.50€",
-                "description": "Der italienische Geschmack mit Bolognese-Sauce, etwas Parmesan und geriebenem Käse."
-            },
-            {
-                "name": "Tun Tun",
-                "price": "10.50€",
-                "description": "Arepa mit Thunfisch, Tomate und gehackten Zwiebeln, Koriander, mit einem Hauch Mayonnaise für einen cremigen Touch.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Americana",
-                "price": "10.50€",
-                "description": "Ein amerikanischer Touch mit Speck, Spiegelei, geriebenem Käse. Verbessere sie, wenn du möchtest, mit BBQ-Sauce und knusprigen Zwiebeln!"
-            },
-            {
-                "name": "Torrija",
-                "price": "10.50€",
-                "description": "Eine köstliche Kombination aus Sriracha-Sauce, Speck, Spiegelei, Salat, Tomate und geriebenem Käse.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/82d90b0f02e868496b687ed35cfd2df83663aa6d8e52cf5b400c70853b01682d?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
                 "name": "Mexicana",
                 "price": "12.50€",
-                "description": "Mischung aus gezupftem Fleisch und Chili, mit saurer Sauce und schwarzen Bohnen (Caraotas)."
+                "description": "Mischung aus gezupftem Fleisch und Chili, mit guacamole und schwarzen Bohnen (Caraotas)."
+            },
+            {
+                "name": "Caballero",
+                "price": "13.50€",
+                "description": "Gezupftes Fleisch mit gebratener Banane, Ei, schwarzen Bohnen und weißem Käse (Avocado optional).",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Rambo",
+                "price": "14.50€",
+                "description": "Geriebener Käse, schwarze Bohnen, Speck, Guacamole und Ei."
             }
         ]
     },
@@ -580,61 +416,61 @@
             {
                 "name": "Käse",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Hähnchen",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Hähnchen und Käse",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Gezupftes Fleisch",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Gezupftes Fleisch und Käse",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Geschmortes Hähnchen",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Geschmortes Hähnchen und Käse",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Schinken und Käse",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
                 "name": "Mit Käse und gebratener Banane",
                 "price": "6.50€",
-                "description": "+ 0,5€ extra",
+                "description": "",
                 "img": ""
             },
             {
@@ -646,13 +482,13 @@
             {
                 "name": "Pizza",
                 "price": "6.50€",
-                "description": "Bolognese-Sauce, Schinken und Käse + 0,5€ extra",
+                "description": "Bolognese-Sauce, Schinken und Käse.",
                 "img": ""
             },
             {
                 "name": "Domino",
                 "price": "6.50€",
-                "description": "Schwarze Bohnen und Käse + 0,5€ extra",
+                "description": "Schwarze Bohnen und Käse.",
                 "img": ""
             }
         ],
@@ -759,12 +595,6 @@
             {
                 "name": "Großes Banoffee",
                 "price": "6.50€",
-                "description": "",
-                "img": ""
-            },
-            {
-                "name": "Kleines Banoffee",
-                "price": "4.50€",
                 "description": "",
                 "img": ""
             }
