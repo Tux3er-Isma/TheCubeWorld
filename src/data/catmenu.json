@@ -60,7 +60,7 @@
                 "name": "Bomba Pèl-roja",
                 "price": "13.00€",
                 "description": "Patates amb formatge ratllat, ou fregit, pollastre guisat i salsa brava",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Bomba Pollastre",
@@ -139,7 +139,7 @@
     },
     "aperitivos": {
         "title": "entrants",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "veneçolans",
         "Tequeños": [
             {
@@ -212,7 +212,8 @@
             {
                 "name": "Princesa",
                 "price": "10.50€",
-                "description": "Pollastre desfilat amb tomàquet, julivert i maionesa, amb o sense formatge."
+                "description": "Pollastre desfilat amb tomàquet, julivert i maionesa, amb o sense formatge.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Clàssica",
@@ -314,7 +315,8 @@
             {
                 "name": "Bomba Carnívora",
                 "price": "13.50€",
-                "description": "Si t'agrada la carnívora, però vols pujar el nivell. Carn mechada, formatge ratllat, plàtan fregit i ou fregit. Podràs amb ella?"
+                "description": "Si t'agrada la carnívora, però vols pujar el nivell. Carn mechada, formatge ratllat, plàtan fregit i ou fregit. Podràs amb ella?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Silvestre",
@@ -344,7 +346,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Plàtan fregit, barreja d'heura i formatge ratllat (opció de formatge veggie)."
+                "description": "Plàtan fregit, barreja d'heura i formatge ratllat (opció de formatge veggie).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Bomba de Pollastre",
@@ -383,13 +386,13 @@
                 "name": "Amb Pollastre",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "Amb Tonyina",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Vegetal",

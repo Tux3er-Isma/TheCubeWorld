@@ -60,7 +60,7 @@
                 "name": "Bomba Pelirroja",
                 "price": "13.00€",
                 "description": "Kartoffeln mit geriebenem Käse, Spiegelei, geschmortem Hähnchen und Brava-Sauce",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Bomba Hähnchen",
@@ -138,7 +138,7 @@
     },
     "aperitivos": {
         "title": "VORSPEISEN",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "venezolanisch",
         "Tequeños": [
             {
@@ -211,7 +211,8 @@
             {
                 "name": "Princesa",
                 "price": "10.50€",
-                "description": "Gezupftes Hähnchen mit Tomate, Petersilie und Mayonnaise, mit oder ohne Käse."
+                "description": "Gezupftes Hähnchen mit Tomate, Petersilie und Mayonnaise, mit oder ohne Käse.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Clásica",
@@ -324,7 +325,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Gebratene Banane, Heura-Mischung und geriebener Käse (veganer Käse optional)."
+                "description": "Gebratene Banane, Heura-Mischung und geriebener Käse (veganer Käse optional).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Pabellón",
@@ -347,7 +349,8 @@
             {
                 "name": "Bomba Carnívora",
                 "price": "13.50€",
-                "description": "Wenn du die Fleischliche magst, aber das Niveau steigern willst. Gezupftes Fleisch, geriebener Käse, gebratene Banane und Spiegelei. Schaffst du es?"
+                "description": "Wenn du die Fleischliche magst, aber das Niveau steigern willst. Gezupftes Fleisch, geriebener Käse, gebratene Banane und Spiegelei. Schaffst du es?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Bomba de Pollo",
@@ -381,13 +384,13 @@
                 "name": "Mit Hähnchen",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "Mit Thunfisch",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Vegetarisch",

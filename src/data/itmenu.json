@@ -60,7 +60,7 @@
                 "name": "Bomba Rossa",
                 "price": "13.00€",
                 "description": "Patate con formaggio grattugiato, uovo fritto, pollo stufato e salsa piccante",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Bomba Pollo",
@@ -139,7 +139,7 @@
     },
     "aperitivos": {
         "title": "ANTIPASTI",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "venezuelani",
         "Tequeños": [
             {
@@ -212,7 +212,8 @@
             {
                 "name": "Princesa",
                 "price": "10.50€",
-                "description": "Pollo sfilacciato con pomodoro, prezzemolo e maionese, con o senza formaggio."
+                "description": "Pollo sfilacciato con pomodoro, prezzemolo e maionese, con o senza formaggio.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Clásica",
@@ -343,7 +344,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Platano fritto, mix di heura e formaggio grattugiato (opzione formaggio vegano)."
+                "description": "Platano fritto, mix di heura e formaggio grattugiato (opzione formaggio vegano).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Bomba de Pollo",
@@ -354,7 +356,8 @@
             {
                 "name": "Bomba Carnivora",
                 "price": "13.50€",
-                "description": "Se ti piace la carnivora, ma vuoi alzare il livello. Carne sfilacciata, formaggio grattugiato, platano fritto e uovo fritto. Potrai gestirla?"
+                "description": "Se ti piace la carnivora, ma vuoi alzare il livello. Carne sfilacciata, formaggio grattugiato, platano fritto e uovo fritto. Potrai gestirla?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Caballero",
@@ -382,13 +385,13 @@
                 "name": "Con Pollo",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "Con Tonno",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Vegetale",

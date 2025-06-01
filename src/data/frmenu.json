@@ -60,7 +60,7 @@
                 "name": "Bomba Rousse",
                 "price": "13.00€",
                 "description": "Pommes de terre avec fromage râpé, œuf au plat, poulet mijoté et sauce brava",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Bomba Poulet",
@@ -139,7 +139,7 @@
     },
     "aperitivos": {
         "title": "ENTRÉES",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "vénézuéliennes",
         "Tequeños": [
             {
@@ -212,7 +212,8 @@
             {
                 "name": "Princesse",
                 "price": "10.50€",
-                "description": "Poulet effiloché avec tomate, persil et mayonnaise, avec ou sans fromage."
+                "description": "Poulet effiloché avec tomate, persil et mayonnaise, avec ou sans fromage.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Classique",
@@ -325,7 +326,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Banane plantain frite, mélange de heura et fromage râpé (option fromage végétal)."
+                "description": "Banane plantain frite, mélange de heura et fromage râpé (option fromage végétal).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Bomba de Poulet",
@@ -354,7 +356,8 @@
             {
                 "name": "Bomba Carnivore",
                 "price": "13.50€",
-                "description": "Si vous aimez la carnivore, mais que vous voulez passer au niveau supérieur. Viande effilochée, fromage râpé, banane plantain frite et œuf au plat. Pourrez-vous la terminer ?"
+                "description": "Si vous aimez la carnivore, mais que vous voulez passer au niveau supérieur. Viande effilochée, fromage râpé, banane plantain frite et œuf au plat. Pourrez-vous la terminer ?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Chevalier",
@@ -382,13 +385,13 @@
                 "name": "Au Poulet",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "Au Thon",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Végétale",

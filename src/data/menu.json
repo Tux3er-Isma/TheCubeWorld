@@ -60,7 +60,7 @@
                 "name": "Bomba Pelirroja",
                 "price": "13.00€",
                 "description": "Patatas con queso rallado, huevo frito, pollo guisado y salsa brava",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Bomba Pollo",
@@ -139,7 +139,7 @@
     },
     "aperitivos": {
         "title": "ENTRANTES",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "venezolanos",
         "Tequeños": [
             {
@@ -217,7 +217,8 @@
             {
                 "name": "Princesa",
                 "price": "10.50€",
-                "description": "Pollo mechado con tomate, perejil y mayonesa, con o sin queso."
+                "description": "Pollo mechado con tomate, perejil y mayonesa, con o sin queso.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Clásica",
@@ -335,7 +336,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie)."
+                "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Bomba Pelirroja",
@@ -359,7 +361,8 @@
             {
                 "name": "Bomba Carnívora",
                 "price": "13.50€",
-                "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?"
+                "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Caballero",
@@ -387,13 +390,13 @@
                 "name": "Con Pollo",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "Con Atún",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Vegetal",

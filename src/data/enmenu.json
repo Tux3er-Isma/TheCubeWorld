@@ -60,7 +60,7 @@
                 "name": "Redhead Bomb",
                 "price": "13.00€",
                 "description": "Potatoes with grated cheese, fried egg, stewed chicken and brava sauce",
-                "img": ""
+                "img": "/entrante-bomba-pelirroja.png"
             },
             {
                 "name": "Chicken Bomb",
@@ -139,7 +139,7 @@
     },
     "aperitivos": {
         "title": "STARTERS",
-        "icon": "/entrantes-venezolanos.png",
+        "icon": "/flag.png",
         "title2": "venezuelan",
         "Tequeños": [
             {
@@ -212,7 +212,8 @@
             {
                 "name": "Princess",
                 "price": "10.50€",
-                "description": "Shredded chicken with tomato, parsley and mayonnaise, with or without cheese."
+                "description": "Shredded chicken with tomato, parsley and mayonnaise, with or without cheese.",
+                "img": "/arepa-princesa.png"
             },
             {
                 "name": "Classic",
@@ -325,7 +326,8 @@
             {
                 "name": "Vegetata",
                 "price": "13.50€",
-                "description": "Fried plantain, heura mix and grated cheese (veggie cheese option)."
+                "description": "Fried plantain, heura mix and grated cheese (veggie cheese option).",
+                "img": "/arepa-vegetata.png"
             },
             {
                 "name": "Chicken Bomb",
@@ -360,7 +362,8 @@
             {
                 "name": "Carnivore Bomb",
                 "price": "13.50€",
-                "description": "If you like the carnivore, but want to level up. Pulled meat, grated cheese, fried plantain and fried egg. Can you handle it?"
+                "description": "If you like the carnivore, but want to level up. Pulled meat, grated cheese, fried plantain and fried egg. Can you handle it?",
+                "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Rambo",
@@ -382,13 +385,13 @@
                 "name": "With Chicken",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-pollo.png"
             },
             {
                 "name": "With Tuna",
                 "price": "9.50€",
                 "description": "",
-                "img": ""
+                "img": "/ensalada-atun.png"
             },
             {
                 "name": "Vegetable",
