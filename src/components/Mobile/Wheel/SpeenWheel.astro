@@ -1,0 +1,579 @@
+---
+// Components
+import Popup from "./Popup.astro";
+import ErrorPopup from "./ErrorPopup.astro";
+import BadReview from "./BadReview.astro";
+import WinnerPopup from "./WinnerPopup.astro";
+
+// Connecting to GoogleSheets DataBase
+const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwOT17G5XnkX7g9ngy4nK445nDNCt7qcOHF67MNYfUu09Jb8mgrx9se0R3077Hvk08FEA/exec";
+
+// Función para obtener datos iniciales del servidor
+async function getInitialData() {
+    try {
+        console.log(
+            "Intentando obtener datos de:",
+            `${GOOGLE_SCRIPT_URL}?action=read`,
+        );
+
+        const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=read`, {
+            method: "GET", // Cambiado a GET ya que Google Apps Script suele manejar mejor las peticiones GET
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+            },
+        });
+
+        console.log("Estado de la respuesta:", response.status);
+        console.log(
+            "Headers de la respuesta:",
+            Object.fromEntries(response.headers),
+        );
+
+        const textResponse = await response.text();
+        console.log("Respuesta en texto:", textResponse);
+
+        let data;
+        try {
+            data = JSON.parse(textResponse);
+            console.log("Datos parseados:", data);
+        } catch (e) {
+            console.error("Error al parsear JSON:", e);
+            return [];
+        }
+
+        if (data && Array.isArray(data)) {
+            return data;
+        } else if (data && data.data && Array.isArray(data.data)) {
+            return data.data;
+        } else {
+            console.error("Formato de datos inesperado:", data);
+            return [];
+        }
+    } catch (error) {
+        console.error("Error completo al obtener datos:", error);
+        return [];
+    }
+}
+
+let initialData = await getInitialData();
+console.log("Datos iniciales procesados:", initialData[1]);
+
+initialData.map((data: any, i: any) => {
+    console.log("Mostrando data número: " + i + data);
+});
+
+// Si los datos están vacíos, intentar una segunda vez
+if (!initialData || initialData.length === 0) {
+    console.log("Intentando obtener datos por segunda vez...");
+    initialData = await getInitialData();
+}
+---
+
+<div class="m-container">
+    {
+        initialData.map((data: any, i: number) => (
+            <span class="m-container__google-sheets-data">{data}</span>
+        ))
+    }
+    <div id="m-spin_the_wheel">
+        <canvas id="m-wheel" width="350" height="350"></canvas>
+        <div id="m-spin">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <div id="m-puntita"></div>
+        </div>
+    </div>
+    <div class="m-popup-container">
+        <Popup />
+    </div>
+    <div class="m-popup-error-container">
+        <ErrorPopup />
+    </div>
+    <div class="m-popup-bad-container">
+        <BadReview />
+    </div>
+    <div class="m-popup-winner-container">
+        <WinnerPopup />
+    </div>
+</div>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .m-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .m-container__google-sheets-data {
+        opacity: 0;
+        width: 0px;
+        height: 0px;
+        position: absolute;
+        z-index: -1;
+    }
+
+    #m-spin_the_wheel {
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+        padding: 10px;
+        border-radius: 50%;
+        background-color: #ffa600;
+    }
+
+    #m-wheel {
+        display: block;
+        border-radius: 50%;
+    }
+
+    #m-spin {
+        font:
+            1.5em/0 "Lato",
+            sans-serif;
+        user-select: none;
+        cursor: pointer;
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30%;
+        height: 30%;
+        margin: -15%;
+        box-shadow:
+            0 0 0 8px currentColor,
+            0 0px 15px 5px rgba(0, 0, 0, 0.6);
+        border-radius: 50%;
+        transition: 0.8s;
+    }
+
+    #m-spin::after {
+        content: "";
+        position: absolute;
+        top: 119px;
+        transform: rotate(180deg);
+        border: 10px solid transparent;
+        border-bottom-color: #fff;
+        border-top: none;
+    }
+
+    .fa-arrows-rotate {
+        font-size: 80px;
+    }
+
+    .m-popup-container {
+        opacity: 0;
+        position: absolute;
+        width: 350px;
+        height: 415px;
+        z-index: -1;
+    }
+
+    .m-popup-error-container,
+    .m-popup-bad-container {
+        position: absolute;
+        width: 350px;
+        height: 415px;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    .m-popup-winner-container {
+        position: absolute;
+        width: 350px;
+        height: 415px;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    /* #puntita {
+        position: absolute;
+        top: -135px;
+        transform: rotate(180deg);
+        border: 10px solid transparent;
+        border-bottom-color: #fff;
+        border-top: none;
+        font-size: 20px;
+        height: 100px;
+        width: 20px;
+    } */
+</style>
+
+<script is:inline>
+    //Todos los datos de cada sector
+    const mSectors = [
+        {
+            stroke: "#603B2A",
+            color: "#FFBC03",
+            text: "#333333",
+            label: "50% Cena 1p",
+            probability: 0.05,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            text: "#fff",
+            label: "1 Coctail",
+            probability: 0.2,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#FFBC03",
+            text: "#333333",
+            label: "1 Salchipapa",
+            probability: 0.15,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            text: "#fff",
+            label: "Caña",
+            probability: 0.25,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#FFBC03",
+            text: "#333333",
+            label: "Tequeños",
+            probability: 0.15,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            text: "#fff",
+            label: "Crepe",
+            probability: 0.2,
+        },
+    ];
+
+    const mEvents = {
+        listeners: {},
+        addListener: function (eventName, fn) {
+            this.listeners[eventName] = this.listeners[eventName] || [];
+            this.listeners[eventName].push(fn);
+        },
+        fire: function (eventName, ...args) {
+            if (this.listeners[eventName]) {
+                for (let fn of this.listeners[eventName]) {
+                    fn(...args);
+                }
+            }
+        },
+    };
+
+    const mRand = (mMin, mMax) => Math.random() * (mMax - mMin) + mMin;
+
+    const mSpinEl = document.querySelector("#m-spin");
+    const mCtx = document.getElementById("m-wheel").getContext("2d");
+    const mSpin = document.getElementById("m-spin");
+    const mPopup = document.querySelector(".m-popup-container");
+    const mErrorPopup = document.querySelector(".m-popup-error-container");
+    const mBadPopup = document.querySelector(".m-popup-bad-container");
+    const mWinnerPopup = document.querySelector(".m-popup-winner-container");
+    const mGoogleCredentials = document.querySelector(".popup-credentials");
+    const mGoogleSheetsData = document.querySelectorAll(
+        ".m-container__google-sheets-data",
+    );
+
+    const mDia = mCtx.canvas.width;
+    const mRad = mDia / 2;
+    const mPI = Math.PI;
+    const mTAU = 2 * mPI;
+
+    const mFriction = 0.991;
+    let mAngVel = 0;
+    let mAng = 0;
+    let mIsSpinning = false;
+    let mAllowed = false;
+
+    const mSectorsWithAngles = [];
+    let mCurrentAngle = 0;
+
+    mSectors.forEach((mSector) => {
+        const mArcSize = mTAU * mSector.probability;
+        mSectorsWithAngles.push({
+            ...mSector,
+            startAngle: mCurrentAngle,
+            endAngle: mCurrentAngle + mArcSize,
+            midAngle: mCurrentAngle + mArcSize / 2,
+        });
+        mCurrentAngle += mArcSize;
+    });
+
+    function mDrawSector(mSector) {
+        mCtx.save();
+        mCtx.beginPath();
+        mCtx.fillStyle = mSector.color;
+        mCtx.moveTo(mRad, mRad);
+        mCtx.arc(mRad, mRad, mRad, mSector.startAngle, mSector.endAngle);
+        mCtx.lineTo(mRad, mRad);
+        mCtx.fill();
+
+        mCtx.strokeStyle = mSector.stroke;
+        mCtx.lineWidth = 12;
+        mCtx.stroke();
+
+        mCtx.translate(mRad, mRad);
+        mCtx.rotate(mSector.midAngle);
+        mCtx.textAlign = "center";
+        mCtx.textBaseline = "middle";
+        mCtx.fillStyle = mSector.text;
+        mCtx.font = "bold 24px 'Lato', sans-serif";
+
+        if (mSector.label == "50% Cena 1p" || mSector.label == "1 Salchipapa") {
+            mCtx.font = "bold 14px 'Lato', sans-serif";
+        }
+
+        const mTextDistance = mRad * 0.65;
+        mCtx.fillText(mSector.label, mTextDistance, 0);
+        mCtx.restore();
+    }
+
+    function mDrawWheel() {
+        mCtx.clearRect(0, 0, mDia, mDia);
+        mSectorsWithAngles.forEach((mSector) => {
+            mDrawSector(mSector);
+        });
+    }
+
+    function mGetWinningSector() {
+        let mNormalizedAngle = (mPI / 2 - mAng) % mTAU;
+        if (mNormalizedAngle < 0) mNormalizedAngle += mTAU;
+
+        for (const mSector of mSectorsWithAngles) {
+            if (
+                mNormalizedAngle >= mSector.startAngle &&
+                mNormalizedAngle < mSector.endAngle
+            ) {
+                return mSector;
+            }
+        }
+        return mSectorsWithAngles[0];
+    }
+
+    function mRotate() {
+        mCtx.canvas.style.transform = `rotate(${mAng}rad)`;
+    }
+
+    async function mFrame() {
+        if (mIsSpinning) {
+            mAngVel *= mFriction;
+
+            if (mAngVel < 0.002) {
+                mAngVel = 0;
+                mIsSpinning = false;
+
+                const mWinner = mGetWinningSector();
+                winnerTemporalProduct = mWinner;
+                mSpinEl.textContent = mWinner.label;
+                mSpinEl.style.background = mWinner.color;
+                mSpinEl.style.color = mWinner.text;
+
+                mEvents.fire("spinEnd", mWinner);
+
+                function mGenerateCode(mProduct) {
+                    const mPrefixes = {
+                        Crepe: "1",
+                        Tequeños: "2",
+                        Caña: "3",
+                        "1 Salchipapa": "4",
+                        "1 Coctail": "5",
+                        "50% Cena 1p": "6",
+                    };
+
+                    if (!mPrefixes[mProduct]) {
+                        throw new Error("Producto no válido");
+                    }
+
+                    const mChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+                    let mCode = mPrefixes[mProduct];
+
+                    for (let i = 0; i < 13; i++) {
+                        mCode += mChars.charAt(
+                            Math.floor(Math.random() * mChars.length),
+                        );
+                    }
+
+                    return mCode;
+                }
+
+                console.log(mGenerateCode(mWinner.label));
+                let mCode = mGenerateCode(mWinner.label);
+                const mCodePopupWinner =
+                    document.querySelector(".popup__btn__code");
+                const mProductPopupWinner = document.querySelector(
+                    ".popup__header__title__product-winner",
+                );
+                mCodePopupWinner.textContent = mCode;
+                mProductPopupWinner.textContent = mWinner.label;
+                mWinnerPopup.style.opacity = "1";
+                mWinnerPopup.style.zIndex = "2";
+
+                alert(
+                    `La ruleta ya se ha acabado y el producto ganador es: ${mWinner.label}`,
+                );
+
+                //Inicializacion de supabase para insertar codigo en la base de datos
+                const { mCreateClient } = supabase;
+
+                const mSUPABASE_URL = "https://ntihsielwhbvsdrakvhb.supabase.co";
+                const mSUPABASE_ANON_KEY =
+                    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aWhzaWVsd2hidnNkcmFrdmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjg4MjU5ODIsImV4cCI6MjA0NDQwMTk4Mn0.LhveM1sPAh2P3pxAbK2EyXcJWah56V6_4L01T6mmQtU";
+
+                const mSupabaseClient = createClient(
+                    mSUPABASE_URL,
+                    mSUPABASE_ANON_KEY,
+                );
+
+                let { data: codes, error } = await mSupabaseClient
+                    .from("codes")
+                    .insert([
+                        {
+                            code: mCode,
+                        },
+                    ])
+                    .select();
+            }
+
+            mAng += mAngVel;
+            mAng %= mTAU;
+            mRotate();
+        }
+    }
+
+    function mEngine() {
+        mFrame();
+        requestAnimationFrame(mEngine);
+    }
+
+    async function mInit() {
+        if (mGoogleCredentials.children.length == 0) {
+            mDrawWheel();
+            mSpin.addEventListener(
+                "click",
+                () => {
+                    mPopup.style.opacity = "1";
+                    mPopup.style.zIndex = "2";
+                    mAllowed = true;
+                    mSetupSpin();
+                },
+                { once: true },
+            );
+        } else {
+            mDrawWheel();
+            mRotate();
+            mEngine();
+
+            let mGoogleName =
+                mGoogleCredentials.children[0].textContent.toLowerCase();
+            let mGoogleSheetsName;
+            let mGoogleSheetsStars;
+
+            function mSplitReviewData(mStr) {
+                const mMatch = mStr.match(/^(.*?)([1-5])([A-Za-z0-9.]*?)$/);
+
+                if (mMatch) {
+                    let mNombre = mMatch[1];
+                    const mNumero = parseInt(mMatch[2], 10);
+                    let mSuffix = mMatch[3] || "";
+
+                    if (mSuffix && !mSuffix.match(/^[C][0-9]/)) {
+                        mNombre += mSuffix;
+                    }
+
+                    return {
+                        nombre: mNombre.trim(),
+                        numero: mNumero,
+                    };
+                }
+
+                return null;
+            }
+
+            let mDataArr;
+            let mFoundMatch = false;
+
+            mGoogleSheetsData.forEach((mData) => {
+                let mDataObj = mSplitReviewData(mData.textContent);
+
+                if (mDataObj) {
+                    mDataArr = Object.values(mDataObj);
+                    mGoogleSheetsName = mDataArr[0];
+                    mGoogleSheetsStars = mDataArr[1];
+
+                    if (mGoogleName == mGoogleSheetsName.toLowerCase()) {
+                        mFoundMatch = true;
+
+                        if (mGoogleSheetsStars >= 3) {
+                            mSpin.addEventListener("click", () => {
+                                mSetupSpin();
+
+                                async function mDeleteUser() {
+                                    try {
+                                        const mResponse = await fetch(
+                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=delete&id=${mGoogleSheetsName}`,
+                                            {
+                                                method: "GET",
+                                                mode: "cors",
+                                            },
+                                        );
+
+                                        console.log(mResponse.status);
+                                    } catch (mError) {
+                                        console.error(
+                                            "Error al eliminar usuario",
+                                            mError,
+                                        );
+                                    }
+                                }
+
+                                mDeleteUser();
+                            });
+                        } else {
+                            mSpin.addEventListener("click", () => {
+                                mBadPopup.style.opacity = "1";
+                                mBadPopup.style.zIndex = "2";
+                            });
+                        }
+                    }
+                } else {
+                    console.warn(`Formato inválido en: "${mData.textContent}"`);
+                }
+            });
+
+            if (!mFoundMatch) {
+                mSpin.addEventListener(
+                    "click",
+                    () => {
+                        mErrorPopup.style.opacity = "1";
+                        mErrorPopup.style.zIndex = "2";
+                    },
+                    { once: true },
+                );
+            }
+        }
+    }
+
+    let mHasSpun = false;
+
+    function mSetupSpin() {
+        if (mHasSpun) return;
+
+        if (!mIsSpinning) {
+            mIsSpinning = true;
+            mAngVel = mRand(0.25, 0.45);
+            mHasSpun = true;
+        }
+    }
+
+    mInit();
+</script>

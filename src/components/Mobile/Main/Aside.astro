@@ -1,9 +1,13 @@
 ---
 import Img from "../../../assets/Main/interactive.png";
+import Wheel from "../Wheel/Wheel.astro";
 ---
 
 <aside class="container">
     <img src={Img.src} class="container__img">
+    <div class="container__wheel-container">
+        <Wheel />
+    </div>
     <div class="container__content">
         <h1 class="container__content__title">MÁS DE <br> <span class="container__content__title--bold">THE CUBE</span> <br> AQUÍ</h1>
         <ul class="container__content__list-container">
@@ -32,6 +36,11 @@ import Img from "../../../assets/Main/interactive.png";
             position: relative;
             transform: rotate(180deg) translateY(60px) translateX(18.5%);
             z-index: -1;
+            height: fit-content;
+        }
+
+        &__wheel-container {
+            margin: 0px;
         }
 
         &__content{

@@ -110,6 +110,8 @@ if (!description) {
             width: 100px;
             height: 100px;
             object-fit: cover;
+            border: none;
+            border-radius: 16px;
         }
 
         &__info-container {
@@ -183,6 +185,10 @@ if (!description) {
     .card[data-card="0"] {;
         .card__part {
 
+            &__img{
+                border-color: #0B863A;
+            }
+
             &__info-container{
                 
                 &__title{
@@ -207,6 +213,10 @@ if (!description) {
 
     .card[data-card="1"] {;
         .card__part {
+
+            &__img{
+                border-color: #309758;
+            }
 
             &__info-container{
                 
@@ -276,6 +286,11 @@ if (!description) {
         // background-color: #FFCDF8;
 
         .card__part {
+
+            &__img{
+                border-color: #823752;
+            }
+
             &__info-container {
                 &__title {
                     color: #823752;

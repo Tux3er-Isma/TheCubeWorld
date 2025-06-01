@@ -13,13 +13,24 @@ import SpeenWheel from "./SpeenWheel.astro"
         display: flex;
         flex-direction: column;
         align-items: center;
-        border: 1px solid #0f0;
 
         &__title{
             color: #603B2A;
             font-size: 176px;
             font-family: 'Bebas Neue', sans-serif;
             line-height: 176px;
+        }
+    }
+
+    @media only screen and (max-width: 480px){
+        .section{
+            width: 100vw;
+
+            &__title{
+                color: #714c3c;
+                font-family: "Bebas Neue";
+                font-size: 100px;
+            }
         }
     }
 </style>

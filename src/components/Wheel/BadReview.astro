@@ -1,0 +1,83 @@
+---
+import Star from "../../assets/Wheel/star.png";
+---
+
+<div class="popup">
+    <header class="popup__header">
+        <h1 class="popup__header__title">UNA COSITA MÁS...</h1>
+        <p class="popup__header__txt">
+             Has iniciado sesión y has puesto una reseña pero para girar<br> la ruleta tendrás que poner una reseña positiva antes
+        </p>
+    </header>
+    <a href="https://maps.app.goo.gl/q5pVV27tPWzN5cCq6"><button type="button" class="popup__btn">
+        <img
+            src={Star.src}
+            alt="Google"
+            class="popup__btn__icon"
+        />
+        Poner una reseña positiva
+    </button></a>
+</div>
+
+
+<style lang="scss">
+    .popup {
+        width: 666px;
+        height: 415px;
+        position: absolute;
+        border: 9px solid #603b2a;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 77px;
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 22px;
+                text-align: center;
+
+                &__link {
+                    text-decoration: underline;
+                    color: #603b2a;
+                    font-weight: 100;
+                }
+            }
+        }
+
+        &__btn {
+            background-color: #fff;
+            border: 3px solid #7b4902;
+            border-radius: 39.5px;
+            width: 338px;
+            height: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 19px;
+            color: #7b4902;
+            font-weight: 500;
+
+            &__icon {
+                width: 30px;
+                height: 30px;
+                object-fit: cover;
+            }
+        }
+    }
+</style>

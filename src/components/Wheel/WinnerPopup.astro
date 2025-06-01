@@ -1,0 +1,85 @@
+---
+import Star from "../../assets/Wheel/star.png";
+---
+
+<div class="popup">
+    <header class="popup__header">
+        <h1 class="popup__header__title">¡HAS GANADO: <span class="popup__header__title__product-winner"></span>!</h1>
+        <p class="popup__header__txt">
+             Entra en el restaurante y enseñale este codigo a<br /> nuestro personal:
+        </p>
+    </header>
+    <button type="button" class="popup__btn">
+        <p class="popup__btn__code"></p>
+    </button>
+</div>
+
+
+<style lang="scss">
+    .popup {
+        width: 666px;
+        height: 415px;
+        position: absolute;
+        border: 9px solid #FF9500;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #3E2A2A;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 77px;
+                text-align: center;
+
+                &__product-winner{
+                    color: #FF9500;
+                }
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 22px;
+                text-align: center;
+
+                &__link {
+                    text-decoration: underline;
+                    color: #603b2a;
+                    font-weight: 100;
+                }
+            }
+        }
+
+        &__btn {
+            background: transparent;
+            border: 3px solid #FF9500;
+            border-radius: 39.5px;
+            width: 338px;
+            height: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 19px;
+            color: #7b4902;
+            font-weight: 500;
+
+            &__code{
+                font-family: 'Bebas Neue', sans-serif;
+                color: #FF9500;
+                font-size: 30px;
+                font-weight: bold;
+            }
+        }
+    }
+</style>
