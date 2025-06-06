@@ -5,78 +5,9 @@ import ErrorPopup from "./ErrorPopup.astro";
 import BadReview from "./BadReview.astro";
 import WinnerPopup from "./WinnerPopup.astro";
 
-// Connecting to GoogleSheets DataBase
-const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwOT17G5XnkX7g9ngy4nK445nDNCt7qcOHF67MNYfUu09Jb8mgrx9se0R3077Hvk08FEA/exec";
-
-// Función para obtener datos iniciales del servidor
-async function getInitialData() {
-    try {
-        console.log(
-            "Intentando obtener datos de:",
-            `${GOOGLE_SCRIPT_URL}?action=read`,
-        );
-
-        const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=read`, {
-            method: "GET", // Cambiado a GET ya que Google Apps Script suele manejar mejor las peticiones GET
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-            },
-        });
-
-        console.log("Estado de la respuesta:", response.status);
-        console.log(
-            "Headers de la respuesta:",
-            Object.fromEntries(response.headers),
-        );
-
-        const textResponse = await response.text();
-        console.log("Respuesta en texto:", textResponse);
-
-        let data;
-        try {
-            data = JSON.parse(textResponse);
-            console.log("Datos parseados:", data);
-        } catch (e) {
-            console.error("Error al parsear JSON:", e);
-            return [];
-        }
-
-        if (data && Array.isArray(data)) {
-            return data;
-        } else if (data && data.data && Array.isArray(data.data)) {
-            return data.data;
-        } else {
-            console.error("Formato de datos inesperado:", data);
-            return [];
-        }
-    } catch (error) {
-        console.error("Error completo al obtener datos:", error);
-        return [];
-    }
-}
-
-let initialData = await getInitialData();
-console.log("Datos iniciales procesados:", initialData[1]);
-
-initialData.map((data: any, i: any) => {
-    console.log("Mostrando data número: " + i + data);
-});
-
-// Si los datos están vacíos, intentar una segunda vez
-if (!initialData || initialData.length === 0) {
-    console.log("Intentando obtener datos por segunda vez...");
-    initialData = await getInitialData();
-}
 ---
 
 <div class="m-container">
-    {
-        initialData.map((data: any, i: number) => (
-            <span class="m-container__google-sheets-data">{data}</span>
-        ))
-    }
     <div id="m-spin_the_wheel">
         <canvas id="m-wheel" width="350" height="350"></canvas>
         <div id="m-spin">
@@ -209,6 +140,23 @@ if (!initialData || initialData.length === 0) {
 </style>
 
 <script is:inline>
+    // Connecting to GoogleSheets DataBase
+    let mPart1 = "AKfycbykwzLi7tCzDkqnmuk45tFaRDKfo";
+    let mPart2 = "_dzU9xzFLRK2jsSI4St-TcfMLXLg9-Kz_q8EClBmg";
+    const mGOOGLE_SCRIPT_URL = `https://script.google.com/macros/s/${mPart1 + mPart2}/exec`;
+
+    // Función para obtener datos iniciales del servidor
+    const mGetInitialData = async () => {
+        try {
+            const mRes = await fetch(`${mGOOGLE_SCRIPT_URL}?action=read`);
+            const mData = await mRes.json();
+            return mData;
+        } catch (mErr) {
+            console.error(mErr);
+            return []; // Devolver array vacío en caso de error
+        }
+    };
+
     //Todos los datos de cada sector
     const mSectors = [
         {
@@ -280,9 +228,9 @@ if (!initialData || initialData.length === 0) {
     const mBadPopup = document.querySelector(".m-popup-bad-container");
     const mWinnerPopup = document.querySelector(".m-popup-winner-container");
     const mGoogleCredentials = document.querySelector(".popup-credentials");
-    const mGoogleSheetsData = document.querySelectorAll(
-        ".m-container__google-sheets-data",
-    );
+    
+    // Variable global para almacenar los datos
+    let mGoogleSheetsData = [];
 
     const mDia = mCtx.canvas.width;
     const mRad = mDia / 2;
@@ -423,7 +371,7 @@ if (!initialData || initialData.length === 0) {
                 );
 
                 //Inicializacion de supabase para insertar codigo en la base de datos
-                const { mCreateClient } = supabase;
+                const { createClient } = supabase;
 
                 const mSUPABASE_URL = "https://ntihsielwhbvsdrakvhb.supabase.co";
                 const mSUPABASE_ANON_KEY =
@@ -456,6 +404,9 @@ if (!initialData || initialData.length === 0) {
     }
 
     async function mInit() {
+        // Cargar los datos de Google Sheets al inicio
+        mGoogleSheetsData = await mGetInitialData();
+        
         if (mGoogleCredentials.children.length == 0) {
             mDrawWheel();
             mSpin.addEventListener(
@@ -478,56 +429,46 @@ if (!initialData || initialData.length === 0) {
             let mGoogleSheetsName;
             let mGoogleSheetsStars;
 
-            function mSplitReviewData(mStr) {
-                const mMatch = mStr.match(/^(.*?)([1-5])([A-Za-z0-9.]*?)$/);
+            // Proceso de datos - ahora trabajamos directamente con arrays
+            let mFoundMatch = false; // Flag to track if we found any match
 
-                if (mMatch) {
-                    let mNombre = mMatch[1];
-                    const mNumero = parseInt(mMatch[2], 10);
-                    let mSuffix = mMatch[3] || "";
-
-                    if (mSuffix && !mSuffix.match(/^[C][0-9]/)) {
-                        mNombre += mSuffix;
+            // Iteramos sobre los datos que ahora son arrays
+            mGoogleSheetsData.forEach((mDataArray) => {
+                // Verificar que el array tenga al menos 2 elementos
+                if (Array.isArray(mDataArray) && mDataArray.length >= 2) {
+                    mGoogleSheetsName = mDataArray[0]; // Nombre en posición 0
+                    mGoogleSheetsStars = parseInt(mDataArray[1], 10); // Estrellas en posición 1
+                    
+                    // Verificar que las estrellas sean un número válido
+                    if (isNaN(mGoogleSheetsStars)) {
+                        console.warn(`Estrellas inválidas para ${mGoogleSheetsName}: ${mDataArray[1]}`);
+                        return; // Continuar con el siguiente elemento
                     }
 
-                    return {
-                        nombre: mNombre.trim(),
-                        numero: mNumero,
-                    };
-                }
-
-                return null;
-            }
-
-            let mDataArr;
-            let mFoundMatch = false;
-
-            mGoogleSheetsData.forEach((mData) => {
-                let mDataObj = mSplitReviewData(mData.textContent);
-
-                if (mDataObj) {
-                    mDataArr = Object.values(mDataObj);
-                    mGoogleSheetsName = mDataArr[0];
-                    mGoogleSheetsStars = mDataArr[1];
-
+                    //Verificamos si el nombre de la reseña coincide con el nombre del usuario
                     if (mGoogleName == mGoogleSheetsName.toLowerCase()) {
-                        mFoundMatch = true;
-
+                        console.log(`Usuario encontrado: ${mGoogleSheetsName} con ${mGoogleSheetsStars} estrellas`);
+                        const mNameToDelete = mGoogleSheetsName;
+                        mFoundMatch = true; // Set the flag to true when found
+                        
+                        //Ahora verificamos si la reseña es positiva o negativa mediante el numero de estrellas
                         if (mGoogleSheetsStars >= 3) {
+                            //Las reseñas son positivas
                             mSpin.addEventListener("click", () => {
                                 mSetupSpin();
-
+                                
+                                //Funcion para eliminar el usuario de la base de datos
                                 async function mDeleteUser() {
                                     try {
                                         const mResponse = await fetch(
-                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=delete&id=${mGoogleSheetsName}`,
+                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=delete&id=${mNameToDelete}`,
                                             {
                                                 method: "GET",
                                                 mode: "cors",
                                             },
                                         );
 
-                                        console.log(mResponse.status);
+                                        console.log(`Usuario eliminado. Status: ${mResponse.status}`);
                                     } catch (mError) {
                                         console.error(
                                             "Error al eliminar usuario",
@@ -535,10 +476,10 @@ if (!initialData || initialData.length === 0) {
                                         );
                                     }
                                 }
-
                                 mDeleteUser();
                             });
                         } else {
+                            //Las estrellas son menores a 3 por lo tanto pondremos un popup que indique al usuario este issue
                             mSpin.addEventListener("click", () => {
                                 mBadPopup.style.opacity = "1";
                                 mBadPopup.style.zIndex = "2";
@@ -546,10 +487,11 @@ if (!initialData || initialData.length === 0) {
                         }
                     }
                 } else {
-                    console.warn(`Formato inválido en: "${mData.textContent}"`);
+                    console.warn(`Formato inválido en los datos:`, mDataArray);
                 }
             });
 
+            // Solo ejecutar si no se encontró ninguna coincidencia
             if (!mFoundMatch) {
                 mSpin.addEventListener(
                     "click",

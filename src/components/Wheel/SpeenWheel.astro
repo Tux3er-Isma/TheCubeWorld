@@ -5,78 +5,9 @@ import ErrorPopup from "./ErrorPopup.astro";
 import BadReview from "./BadReview.astro";
 import WinnerPopup from "./WinnerPopup.astro";
 
-// Connecting to GoogleSheets DataBase
-const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwOT17G5XnkX7g9ngy4nK445nDNCt7qcOHF67MNYfUu09Jb8mgrx9se0R3077Hvk08FEA/exec";
-
-// Función para obtener datos iniciales del servidor
-async function getInitialData() {
-    try {
-        console.log(
-            "Intentando obtener datos de:",
-            `${GOOGLE_SCRIPT_URL}?action=read`,
-        );
-
-        const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=read`, {
-            method: "GET", // Cambiado a GET ya que Google Apps Script suele manejar mejor las peticiones GET
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-            },
-        });
-
-        console.log("Estado de la respuesta:", response.status);
-        console.log(
-            "Headers de la respuesta:",
-            Object.fromEntries(response.headers),
-        );
-
-        const textResponse = await response.text();
-        console.log("Respuesta en texto:", textResponse);
-
-        let data;
-        try {
-            data = JSON.parse(textResponse);
-            console.log("Datos parseados:", data);
-        } catch (e) {
-            console.error("Error al parsear JSON:", e);
-            return [];
-        }
-
-        if (data && Array.isArray(data)) {
-            return data;
-        } else if (data && data.data && Array.isArray(data.data)) {
-            return data.data;
-        } else {
-            console.error("Formato de datos inesperado:", data);
-            return [];
-        }
-    } catch (error) {
-        console.error("Error completo al obtener datos:", error);
-        return [];
-    }
-}
-
-let initialData = await getInitialData();
-console.log("Datos iniciales procesados:", initialData[1]);
-
-initialData.map((data: any, i: any) => {
-    console.log("Mostrando data número: " + i + data);
-});
-
-// Si los datos están vacíos, intentar una segunda vez
-if (!initialData || initialData.length === 0) {
-    console.log("Intentando obtener datos por segunda vez...");
-    initialData = await getInitialData();
-}
 ---
 
 <div class="container">
-    {
-        initialData.map((data: any, i: number) => (
-            <span class="container__google-sheets-data">{data}</span>
-        ))
-    }
     <div id="spin_the_wheel">
         <canvas id="wheel" width="400" height="400"></canvas>
         <div id="spin">
@@ -210,6 +141,23 @@ if (!initialData || initialData.length === 0) {
 </style>
 
 <script is:inline>
+    // Connecting to GoogleSheets DataBase
+    let part1 = "AKfycbykwzLi7tCzDkqnmuk45tFaRDKfo";
+    let part2 = "_dzU9xzFLRK2jsSI4St-TcfMLXLg9-Kz_q8EClBmg";
+    const GOOGLE_SCRIPT_URL = `https://script.google.com/macros/s/${part1 + part2}/exec`;
+
+    // Función para obtener datos iniciales del servidor
+    const getInitialData = async () => {
+        try {
+            const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=read`);
+            const data = await res.json();
+            return data; // <- Aquí devuelves los datos
+        } catch (err) {
+            console.error(err);
+            return []; // Devolver array vacío en caso de error
+        }
+    };
+
     //Todos los datos de cada sector
     const sectors = [
         {
@@ -280,9 +228,9 @@ if (!initialData || initialData.length === 0) {
     const badPopup = document.querySelector(".popup-bad-container");
     const winnerPopup = document.querySelector(".popup-winner-container");
     const googleCredentials = document.querySelector(".popup-credentials");
-    const googleSheetsData = document.querySelectorAll(
-        ".container__google-sheets-data",
-    );
+    
+    // Variable global para almacenar los datos
+    let googleSheetsData = [];
 
     if (window.screen.availWidth <= 1280) {
         ctx.canvas.width = 400;
@@ -472,14 +420,15 @@ if (!initialData || initialData.length === 0) {
     }
 
     async function init() {
+        // Cargar los datos de Google Sheets al inicio
+        googleSheetsData = await getInitialData();
+        
         //Ahora tocará hacer dos verificaciones
         // 1. Primera vez que el usuario ha intentado girar la ruleta -> Lanzar popup de Iniciar Sesion con Google
         if (googleCredentials.children.length == 0) {
             document.fonts.ready.then(() => {
                 drawWheel();
             });
-            // rotate();
-            // engine();
 
             spin.addEventListener(
                 "click",
@@ -507,50 +456,28 @@ if (!initialData || initialData.length === 0) {
             let googleSheetsName;
             let googleSheetsStars;
 
-            // Función para dividir el string(datos provenientes de google sheets) en partes
-            function splitReviewData(str) {
-                // For entries with clear name and rating format
-                // This captures the rating digit that appears at the end or before additional identifiers
-                const match = str.match(/^(.*?)([1-5])([A-Za-z0-9.]*?)$/);
-
-                if (match) {
-                    let nombre = match[1];
-                    const numero = parseInt(match[2], 10);
-                    let suffix = match[3] || "";
-
-                    // If there's a suffix, it's likely part of the name
-                    // unless it starts with clear identifier patterns
-                    if (suffix && !suffix.match(/^[C][0-9]/)) {
-                        nombre += suffix;
-                    }
-
-                    return {
-                        nombre: nombre.trim(),
-                        numero: numero,
-                    };
-                }
-
-                return null;
-            }
-
-            // Proceso de datos
-            let dataArr;
-            // Proceso de datos
+            // Proceso de datos - ahora trabajamos directamente con arrays
             let foundMatch = false; // Flag to track if we found any match
 
-            googleSheetsData.forEach((data) => {
-                let dataObj = splitReviewData(data.textContent);
+            // Iteramos sobre los datos que ahora son arrays
+            googleSheetsData.forEach((dataArray) => {
+                // Verificar que el array tenga al menos 2 elementos
+                if (Array.isArray(dataArray) && dataArray.length >= 2) {
+                    googleSheetsName = dataArray[0]; // Nombre en posición 0
+                    googleSheetsStars = parseInt(dataArray[1], 10); // Estrellas en posición 1
+                    
+                    // Verificar que las estrellas sean un número válido
+                    if (isNaN(googleSheetsStars)) {
+                        console.warn(`Estrellas inválidas para ${googleSheetsName}: ${dataArray[1]}`);
+                        return; // Continuar con el siguiente elemento
+                    }
 
-                if (dataObj) {
-                    dataArr = Object.values(dataObj);
-                    googleSheetsName = dataArr[0];
-                    googleSheetsStars = dataArr[1];
-
-                    //Verificamos si el nombre de la reseña coincide con el nombre del usuario de la base de datos
+                    //Verificamos si el nombre de la reseña coincide con el nombre del usuario
                     if (googleName == googleSheetsName.toLowerCase()) {
-                        console.log(googleSheetsName);
+                        console.log(`Usuario encontrado: ${googleSheetsName} con ${googleSheetsStars} estrellas`);
                         const nameToDelete = googleSheetsName;
                         foundMatch = true; // Set the flag to true when found
+                        
                         //Ahora verificamos si la reseña es positiva o negativa mediante el numero de estrellas
                         if (googleSheetsStars >= 3) {
                             //Las reseñas son positivas
@@ -567,7 +494,7 @@ if (!initialData || initialData.length === 0) {
                                             },
                                         );
 
-                                        console.log(response.status);
+                                        console.log(`Usuario eliminado. Status: ${response.status}`);
                                     } catch (error) {
                                         console.error(
                                             "Error al eliminar usuario",
@@ -586,12 +513,11 @@ if (!initialData || initialData.length === 0) {
                         }
                     }
                 } else {
-                    console.warn(`Formato inválido en: "${data.textContent}"`);
+                    console.warn(`Formato inválido en los datos:`, dataArray);
                 }
             });
 
-            // Move the "no match found" code outside the loop
-            // Only run it if we never found a match
+            // Solo ejecutar si no se encontró ninguna coincidencia
             if (!foundMatch) {
                 spin.addEventListener(
                     "click",
