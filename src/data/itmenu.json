@@ -404,12 +404,6 @@
                 "price": "9.50€",
                 "description": "Aggiungi formaggio di capra e cipolla caramellata per 2€",
                 "img": ""
-            },
-            {
-                "name": "Caesar",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
             }
         ],
         "Empanadas y Pastelitos": [
@@ -419,7 +413,7 @@
             },
             {
                 "name": "Formaggio",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
@@ -461,25 +455,25 @@
             },
             {
                 "name": "Prosciutto e Formaggio",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Con Formaggio e Platano Fritto",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Pabellón",
-                "price": "8.50€",
+                "price": "8.00€",
                 "description": "Empanada gigante, NON disponibile in versione pastelito",
                 "img": ""
             },
@@ -491,7 +485,7 @@
             },
             {
                 "name": "Domino",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "Fagioli neri e formaggio.",
                 "img": ""
             }
@@ -635,17 +629,17 @@
             },
             {
                 "name": "Tinto de Verano",
-                "price": "7.50€",
+                "price": "6.80€",
                 "description": "Con arancia o con limone. Un tocco di vermouth nero + vino rosso + fanta"
             },
             {
                 "name": "Calimocho",
-                "price": "6.50€",
+                "price": "4.50€",
                 "description": "Vino rosso + coca cola"
             },
             {
                 "name": "Paperon",
-                "price": "7.50€",
+                "price": "7.00€",
                 "description": "Acqua + rum + panela + limone spremuto. Consigliato! Super fresco e naturale"
             },
             {
@@ -695,19 +689,19 @@
             },
             {
                 "name": "Amstel Senza Alcol Tostata",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila non Filtrata",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "18/70 'La Bionda'",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "Desperados",
@@ -719,19 +713,19 @@
             },
             {
                 "name": "Birra senza Glutine",
-                "price": "2.80€"
+                "price": "3.50€"
             },
             {
                 "name": "Caña (Águila o Radler)",
-                "price": "2.20€"
+                "price": "2.50€"
             },
             {
                 "name": "Jarrita (Águila o Radler)",
-                "price": "2.70€"
+                "price": "3.40€"
             },
             {
                 "name": "Jarra (Águila o Radler)",
-                "price": "3.20€"
+                "price": "3.80€"
             }
         ],
         "Refresco": [
@@ -741,7 +735,7 @@
             },
             {
                 "name": "Coca Cola, Pepsi, Fanta, Aquarius ...",
-                "price": "2.20€"
+                "price": "2.50€"
             }
         ],
         "Zumo": [

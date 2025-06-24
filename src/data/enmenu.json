@@ -404,12 +404,6 @@
                 "price": "9.50€",
                 "description": "Add goat cheese and caramelized onion for 2€",
                 "img": ""
-            },
-            {
-                "name": "Caesar",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
             }
         ],
         "Empanadas y Pastelitos": [
@@ -419,7 +413,7 @@
             },
             {
                 "name": "Cheese",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
@@ -461,25 +455,25 @@
             },
             {
                 "name": "Ham and Cheese",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "With Cheese and Fried Plantain",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Pabellón",
-                "price": "8.50€",
+                "price": "8.00€",
                 "description": "Giant empanada, NOT available in pastelito version",
                 "img": ""
             },
@@ -491,7 +485,7 @@
             },
             {
                 "name": "Domino",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "Black beans and cheese.",
                 "img": ""
             }
@@ -635,17 +629,17 @@
             },
             {
                 "name": "Tinto de Verano",
-                "price": "7.50€",
+                "price": "6.80€",
                 "description": "With orange or lemon. A touch of black vermouth + red wine + fanta"
             },
             {
                 "name": "Calimocho",
-                "price": "6.50€",
+                "price": "4.50€",
                 "description": "Red wine + coca cola"
             },
             {
                 "name": "Paperon",
-                "price": "7.50€",
+                "price": "7.00€",
                 "description": "Water + rum + sugar cane + squeezed lemon. Recommended! Super fresh and natural"
             },
             {
@@ -695,19 +689,19 @@
             },
             {
                 "name": "Amstel Non-Alcoholic Toasted",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila Unfiltered",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "18/70 'La Rubia'",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "Desperados",
@@ -719,19 +713,19 @@
             },
             {
                 "name": "Gluten-free Beer",
-                "price": "2.80€"
+                "price": "3.50€"
             },
             {
                 "name": "Small Draft (Águila or Radler)",
-                "price": "2.20€"
+                "price": "2.50€"
             },
             {
                 "name": "Medium Draft (Águila or Radler)",
-                "price": "2.70€"
+                "price": "3.40€"
             },
             {
                 "name": "Large Draft (Águila or Radler)",
-                "price": "3.20€"
+                "price": "3.80€"
             }
         ],
         "Refresco": [
@@ -741,7 +735,7 @@
             },
             {
                 "name": "Coca Cola, Pepsi, Fanta, Aquarius ...",
-                "price": "2.20€"
+                "price": "2.50€"
             }
         ],
         "Zumo": [

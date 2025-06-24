@@ -403,12 +403,6 @@
                 "price": "9.50€",
                 "description": "Füge Ziegenkäse und karamellisierte Zwiebeln für 2€ hinzu",
                 "img": ""
-            },
-            {
-                "name": "Caesar",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
             }
         ],
         "Empanadas y Pastelitos": [
@@ -418,7 +412,7 @@
             },
             {
                 "name": "Käse",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
@@ -460,25 +454,25 @@
             },
             {
                 "name": "Schinken und Käse",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Bolognese",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Mit Käse und gebratener Banane",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Pabellón",
-                "price": "8.50€",
+                "price": "8.00€",
                 "description": "Riesige Empanada, NICHT als Pastelito-Version verfügbar",
                 "img": ""
             },
@@ -490,7 +484,7 @@
             },
             {
                 "name": "Domino",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "Schwarze Bohnen und Käse.",
                 "img": ""
             }
@@ -634,17 +628,17 @@
             },
             {
                 "name": "Tinto de Verano",
-                "price": "7.50€",
+                "price": "6.80€",
                 "description": "Mit Orange oder Zitrone. Ein Hauch von schwarzem Wermut + Rotwein + Fanta"
             },
             {
                 "name": "Calimocho",
-                "price": "6.50€",
+                "price": "4.50€",
                 "description": "Rotwein + Cola"
             },
             {
                 "name": "Paperon",
-                "price": "7.50€",
+                "price": "7.00€",
                 "description": "Wasser + Rum + Panela + frische Zitrone. Empfohlen! Super frisch und natürlich"
             },
             {
@@ -694,19 +688,19 @@
             },
             {
                 "name": "Amstel Alkoholfrei Toast",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila Ungefiltert",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "18/70 'La Rubia'",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "Desperados",
@@ -718,19 +712,19 @@
             },
             {
                 "name": "Glutenfreies Bier",
-                "price": "2.80€"
+                "price": "3.50€"
             },
             {
                 "name": "Caña (Águila oder Radler)",
-                "price": "2.20€"
+                "price": "2.50€"
             },
             {
                 "name": "Jarrita (Águila oder Radler)",
-                "price": "2.70€"
+                "price": "3.40€"
             },
             {
                 "name": "Jarra (Águila oder Radler)",
-                "price": "3.20€"
+                "price": "3.80€"
             }
         ],
         "Refresco": [

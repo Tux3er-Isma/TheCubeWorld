@@ -405,12 +405,6 @@
                 "price": "9.50€",
                 "description": "Afegeix formatge de cabra i ceba caramel·litzada per 2€",
                 "img": ""
-            },
-            {
-                "name": "Cèsar",
-                "price": "11.50€",
-                "description": "",
-                "img": ""
             }
         ],
         "Empanadas y Pastelitos": [
@@ -420,7 +414,7 @@
             },
             {
                 "name": "Formatge",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
@@ -462,25 +456,25 @@
             },
             {
                 "name": "Pernil i Formatge",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Bolonyesa",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Amb Formatge i Plàtan Fregit",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "",
                 "img": ""
             },
             {
                 "name": "Pabellón",
-                "price": "8.50€",
+                "price": "8.00€",
                 "description": "Empanada gegant, NO disponible versió pastisset",
                 "img": ""
             },
@@ -492,7 +486,7 @@
             },
             {
                 "name": "Domino",
-                "price": "6.50€",
+                "price": "6.00€",
                 "description": "Caraotas i formatge.",
                 "img": ""
             }
@@ -636,17 +630,17 @@
             },
             {
                 "name": "Tinto de Verano",
-                "price": "7.50€",
+                "price": "6.80€",
                 "description": "Amb taronja o amb llimona. Un toc de vermut negre + vi negre + fanta"
             },
             {
                 "name": "Calimocho",
-                "price": "6.50€",
+                "price": "4.50€",
                 "description": "Vi negre + coca cola"
             },
             {
                 "name": "Paperon",
-                "price": "7.50€",
+                "price": "7.00€",
                 "description": "Aigua + rom + panela + llimona espremuda. Recomanat! Súper fresc i natural"
             },
             {
@@ -696,19 +690,19 @@
             },
             {
                 "name": "Amstel Sense Alcohol Torrada",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila",
-                "price": "2.50€"
+                "price": "3.00€"
             },
             {
                 "name": "Águila sense Filtrar",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "18/70 'La Rossa'",
-                "price": "3.25€"
+                "price": "3.50€"
             },
             {
                 "name": "Desperados",
@@ -720,19 +714,19 @@
             },
             {
                 "name": "Cervesa sense Gluten",
-                "price": "2.80€"
+                "price": "3.50€"
             },
             {
                 "name": "Canya (Águila o Radler)",
-                "price": "2.20€"
+                "price": "2.50€"
             },
             {
                 "name": "Gerreta (Águila o Radler)",
-                "price": "2.70€"
+                "price": "3.40€"
             },
             {
                 "name": "Gerra (Águila o Radler)",
-                "price": "3.20€"
+                "price": "3.80€"
             }
         ],
         "Refresco": [
@@ -742,7 +736,7 @@
             },
             {
                 "name": "Coca Cola, Pepsi, Fanta, Aquarius ...",
-                "price": "2.20€"
+                "price": "2.50€"
             }
         ],
         "Zumo": [
