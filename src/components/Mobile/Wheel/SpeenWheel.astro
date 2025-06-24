@@ -4,7 +4,8 @@ import Popup from "./Popup.astro";
 import ErrorPopup from "./ErrorPopup.astro";
 import BadReview from "./BadReview.astro";
 import WinnerPopup from "./WinnerPopup.astro";
-
+//Staaliches
+import "@fontsource/staatliches";
 ---
 
 <div class="m-container">
@@ -163,7 +164,7 @@ import WinnerPopup from "./WinnerPopup.astro";
             stroke: "#603B2A",
             color: "#FFBC03",
             text: "#333333",
-            label: "50% Cena 1p",
+            label: "50% 1p",
             probability: 0.05,
         },
         {
@@ -275,10 +276,10 @@ import WinnerPopup from "./WinnerPopup.astro";
         mCtx.textAlign = "center";
         mCtx.textBaseline = "middle";
         mCtx.fillStyle = mSector.text;
-        mCtx.font = "bold 24px 'Lato', sans-serif";
+        mCtx.font = "bold 24px 'Staatliches', sans-serif";
 
-        if (mSector.label == "50% Cena 1p" || mSector.label == "1 Salchipapa") {
-            mCtx.font = "bold 14px 'Lato', sans-serif";
+        if (mSector.label == "50% 1p" || mSector.label == "1 Salchipapa") {
+            mCtx.font = "bold 20px 'Staatliches', sans-serif";
         }
 
         const mTextDistance = mRad * 0.65;
@@ -335,7 +336,7 @@ import WinnerPopup from "./WinnerPopup.astro";
                         Caña: "3",
                         "1 Salchipapa": "4",
                         "1 Coctail": "5",
-                        "50% Cena 1p": "6",
+                        "50% 1p": "6",
                     };
 
                     if (!mPrefixes[mProduct]) {
@@ -357,19 +358,13 @@ import WinnerPopup from "./WinnerPopup.astro";
                 console.log(mGenerateCode(mWinner.label));
                 let mCode = mGenerateCode(mWinner.label);
                 const mCodePopupWinner =
-                    document.querySelector(".popup__btn__code");
-                const mProductPopupWinner = document.querySelector(
-                    ".popup__header__title__product-winner",
-                );
+                document.querySelector("body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > button > p")
+                const mProductPopupWinner = document.querySelector("body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > header > h1 > span")
                 mCodePopupWinner.textContent = mCode;
-                mProductPopupWinner.textContent = mWinner.label;
+                mProductPopupWinner.innerHTML = mWinner.label;
                 mWinnerPopup.style.opacity = "1";
                 mWinnerPopup.style.zIndex = "2";
-
-                alert(
-                    `La ruleta ya se ha acabado y el producto ganador es: ${mWinner.label}`,
-                );
-
+                
                 //Inicializacion de supabase para insertar codigo en la base de datos
                 const { createClient } = supabase;
 

@@ -4,7 +4,8 @@ import Popup from "./Popup.astro";
 import ErrorPopup from "./ErrorPopup.astro";
 import BadReview from "./BadReview.astro";
 import WinnerPopup from "./WinnerPopup.astro";
-
+//Staaliches
+import "@fontsource/staatliches";
 ---
 
 <div class="container">
@@ -164,7 +165,7 @@ import WinnerPopup from "./WinnerPopup.astro";
             stroke: "#603B2A",
             color: "#FFBC03",
             text: "#333333",
-            label: "50% Cena 1p",
+            label: "50% 1p",
             probability: 0.05,
         },
         {
@@ -289,8 +290,8 @@ import WinnerPopup from "./WinnerPopup.astro";
         ctx.fillStyle = sector.text;
         ctx.font = "400 24px Staatliches, sans-serif"; // Set the font for the canvas
 
-        if (sector.label == "50% Cena 1p" || sector.label == "1 Salchipapa") {
-            ctx.font = "400 14px 'Staatliches', sans-serif";
+        if (sector.label == "50% 1p" || sector.label == "1 Salchipapa") {
+            ctx.font = "400 20px 'Staatliches', sans-serif";
         }
 
         // Position text at the middle of the radius (halfway between center and edge)
@@ -351,7 +352,7 @@ import WinnerPopup from "./WinnerPopup.astro";
                         Caña: "3",
                         "1 Salchipapa": "4",
                         "1 Coctail": "5",
-                        "50% Cena 1p": "6",
+                        "50% 1p": "6",
                     };
 
                     if (!prefijos[producto]) {
@@ -381,10 +382,6 @@ import WinnerPopup from "./WinnerPopup.astro";
                 productPopupWinner.textContent = winner.label;
                 winnerPopup.style.opacity = "1";
                 winnerPopup.style.zIndex = "2";
-
-                alert(
-                    `La ruleta ya se ha acabado y el producto ganador es: ${winner.label}`,
-                );
 
                 //Inicializacion de supabase para insertar codigo en la base de datos
                 const { createClient } = supabase;

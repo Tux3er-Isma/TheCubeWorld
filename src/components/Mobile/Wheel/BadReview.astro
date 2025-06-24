@@ -1,5 +1,7 @@
 ---
 import Star from "../../../assets/Wheel/star.png";
+//Staaliches
+import "@fontsource/staatliches";
 ---
 
 <div class="popup">
@@ -15,7 +17,7 @@ import Star from "../../../assets/Wheel/star.png";
             alt="Google"
             class="popup__btn__icon"
         />
-        Poner una reseña positiva
+        <p class="popup__btn__txt">Poner una reseña positiva</p>
     </button></a>
 </div>
 
@@ -75,6 +77,10 @@ import Star from "../../../assets/Wheel/star.png";
             font-size: 19px;
             color: #7b4902;
             font-weight: 500;
+
+            &__txt {
+                font-family: 'Staatliches', sans-serif;
+            }
 
             &__icon {
                 width: 30px;

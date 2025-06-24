@@ -2,6 +2,7 @@
 import { SignIn } from "auth-astro/components";
 import { getSession } from "auth-astro/server";
 const session = await getSession(Astro.request);
+import "@fontsource/staatliches";
 ---
 
 <div class="popup">
@@ -19,7 +20,7 @@ const session = await getSession(Astro.request);
             alt="Google"
             class="popup__btn__icon"
         />
-        Iniciar sesión con Google
+        <p class="popup__btn__txt">Iniciar sesión con Google</p>
     </SignIn>
     <div class="popup-credentials">
         {session?.user?.name && (
@@ -78,6 +79,11 @@ const session = await getSession(Astro.request);
             justify-content: space-around;
             font-size: 19px;
             color: #7b4902;
+
+            &__txt{
+                font-family: 'Staatliches', sans-serif;
+                font-size: 23px;
+            }
 
             &__icon {
                 width: 40px;
