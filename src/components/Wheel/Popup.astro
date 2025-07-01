@@ -2,52 +2,117 @@
 import { SignIn } from "auth-astro/components";
 import { getSession } from "auth-astro/server";
 const session = await getSession(Astro.request);
+//Staatliches
 import "@fontsource/staatliches";
+//Poppins
+import "@fontsource/poppins/100.css";
+import "@fontsource/poppins/200.css";
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/900.css";
+import Star from "../../assets/Wheel/star.png";
 ---
 
-<div class="popup">
+<div class="popup" id="popup--1">
+    <i class="fa-solid fa-x popup__close" id="popup__close--1"></i>
     <header class="popup__header">
         <h1 class="popup__header__title">¡ESPERA!</h1>
         <p class="popup__header__txt">
             Antes de girar la ruleta tendrás que <a
                 class="popup__header__txt__link">iniciar sesión</a
-            > y<br /> poner una reseña positiva ;)
+            > y<br /> debes poner una reseña para poder jugar.
         </p>
     </header>
-    <SignIn type="button" class="popup__btn" provider={"google"}>
-        <img
-            src="https://img.icons8.com/?size=512&id=17949&format=png"
-            alt="Google"
-            class="popup__btn__icon"
-        />
-        <p class="popup__btn__txt">Iniciar sesión con Google</p>
-    </SignIn>
+    <div class="popup__interactive-container">
+        <div class="popup__interactive-container__btn-container">
+            <p class="popup__interactive-container__btn-container__id">1</p>
+            <SignIn
+                type="button"
+                class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--1"
+                provider={"google"}
+            >
+                <img
+                    src="https://img.icons8.com/?size=512&id=17949&format=png"
+                    alt="Google"
+                    class="popup__interactive-container__btn-container__btn__icon"
+                />
+                <p
+                    class="popup__interactive-container__btn-container__btn__txt"
+                >
+                    Iniciar sesión con Google
+                </p>
+            </SignIn>
+        </div>
+        <div class="popup__interactive-container__btn-container popup__interactive-container__btn-container--2">
+            <p class="popup__interactive-container__btn-container__id">2</p>
+            <a title="Inicia sesión antes"
+                ><button
+                    type="button"
+                    class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--2"
+                >
+                    <img
+                        src={Star.src}
+                        alt="Google"
+                        class="popup__interactive-container__btn-container__btn__icon popup__interactive-container__btn-container__btn--2__icon"
+                    />
+                    <p
+                        class="popup__interactive-container__btn-container__btn__txt popup__interactive-container__btn-container__btn--2__txt"
+                    >
+                        Poner reseña
+                    </p>
+                </button></a
+            >
+        </div>
+    </div>
     <div class="popup-credentials">
-        {session?.user?.name && (
-            <p class="popup-credentials__name">{session.user.name}</p>
-        )}
+        {
+            session?.user?.name && (
+                <p class="popup-credentials__name">{session.user.name}</p>
+            )
+        }
     </div>
 </div>
 
-
 <style lang="scss">
     .popup {
-        width: 666px;
+        width: 505.87px;
         height: 415px;
         position: absolute;
         border: 9px solid #603b2a;
         border-radius: 56px;
         z-index: 2;
-        background-color: #ffffff;
+        background-color: #fafafa;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-evenly;
 
+        &__close{
+            position: absolute;
+            font-weight: 600;
+            font-size: 23px;
+            right: 30px;
+            top: 20px;
+            color: #fff;
+            border-radius: 50%;
+            background-color: #603b2a;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
         &__header {
             display: flex;
             flex-direction: column;
             align-items: center;
+            color: #603b2a;
 
             &__title {
                 font-family: "Bebas Neue", sans-serif;
@@ -62,33 +127,88 @@ import "@fontsource/staatliches";
 
                 &__link {
                     text-decoration: underline;
-                    color: #603b2a;
                     font-weight: 100;
                 }
             }
         }
 
-        &__btn {
-            background-color: #fff;
-            border: 3px solid #7b4902;
-            border-radius: 39.5px;
-            width: 338px;
-            height: 57px;
+        &__interactive-container {
             display: flex;
-            align-items: center;
-            justify-content: space-around;
-            font-size: 19px;
-            color: #7b4902;
+            flex-direction: column;
+            align-items: flex-end;
 
-            &__txt{
-                font-family: 'Staatliches', sans-serif;
-                font-size: 23px;
-            }
+            &__btn-container {
+                display: flex;
+                height: 57px;
+                align-items: center;
+                gap: 10px;
 
-            &__icon {
-                width: 40px;
-                height: 40px;
+                &--2{
+                    position: relative;
+                    bottom: 10.5px;
+                    right: 13.5px ;
+                }
+
+                &__id {
+                    color: #603b2a;
+                    font-size: 18.75px;
+                    font-family: "Poppins", sans-serif;
+                    font-weight: 500;
+                }
+
+                &__btn {
+                    background-color: #fff;
+                    border: 3px solid #7b4902;
+                    border-radius: 39.5px;
+                    width: 318px;
+                    height: 57px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-around;
+                    font-size: 19px;
+                    color: #7b4902;
+                    font-family: "Poppins", sans-serif;
+                    cursor: pointer;
+
+                    &__icon {
+                        margin-left: 10px;
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                    &__txt {
+                        font-family: "Poppins", sans-serif;
+                        font-size: 18.75px;
+                        font-weight: 500;
+                        margin-right: 10px;
+                    }
+
+                    &--2 {
+                        width: 210px;
+                        cursor: not-allowed;
+
+
+                        &__txt {
+                            color: #ff9500;
+                        }
+
+                        &__icon {
+                            width: 35px;
+                            height: 35px;
+                        }
+                    }
+                }
             }
         }
     }
 </style>
+
+<script is:inline>
+    const popup1 = document.querySelector('.popup-container');
+    const close1 = document.getElementById('popup__close--1');
+
+    close1.addEventListener('click', () =>{
+        popup1.style.animation = "revert-popup 1s forwards";
+        popup1.style.zIndex = "-1";
+    })
+</script>

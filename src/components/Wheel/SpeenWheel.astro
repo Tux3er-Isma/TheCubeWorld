@@ -2,13 +2,19 @@
 // Components
 import Popup from "./Popup.astro";
 import ErrorPopup from "./ErrorPopup.astro";
-import BadReview from "./BadReview.astro";
+import CongratulationPopup from "./CongratulationPopup.astro";
+import TimePopup from "./TimePopup.astro";
 import WinnerPopup from "./WinnerPopup.astro";
+import sound from "../../assets/Wheel/sound.mp3";
 //Staaliches
 import "@fontsource/staatliches";
 ---
 
 <div class="container">
+    <audio id="audio">
+        <source src={sound} type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
     <div id="spin_the_wheel">
         <canvas id="wheel" width="400" height="400"></canvas>
         <div id="spin">
@@ -22,8 +28,11 @@ import "@fontsource/staatliches";
     <div class="popup-error-container">
         <ErrorPopup />
     </div>
-    <div class="popup-bad-container">
-        <BadReview />
+    <div class="popup-congratulations-container">
+        <CongratulationPopup />
+    </div>
+    <div class="popup-time-container">
+        <TimePopup />
     </div>
     <div class="popup-winner-container">
         <WinnerPopup />
@@ -105,17 +114,59 @@ import "@fontsource/staatliches";
     .popup-container {
         opacity: 0;
         position: absolute;
-        width: 666px;
-
-        height: 415px;
+        width: 505.87px;
+        height: 100vh;
         z-index: -1;
     }
 
-    .popup-error-container,
-    .popup-bad-container {
+    @keyframes popup{
+        0%{
+            opacity: 0;
+            z-index: -1;
+            transform: scale(0);
+        }
+
+        100%{
+            opacity: 1;
+            z-index: 2;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes revert-popup{
+        0%{
+            opacity: 1;
+            z-index: 2;
+            transform: scale(1);
+        }
+
+        100%{
+            opacity: 0;
+            z-index: -1;
+            transform: scale(0);
+        }
+    }
+
+    .popup-error-container {
         position: absolute;
-        width: 666px;
-        height: 415px;
+        width: 505.87px;
+        height: 100vh;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    .popup-congratulations-container {
+        position: absolute;
+        width: 505.87px;
+        height: 100vh;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    .popup-time-container {
+        position: absolute;
+        width: 505.87px;
+        height: 100vh;
         opacity: 0;
         z-index: -1;
     }
@@ -123,7 +174,7 @@ import "@fontsource/staatliches";
     .popup-winner-container {
         position: absolute;
         width: 666px;
-        height: 415px;
+        height: 100vh;
         opacity: 0;
         z-index: -1;
     }
@@ -224,12 +275,17 @@ import "@fontsource/staatliches";
     const spinEl = document.querySelector("#spin");
     const ctx = document.querySelector("#wheel").getContext("2d");
     const spin = document.getElementById("spin");
+    const audio = document.getElementById('audio');
     const popup = document.querySelector(".popup-container");
     const errorPopup = document.querySelector(".popup-error-container");
-    const badPopup = document.querySelector(".popup-bad-container");
+    const congratulationsPopup = document.querySelector(
+        ".popup-congratulations-container",
+    );
+    const playBtn = document.getElementById("popup__btn-play");
+    const timePopup = document.querySelector(".popup-time-container");
     const winnerPopup = document.querySelector(".popup-winner-container");
     const googleCredentials = document.querySelector(".popup-credentials");
-    
+
     // Variable global para almacenar los datos
     let googleSheetsData = [];
 
@@ -419,7 +475,7 @@ import "@fontsource/staatliches";
     async function init() {
         // Cargar los datos de Google Sheets al inicio
         googleSheetsData = await getInitialData();
-        
+
         //Ahora tocará hacer dos verificaciones
         // 1. Primera vez que el usuario ha intentado girar la ruleta -> Lanzar popup de Iniciar Sesion con Google
         if (googleCredentials.children.length == 0) {
@@ -427,16 +483,12 @@ import "@fontsource/staatliches";
                 drawWheel();
             });
 
-            spin.addEventListener(
-                "click",
-                () => {
-                    popup.style.opacity = "1";
-                    popup.style.zIndex = "2";
-                    allowed = true;
-                    setupSpin(); // Llamamos a setupSpin para agregar el nuevo comportamiento
-                },
-                { once: true },
-            ); // Se ejecutará solo una vez
+            spin.addEventListener("click", () => {
+                popup.style.animation = "popup 1s forwards"
+                popup.style.zIndex = "2"
+                allowed = true;
+                setupSpin(); // Llamamos a setupSpin para agregar el nuevo comportamiento
+            }); // Se ejecutará solo una vez
         }
         // 2. El usuario ya ha iniciado sesión con google y ahora verificamos si el usuario ha escrito una reseña
         else {
@@ -462,50 +514,62 @@ import "@fontsource/staatliches";
                 if (Array.isArray(dataArray) && dataArray.length >= 2) {
                     googleSheetsName = dataArray[0]; // Nombre en posición 0
                     googleSheetsStars = parseInt(dataArray[1], 10); // Estrellas en posición 1
-                    
+                    googleSheetsSpinned = dataArray[2];
+
                     // Verificar que las estrellas sean un número válido
                     if (isNaN(googleSheetsStars)) {
-                        console.warn(`Estrellas inválidas para ${googleSheetsName}: ${dataArray[1]}`);
+                        console.warn(
+                            `Estrellas inválidas para ${googleSheetsName}: ${dataArray[1]}`,
+                        );
                         return; // Continuar con el siguiente elemento
                     }
 
                     //Verificamos si el nombre de la reseña coincide con el nombre del usuario
                     if (googleName == googleSheetsName.toLowerCase()) {
-                        console.log(`Usuario encontrado: ${googleSheetsName} con ${googleSheetsStars} estrellas`);
+                        console.log(
+                            `Usuario encontrado: ${googleSheetsName} con ${googleSheetsStars} estrellas`,
+                        );
                         const nameToDelete = googleSheetsName;
                         foundMatch = true; // Set the flag to true when found
-                        
-                        //Ahora verificamos si la reseña es positiva o negativa mediante el numero de estrellas
-                        if (googleSheetsStars >= 3) {
-                            //Las reseñas son positivas
-                            spin.addEventListener("click", () => {
-                                setupSpin();
-                                //Funcion para eliminar el usuario de la base de datos
-                                async function deleteUser() {
-                                    try {
-                                        const response = await fetch(
-                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=delete&id=${nameToDelete}`,
-                                            {
-                                                method: "GET",
-                                                mode: "cors",
-                                            },
-                                        );
 
-                                        console.log(`Usuario eliminado. Status: ${response.status}`);
-                                    } catch (error) {
-                                        console.error(
-                                            "Error al eliminar usuario",
-                                            error,
-                                        );
-                                    }
-                                }
-                                deleteUser();
-                            });
-                        } else {
-                            //Las estrellas son menores a 3 por lo tanto pondremos un popup que indique al usuario este issue
+                        if (googleSheetsSpinned == true) {
                             spin.addEventListener("click", () => {
-                                badPopup.style.opacity = "1";
-                                badPopup.style.zIndex = "2";
+                                congratulationsPopup.style.animation = "popup 1s forwards";
+                                congratulationsPopup.style.zIndex = "2";
+                                playBtn.addEventListener("click", () => {
+                                    congratulationsPopup.style.animation = "revert-popup 1s forwards";
+                                    congratulationsPopup.style.zIndex = "-1";
+                                    spin.addEventListener("click", () => {
+                                        setupSpin();
+                                        audio.play();
+                                        //Funcion para eliminar el usuario de la base de datos
+                                        async function deleteUser() {
+                                            try {
+                                                const response = await fetch(
+                                                    `https://script.google.com/macros/s/AKfycbwAwewOmRX-KxDbfwVcSHHiZgpCEkv7yAgC2fVw5O2hXu-OUyVZRv92hVSo2JjoJDhI8A/exec?action=marcarSpinnedFalse&nombre=${nameToDelete}`,
+                                                    {
+                                                        method: "GET",
+                                                        mode: "cors",
+                                                    },
+                                                );
+                                                console.log(
+                                                    `Usuario eliminado. Status: ${response.status}`,
+                                                );
+                                            } catch (error) {
+                                                console.error(
+                                                    "Error al eliminar usuario",
+                                                    error,
+                                                );
+                                            }
+                                        }
+                                        deleteUser();
+                                    });
+                                });
+                            }, {once: true});
+                        } else {
+                            spin.addEventListener("click", () => {
+                                timePopup.style.animation = "popup 1s forwards";
+                                timePopup.style.zIndex = "2";
                             });
                         }
                     }
@@ -516,14 +580,10 @@ import "@fontsource/staatliches";
 
             // Solo ejecutar si no se encontró ninguna coincidencia
             if (!foundMatch) {
-                spin.addEventListener(
-                    "click",
-                    () => {
-                        errorPopup.style.opacity = "1";
-                        errorPopup.style.zIndex = "2";
-                    },
-                    { once: true },
-                ); // Se ejecutará solo una vez
+                spin.addEventListener("click", () => {
+                    errorPopup.style.animation = "popup 1s forwards";
+                    errorPopup.style.zIndex = "2";
+                }); // Se ejecutará solo una vez
             }
         }
     }
@@ -532,12 +592,13 @@ import "@fontsource/staatliches";
 
     function setupSpin() {
         if (hasSpun) {
+
             return;
         }
 
         if (!isSpinning) {
             isSpinning = true;
-            angVel = rand(0.25, 0.45); // Velocidad inicial
+            angVel = rand(1, 0.45); // Velocidad inicial
             hasSpun = true; // Marcamos que la ruleta ya ha girado
         }
     }

@@ -2,6 +2,7 @@
 // Components
 import Popup from "./Popup.astro";
 import ErrorPopup from "./ErrorPopup.astro";
+import TimePopup from "./TimePopup.astro";
 import BadReview from "./BadReview.astro";
 import WinnerPopup from "./WinnerPopup.astro";
 //Staaliches
@@ -21,6 +22,9 @@ import "@fontsource/staatliches";
     </div>
     <div class="m-popup-error-container">
         <ErrorPopup />
+    </div>
+    <div class="m-popup-time-container">
+        <TimePopup />
     </div>
     <div class="m-popup-bad-container">
         <BadReview />
@@ -112,6 +116,14 @@ import "@fontsource/staatliches";
 
     .m-popup-error-container,
     .m-popup-bad-container {
+        position: absolute;
+        width: 350px;
+        height: 415px;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    .m-popup-time-container{
         position: absolute;
         width: 350px;
         height: 415px;
@@ -226,6 +238,7 @@ import "@fontsource/staatliches";
     const mSpin = document.getElementById("m-spin");
     const mPopup = document.querySelector(".m-popup-container");
     const mErrorPopup = document.querySelector(".m-popup-error-container");
+    const mTimePopup = document.querySelector(".m-popup-time-container");
     const mBadPopup = document.querySelector(".m-popup-bad-container");
     const mWinnerPopup = document.querySelector(".m-popup-winner-container");
     const mGoogleCredentials = document.querySelector(".popup-credentials");
@@ -433,6 +446,7 @@ import "@fontsource/staatliches";
                 if (Array.isArray(mDataArray) && mDataArray.length >= 2) {
                     mGoogleSheetsName = mDataArray[0]; // Nombre en posición 0
                     mGoogleSheetsStars = parseInt(mDataArray[1], 10); // Estrellas en posición 1
+                    mGoogleSheetsSpinned = mDataArray[2];
                     
                     // Verificar que las estrellas sean un número válido
                     if (isNaN(mGoogleSheetsStars)) {
@@ -447,7 +461,7 @@ import "@fontsource/staatliches";
                         mFoundMatch = true; // Set the flag to true when found
                         
                         //Ahora verificamos si la reseña es positiva o negativa mediante el numero de estrellas
-                        if (mGoogleSheetsStars >= 3) {
+                        if (mGoogleSheetsSpinned == true) {
                             //Las reseñas son positivas
                             mSpin.addEventListener("click", () => {
                                 mSetupSpin();
@@ -456,7 +470,7 @@ import "@fontsource/staatliches";
                                 async function mDeleteUser() {
                                     try {
                                         const mResponse = await fetch(
-                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=delete&id=${mNameToDelete}`,
+                                            `https://script.google.com/macros/s/AKfycbxM6fBvo5aT-2EYEx6envc6rsTIkOxc5o7tBrLCQGQq2DgHhqhib-yAq4GkqmHBhLyLug/exec?action=marcarSpinnedFalse&nombre=${mNameToDelete}`,
                                             {
                                                 method: "GET",
                                                 mode: "cors",
@@ -474,11 +488,10 @@ import "@fontsource/staatliches";
                                 mDeleteUser();
                             });
                         } else {
-                            //Las estrellas son menores a 3 por lo tanto pondremos un popup que indique al usuario este issue
-                            mSpin.addEventListener("click", () => {
-                                mBadPopup.style.opacity = "1";
-                                mBadPopup.style.zIndex = "2";
-                            });
+                            mSpin.addEventListener('click', () =>{
+                                mTimePopup.style.opacity = "1";
+                                mTimePopup.style.zIndex = "2";
+                            })
                         }
                     }
                 } else {
