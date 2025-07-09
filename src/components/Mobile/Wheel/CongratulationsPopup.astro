@@ -1,0 +1,214 @@
+---
+import { SignIn } from "auth-astro/components";
+import { getSession } from "auth-astro/server";
+const session = await getSession(Astro.request);
+//Staatliches
+import "@fontsource/staatliches";
+//Poppins
+import "@fontsource/poppins/100.css";
+import "@fontsource/poppins/200.css";
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/900.css";
+import Star from "../../../assets/Wheel/star.png";
+---
+
+<div class="popup">
+    <header class="popup__header">
+        <h1 class="popup__header__title">¡FELICIDADES!</h1>
+        <p class="popup__header__txt">
+            Has completado todos los pasos, <br /> ¡Ahora te toca probar la suerte!.
+        </p>
+    </header>
+    <div class="popup__interactive-container">
+        <div class="popup__interactive-container__btn-container">
+            <p
+                class="popup__interactive-container__btn-container__id popup__interactive-container__btn-container__id--1"
+            >
+                1
+            </p>
+            <button
+                type="button"
+                class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--1"
+            >
+                <img
+                    src="https://img.icons8.com/?size=512&id=17949&format=png"
+                    alt="Google"
+                    class="popup__interactive-container__btn-container__btn__icon"
+                />
+                <p
+                    class="popup__interactive-container__btn-container__btn__txt"
+                >
+                    Iniciar sesión con Google
+                </p>
+            </button>
+            <p class="popup__interactive-container__btn-container__tick">✅</p>
+        </div>
+        <div
+            class="popup__interactive-container__btn-container popup__interactive-container__btn-container--2"
+        >
+            <p class="popup__interactive-container__btn-container__id">2</p>
+            <a 
+                ><button
+                    type="button"
+                    class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--2"
+                >
+                    <img
+                        src={Star.src}
+                        alt="Google"
+                        class="popup__interactive-container__btn-container__btn__icon popup__interactive-container__btn-container__btn--2__icon"
+                    />
+                    <p
+                        class="popup__interactive-container__btn-container__btn__txt popup__interactive-container__btn-container__btn--2__txt"
+                    >
+                        Poner reseña
+                    </p>
+                </button></a
+            >
+            <p class="popup__interactive-container__btn-container__tick">✅</p>
+        </div>
+    </div>
+    <button class="popup__accept popup__close--3" id="m-popup__btn-play">JUGAR</button>
+    <div class="popup-credentials">
+        {
+            session?.user?.name && (
+                <p class="popup-credentials__name">{session.user.name}</p>
+            )
+        }
+    </div>
+</div>
+
+<style lang="scss">
+    .popup {
+        width: 350px;
+        height: 415px;
+        position: absolute;
+        border: 9px solid #603b2a;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #fafafa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #603b2a;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 67px;
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 22px;
+                text-align: center;
+
+                &__link {
+                    text-decoration: underline;
+                    font-weight: 100;
+                }
+            }
+        }
+
+        &__interactive-container {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+
+            &__btn-container {
+                display: flex;
+                height: 57px;
+                align-items: center;
+                gap: 5px;
+
+                &--2 {
+                    position: relative;
+                    bottom: 10.5px;
+                    right: 13.5px;
+                }
+
+                &__id {
+                    color: #579600;
+                    font-size: 18.75px;
+                    font-family: "Poppins", sans-serif;
+                    font-weight: 500;
+                }
+
+                &__btn {
+                    background-color: #cfffcc;
+                    border: 3px solid #579600;
+                    color: #2c5a2c;
+                    border-radius: 39.5px;
+                    width: 280px;
+                    height: 57px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-around;
+                    font-size: 19px;
+                    font-family: "Poppins", sans-serif;
+                    cursor: not-allowed;
+
+                    &__icon {
+                        margin-left: 10px;
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                    &__txt {
+                        font-family: "Poppins", sans-serif;
+                        font-size: 16.75px;
+                        font-weight: 500;
+                        margin-right: 10px;
+                    }
+
+                    &--2 {
+                        width: 210px;
+
+                        &__icon {
+                            width: 35px;
+                            height: 35px;
+                        }
+                    }
+                }
+
+                &__tick {
+                    font-size: 22px;
+                }
+            }
+        }
+
+        &__accept {
+            width: 107.04px;
+            height: 44.4px;
+            font-family: "Bebas Neue";
+            font-style: normal;
+            font-weight: 400;
+            font-size: 35.8994px;
+            line-height: 43px;
+            color: #603b2a;
+            box-sizing: border-box;
+            width: 308.92px;
+            height: 79.57px;
+            border: 5px solid #603b2a;
+            border-radius: 18px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        &-credentials {
+            opacity: 0;
+        }
+    }
+</style>
+

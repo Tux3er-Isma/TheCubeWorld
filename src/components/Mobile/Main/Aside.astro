@@ -5,9 +5,9 @@ import Wheel from "../Wheel/Wheel.astro";
 
 <aside class="container">
     <img src={Img.src} class="container__img">
-    <!-- <div class="container__wheel-container">
+    <div class="container__wheel-container">
         <Wheel />
-    </div> -->
+    </div>
     <div class="container__content">
         <h1 class="container__content__title">MÁS DE <br> <span class="container__content__title--bold">THE CUBE</span> <br> AQUÍ</h1>
         <ul class="container__content__list-container">
@@ -30,21 +30,31 @@ import Wheel from "../Wheel/Wheel.astro";
 <style lang="scss">
     .container{
         width: 100vw;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        position: relative;
+        bottom: 60px;
 
         &__img{
             width: 170%;
             position: relative;
-            transform: rotate(180deg) translateY(60px) translateX(18.5%);
+            transform: rotate(180deg)  translateX(18.5%) translateY(180px);
+            position: absolute;
             z-index: -1;
             height: fit-content;
         }
 
         &__wheel-container {
-            margin: 0px;
+            margin-top: 240px;
         }
 
         &__content{
-            margin-left: 40px;
+            padding-top: 80px;
+            padding-left: 40px;
+            width: 100vw;
+            background: linear-gradient(180.56deg, #ff9d00a1, #ff9d00a1 49.3%, #fbeee0 97.79%);
 
             &__title{
                 font-family: 'Bebas Neue';

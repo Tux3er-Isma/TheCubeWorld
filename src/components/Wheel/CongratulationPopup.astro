@@ -18,7 +18,6 @@ import Star from "../../assets/Wheel/star.png";
 ---
 
 <div class="popup">
-    <i class="fa-solid fa-x popup__close" id="popup__close--3"></i>
     <header class="popup__header">
         <h1 class="popup__header__title">¡FELICIDADES!</h1>
         <p class="popup__header__txt">
@@ -53,7 +52,7 @@ import Star from "../../assets/Wheel/star.png";
             class="popup__interactive-container__btn-container popup__interactive-container__btn-container--2"
         >
             <p class="popup__interactive-container__btn-container__id">2</p>
-            <a href="/select"
+            <a 
                 ><button
                     type="button"
                     class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--2"
@@ -96,24 +95,7 @@ import Star from "../../assets/Wheel/star.png";
         flex-direction: column;
         align-items: center;
         justify-content: space-evenly;
-
-        &__close {
-            position: absolute;
-            font-weight: 600;
-            font-size: 23px;
-            right: 30px;
-            top: 20px;
-            color: #fff;
-            border-radius: 50%;
-            background-color: #603b2a;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-
+        
         &__header {
             display: flex;
             flex-direction: column;
@@ -220,6 +202,7 @@ import Star from "../../assets/Wheel/star.png";
             border: 5px solid #603b2a;
             border-radius: 18px;
             background-color: #fff;
+            cursor: pointer;
         }
 
         &-credentials {
@@ -228,12 +211,3 @@ import Star from "../../assets/Wheel/star.png";
     }
 </style>
 
-<script is:inline>
-    const popup3 = document.querySelector(".popup-congratulations-container");
-    const close3 = document.getElementById("popup__close--3");
-
-        close3.addEventListener("click", () => {
-            popup3.style.animation = "revert-popup 1s forwards";
-            popup3.style.zIndex = "-1";
-        });
-</script>

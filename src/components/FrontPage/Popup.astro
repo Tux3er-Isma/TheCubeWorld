@@ -1,0 +1,95 @@
+---
+import Wheel from "../../assets/frontPage/wheel.png";
+---
+
+<div class="popup-container">
+    <aside class="popup-container__part popup-container__part--1">
+        <h1 class="popup-container__part__title">¡GIRA LA RULETA!</h1>
+        <p class="popup-container__part__txt">¿Te atreves a probar suerte? Gira la ruleta y descubre qué sorpresa tenemos para ti.</p>
+        <span class="popup-container__part__subtitle">¡CADA GIRO CUENTA!</span>
+    </aside>
+    <aside class="popup-container__part popup-container__part--2">
+        <img src={Wheel.src} alt="TheCubeWorld" class="popup-container__part__img">
+        <button type="button" class="popup-container__part__btn">¡GIRAR!</button>
+    </aside>
+    <div class="popup-container__close">X</div>
+</div>
+
+<style lang="scss">
+    .popup-container{
+        background-color: #fff;
+        border: 11.41px solid #603B2A;
+        border-radius: 44px;
+        width: 90%;
+        height: 40vh;
+        display: flex;
+        position: relative;
+        justify-content: center;
+        padding-bottom: 20px;
+
+        &__part{
+
+            &--1{
+                color: #603B2A;
+                width: 80%;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-around;
+                margin-left: 10px;
+            }
+
+            &--2{
+                width: 35%;
+                position: relative;
+            }
+
+            &__title{
+                font-family: 'Bebas Neue', sans-serif;
+                font-size: 54px;
+                font-weight: 400;
+            }
+
+            &__txt, &__subtitle{
+                font-family: 'Abel', sans-serif;
+                font-size: 20px;
+            }
+
+            &__img{
+                width: 220px;
+                position: absolute;
+                top: -90px;
+                right: -30px;
+            }
+
+            &__btn{
+                position: absolute;
+                bottom: -80px;
+                right: -22px;
+                color: #fff;
+                background-color: #603B2A;
+                border: 9.73px solid #FFC000;
+                width: 170px;
+                height: 110px;
+                font-family: 'Bebas Neue', sans-serif;
+                font-weight: bold;
+                font-size: 40px;
+                border-radius: 33.09px;
+            }
+        }
+
+        &__close{
+            font-family: 'Baumans', system-ui;
+            position: absolute;
+            background-color: #603B2A;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            bottom: -20px;
+            transform: translateX(-20px);
+        }
+    }
+</style>

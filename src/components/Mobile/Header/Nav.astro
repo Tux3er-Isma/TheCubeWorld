@@ -4,13 +4,20 @@
 
 <nav class="nav m-nav">
     <ul class="nav__list-container">
-        <a href="#i" target="_self"><li class="nav__list-container__items">INICIO</li></a>
+        <a href="#i" target="_self"
+            ><li class="nav__list-container__items">INICIO</li></a
+        >
         <a href="#c"><li class="nav__list-container__items">CARTA</li></a>
-        <a href="#r"><li class="nav__list-container__items">RESTAURANTES</li></a>
-        <a href="#n"><li class="nav__list-container__items">NUESTRA HISTORIA</li></a>
+        <a href="#r"><li class="nav__list-container__items">RESTAURANTES</li></a
+        >
+        <a href="#n"
+            ><li class="nav__list-container__items">NUESTRA HISTORIA</li></a
+        >
     </ul>
     <hr class="nav__mark" />
-    <h1 class="nav__title">THE CUBE</h1>
+    <h1 class="nav__title nav-mega__title"><span class="nav__title__basis">THE CUBE</span>
+        <span class="nav__title__restaurant"></span>
+    </h1>
 </nav>
 
 <style lang="scss">
@@ -19,7 +26,7 @@
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        transition: all .3s;
+        transition: all 0.3s;
         position: fixed;
         z-index: 999;
         overflow: visible;
@@ -51,27 +58,100 @@
             // margin-left: 60px;
             width: fit-content;
             margin-right: 10px;
+            transition: all .5s;
+            color: #000;
+
+            &__basis {
+                transform: translateX(0px);
+                position: relative;
+                color: #000;
+            }
+
+            &__restaurant{
+                position: relative;
+            }
+        }
+
+        @keyframes go-left{
+            0%{
+                right: -100px;
+            }
+
+            100%{
+                right: 0px;
+            }
+        }
+        
+        @keyframes go-right{
+            0%{
+                right: 0px;
+            }
+
+            50%{
+                right: -100px;
+            }
+
+            100%{
+                right: 0px;
+            }
         }
     }
 
     .glass {
         /* From https://css.glass */
-        background: rgba(255, 255, 255, 0.38);
+        background: rgba(0, 0, 0, 0.65);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(14.4px);
-        -webkit-backdrop-filter: blur(14.4px);
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10.1px);
+        -webkit-backdrop-filter: blur(10.1px);
+        border: 1px solid rgba(0, 0, 0, 0.52);
+        color: #f2f2f2;
+
+        .nav__list-container {
+            &__items {
+                color: #f2f2f2;
+            }
+        }
+
+        .nav__mark {
+            border: 2px solid #f2f2f2;
+            opacity: .5;
+        }
     }
 </style>
 
 <script is:inline>
     window.addEventListener("scroll", function () {
         const nav = document.querySelector(".m-nav");
-        nav.classList.add('glass');
-        if (window.scrollY > 1){
-            nav.classList.add('glass')
+        const navTitle = document.querySelector(".nav-mega__title");
+        const navTitleBasis = document.querySelector(".nav__title__basis");
+        const navTitleRestaurant = document.querySelector(".nav__title__restaurant");
+        nav.classList.add("glass");
+        if (window.scrollY > 1) {
+            nav.classList.add("glass");
+            navTitleBasis.style.color = "#fff";
         } else if (window.scrollY == 0) {
-            nav.classList.remove('glass')
+            nav.classList.remove("glass");
+            navTitleBasis.style.color = "#000";
+        }
+
+        if (window.scrollY >= 2400 && window.scrollY <= 3700) {
+            navTitleRestaurant.style.color = "#FF9500";
+            navTitleBasis.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.innerHTML = "DAY";
+        } else  if (window.scrollY >= 3701 && window.scrollY <= 5000) {
+            navTitleRestaurant.style.color = "#AF0000";
+            navTitleBasis.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.innerHTML = "FUSION";
+        } else  if (window.scrollY >= 5001 && window.scrollY <= 6200) {
+            navTitleRestaurant.style.color = "#FF9500";
+            navTitleBasis.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.style.animation = 'go-left .6s forwards';
+            navTitleRestaurant.innerHTML = "DE LA FONT";
+        } else {
+            navTitle.style.color = "#fff";
+            navTitleRestaurant.innerHTML = "";
         }
     });
 </script>
