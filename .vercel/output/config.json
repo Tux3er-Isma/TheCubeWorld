@@ -1,0 +1,95 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_astro/(.*)$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/al/speisekarte/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/auth(?:/(.*?))?/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/cancelation\\.json/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/reservation\\.json/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/cancel/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/carta/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/cat/carta/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/choose/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/en/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/fr/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/frontPage/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/it/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/select/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubeday/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubedelafont/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/thecubefusion/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/$",
+			"dest": "_render"
+		}
+	]
+}

@@ -1,0 +1,197 @@
+---
+import Layout from "../layouts/Layout.astro";
+import bg from "../assets/FrontPage/repeat-bg.png";
+import Header from "../components/Carta/Header/Header.astro";
+import Main from "../components/Carta/Main/Main.astro";
+import dataMenu from "../data/menu.json";
+---
+
+<Layout title="La Carta">
+    <!-- <img src={bg.src} alt="TheCubeWorld" class="bg" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--2" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--3" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--4" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--5" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--6" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--7" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--8" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--9" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--10" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--11" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--12" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--13" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--14" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--15" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--16" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--17" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--18" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--19" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--20" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--21" />
+    <img src={bg.src} alt="TheCubeWorld" class="bg bg--22" /> -->
+    <Header
+        title="¿QUE ES UNA AREPA?"
+        txt={"Búsca comida (sabrosa)"}
+        asideTitle="BOMBA CARNIVORA"
+        asideTxt="Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?"
+        itemsArr={[
+            //Entrantes
+            ["Entrantes", "1"],
+            // ["Nachos", "1-1"],
+            // ["Bravas", "1-2"],
+            // ["Salchipapa", "1-3"],
+            //Aperitivos Venezolanos
+            ["Aperitivos Venezolanos", "2"],
+            // ["Tequeños", "2-1"],
+            // ["Platano Frito", "2-2"],
+            // ["Patacones", "2-3"],
+            // ["Platanitos", "2-4"],
+            // ["Yuka Frita", "2-5"],
+            //Arepas
+            ["Arepas y Crepes", "3"],
+            // ["Arepas", "3-1"],
+            //Entrantes Venezolanos
+            ["Otros Platos Principales", "4"],
+            // ["Ensaladas", "4-1"],
+            // ["Empanadas y Pastelitos", "4-2"],
+            // ["Sopas", "4-3"],
+            // ["Mini Arepas Gourmet", "4-4"],
+            //Postres
+            ["Postres", "5"],
+            // ["Creps y Gofres", "5-1"],
+            // ["Tequeños Dulces", "5-2"],
+            // ["Banofee", "5-3"],
+            ["Bebidas", "6"],
+            // ["Cocteleria", "6-1"],
+            // ["Vinos", "6-2"],
+            // ["Cervezas", "6-3"],
+            // ["Refresco", "6-4"],
+            // ["Zumos", "6-5"],
+            // ["Papelón con Limon", "6-6"]
+        ]}
+        titlePlate="Vas a Comer"
+    />
+    <Main data={dataMenu} />
+    <h1 class="cs"> Cooming S🫓🫓n ... <br> 🚀 Disponible en móvil 🚀</h1>
+</Layout>
+
+<style lang="scss">
+    html{
+        scroll-padding-top: 140px;
+    }
+
+    body {
+        width: 100vw;
+        height: fit-content;
+        overflow: hidden;
+        display: flex;
+        overflow-x: hidden;
+        flex-direction: column;
+        background: url("../assets/FrontPage/repeat-bg.png");
+        background-position: -10px -1200px;
+    }
+
+    .bg {
+        z-index: -1;
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+
+        &--2 {
+            top: 99vh;
+        }
+
+        &--3 {
+            top: 198vh;
+        }
+        &--4 {
+            top: 297vh;
+        }
+        &--5 {
+            top: 396vh;
+        }
+        &--6 {
+            top: 495vh;
+        }
+        &--7 {
+            top: 594vh;
+        }
+        &--8 {
+            top: 693vh;
+        }
+        &--9 {
+            top: 792vh;
+        }
+        &--10 {
+            top: 891vh;
+        }
+        &--11 {
+            top: 990vh;
+        }
+        &--12 {
+            top: 1089vh;
+        }
+        &--13 {
+            top: 1188vh;
+        }
+        &--14 {
+            top: 1287vh;
+        }
+        &--15 {
+            top: 1386vh;
+        }
+        &--16 {
+            top: 1485vh;
+        }
+        &--17 {
+            top: 1584vh;
+        }
+        &--18 {
+            top: 1683vh;
+        }
+        &--19 {
+            top: 1782vh;
+        }
+        &--20 {
+            top: 1881vh;
+        }
+        &--21 {
+            top: 1980vh;
+        }
+        &--22 {
+            top: 2079vh;
+        }
+    }
+
+    @media only screen and (min-width: 500px){
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fbeee0;
+        }
+
+        .cs{
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            position: absolute;
+        }
+    }
+
+    @media only screen and (max-width: 480px){
+        .cs{
+            display: none;
+        }
+    }
+</style>
+
+<script is:inline>
+    console.log(localStorage.getItem("dishes"));
+    if (localStorage.getItem("dishes") == null) {
+        const dishArr = [];
+        localStorage.setItem("dishes", JSON.stringify(dishArr));
+    }
+    // console.log(JSON.parse(localStorage.getItem('dishes')))
+</script>

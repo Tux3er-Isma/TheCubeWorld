@@ -1,0 +1,215 @@
+---
+import Layout from "../layouts/Layout.astro";
+import bg from "../assets/FrontPage/repeat-bg.png";
+import Languages from "../components/FrontPage/Languages.astro";
+import Popup from "../components/FrontPage/Popup.astro";
+import Quim from "../assets/Header/hero-img.png";
+---
+
+<Layout title="Escoge un idioma">
+    <div class="popup-ultra-container">
+        <Popup />
+    </div>
+    <img src={bg.src} alt="TheCubeWorld" class="bg" />
+    <header class="header">
+        <h1 class="header__title">LA CARTA</h1>
+        <p class="header__subtitle">Escoge un idioma</p>
+    </header>
+    <main class="main">
+        <div class="main__container">
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/8/89/Bandera_de_Espa%C3%B1a.svg"
+                link="/carta"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg"
+                link="/en/menu"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Catalonia.svg"
+                link="/cat/carta"
+            />
+        </div>
+        <div class="main__container">
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/255px-Flag_of_France.svg.png"
+                link="/fr/menu"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/255px-Flag_of_Germany.svg.png"
+                link="/al/speisekarte"
+            />
+            <Languages
+                flag="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/1200px-Flag_of_Italy.svg.png"
+                link="/it/menu"
+            />
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__bg"></div>
+        <img src={Quim.src} alt="TheCubeWorld" class="footer__img" />
+    </footer>
+</Layout>
+
+<style lang="scss">
+    body {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        width: 100vw;
+        height: 100vh;
+        overflow-y: hidden;
+    }
+
+    .popup-ultra-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        z-index: -1;
+        opacity: 0;
+        transform: translateY(-100vh);
+
+        @keyframes popup {
+            0% {
+                z-index: -1;
+                opacity: 0;
+                transform: translateY(-100vh);
+            }
+
+            100% {
+                z-index: 2;
+                opacity: 1;
+                transform: translateY(0vh);
+            }
+        }
+    }
+
+    .bg {
+        z-index: -1;
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+    }
+
+    .header {
+        margin-top: 85px;
+        margin-bottom: 25px;
+        width: 100%;
+        text-align: center;
+
+        &__title {
+            color: #fff;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 87.69px;
+        }
+
+        &__subtitle {
+            color: #fff;
+            font-size: 17.94px;
+        }
+    }
+
+    .main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 30px;
+
+        &__container {
+            display: flex;
+            gap: 30px;
+        }
+    }
+
+    .footer {
+        position: relative;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+
+        &__bg {
+            width: 15 0vw;
+            height: 228px;
+            background-color: #f70;
+            position: absolute;
+            bottom: 0px;
+            border-radius: 80%;
+        }
+
+        &__img {
+            width: 100vw;
+            transform: rotateY(180deg);
+            bottom: 0px;
+            z-index: 1;
+        }
+    }
+</style>
+
+<script is:inline>
+    const languages = document.querySelectorAll(".language");
+    const popup = document.querySelector(".popup-ultra-container");
+    const closeBtn = document.querySelector(".popup-container__close");
+    const title = document.querySelector(".popup-container__part__title");
+    const txt = document.querySelector(".popup-container__part__txt");
+    const subtitle = document.querySelector(".popup-container__part__subtitle");
+    const btn = document.querySelector(".popup-container__part__btn");
+    let redirect;
+    languages.forEach((lang) => {
+        lang.addEventListener(
+            "click",
+            (evt) => {
+                popup.style.animation = "popup 1s forwards";
+                popup.style.zIndex = "2";
+                redirect = evt.target.alt;
+                console.log(evt.target.alt);
+                if (redirect == "/carta") {
+                    title.textContent = "¡GIRA LA RULETA!";
+                    txt.textContent =
+                        "¿Te atreves a probar suerte? Gira la ruleta y descubre qué sorpresa tenemos para ti.";
+                    subtitle.textContent = "¡CADA GIRO CUENTA!";
+                    btn.textContent = "¡GIRAR!";
+                } else if (redirect == "/en/menu") {
+                    title.textContent = "SPIN THE WHEEL!";
+                    txt.textContent =
+                        "Do you dare to try your luck? Spin the wheel and discover what surprise we have for you.";
+                    subtitle.textContent = "EVERY SPIN COUNTS!";
+                    btn.textContent = "SPIN!";
+                } else if (redirect == "/cat/carta") {
+                    title.textContent = "GIRA LA RULETA!";
+                    txt.textContent =
+                        "T’atreveixes a provar sort? Gira la ruleta i descobreix quina sorpresa tenim per a tu.";
+                    subtitle.textContent = "CADA GIRA COMPTA!";
+                    btn.textContent = "GIRAR!";
+                } else if (redirect == "/fr/menu") {
+                    title.textContent = "FAIS TOURNER LA ROUE !";
+                    txt.textContent =
+                        "Tu oses tenter ta chance ? Fais tourner la roue et découvre quelle surprise nous avons pour toi.";
+                    subtitle.textContent = "CHAQUE TOUR COMPTE !";
+                    btn.textContent = "TOURNER !";
+                } else if (redirect == "/al/speisekarte") {
+                    title.textContent = "DREH DAS RAD!";
+                    txt.textContent =
+                        "Traust du dich, dein Glück zu versuchen? Dreh das Rad und entdecke, welche Überraschung wir für dich haben.";
+                    subtitle.textContent = "JEDER DREH ZÄHLT!";
+                    btn.textContent = "DREHEN!";
+                } else if (redirect == "/it/menu") {
+                    title.textContent = "GIRA LA RUOTA!";
+                    txt.textContent =
+                        "Hai il coraggio di tentare la fortuna? Gira la ruota e scopri quale sorpresa abbiamo per te.";
+                    subtitle.textContent = "OGNI GIRO CONTA!";
+                    btn.textContent = "GIRARE!";
+                }
+            },
+            { once: true },
+        );
+    });
+    closeBtn.addEventListener("click", () => {
+        window.location.href = window.location.origin + redirect;
+    });
+</script>

@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/MenuLayout.astro";
+import Header from "../components/Menu/Header/Header.astro";
+import Main from "../components/Menu/Main/Main.astro";
+---
+
+<Layout title="La Carta | TheCubeWorld">
+    <Header></Header>
+    <Main></Main>
+    <h1 class="cs"> Cooming S🫓🫓n ... <br> 🚀 Disponible en móvil 🚀</h1>
+</Layout>
+
+<style lang="scss">
+    @media only screen and (min-width: 500px){
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cs{
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+    }
+
+    @media only screen and (max-width: 480px){
+        .cs{
+            display: none;
+        }
+    }
+</style>
