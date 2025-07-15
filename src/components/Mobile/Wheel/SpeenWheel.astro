@@ -5,6 +5,7 @@ import ErrorPopup from "./ErrorPopup.astro";
 import CongratulationsPopup from "./CongratulationsPopup.astro";
 import TimePopup from "./TimePopup.astro";
 import WinnerPopup from "./WinnerPopup.astro";
+import LostPopup from "./LostPopup.astro";
 import ImageLoader from "../../Loaders/ImgLoader.astro";
 
 //Fonts
@@ -119,6 +120,9 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
     </div>
     <div class="m-popup-winner-container">
         <WinnerPopup />
+    </div>
+    <div class="m-popup-lost-container">
+        <LostPopup />
     </div>
 </div>
 <style lang="scss">
@@ -436,6 +440,14 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
         z-index: -1;
     }
 
+    .m-popup-lost-container {
+        position: absolute;
+        width: 350px;
+        height: 650px;
+        opacity: 0;
+        z-index: -1;
+    }
+
     #m-puntita {
         position: absolute;
         transform: rotate(180deg);
@@ -724,7 +736,7 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "50% 1p",
-            probability: 0.05,
+            probability: 0.0371,
             useGradient: true,
         },
         {
@@ -740,7 +752,23 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "1 Coctail",
-            probability: 0.2,
+            probability: 0.1328,
+            useGradient: true,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            gradient: {
+                colors: ["#ff5947", "#610606"], // Ejemplo: rojo a verde
+                stops: [0, 1],
+            },
+            textGradient: {
+                // Nuevo: gradiente para el texto
+                colors: ["#ff5947", "#ffffff"], // Ejemplo: rojo a verde
+                stops: [0, 0.6],
+            },
+            label: "☠️",
+            probability: 0.166,
             useGradient: true,
         },
         {
@@ -755,7 +783,7 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "1 Salchipapa",
-            probability: 0.15,
+            probability: 0.0623,
             useGradient: true,
         },
         {
@@ -771,7 +799,23 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "Caña",
-            probability: 0.25,
+            probability: 0.1038,
+            useGradient: true,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            gradient: {
+                colors: ["#ff5947", "#610606"], // Ejemplo: rojo a verde
+                stops: [0, 1],
+            },
+            textGradient: {
+                // Nuevo: gradiente para el texto
+                colors: ["#ff5947", "#ffffff"], // Ejemplo: rojo a verde
+                stops: [0, 0.6],
+            },
+            label: "☠️",
+            probability: 0.166,
             useGradient: true,
         },
         {
@@ -786,7 +830,7 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "Tequeños",
-            probability: 0.15,
+            probability: 0.0711,
             useGradient: true,
         },
         {
@@ -802,7 +846,23 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 stops: [0, 0.6],
             },
             label: "Crepe",
-            probability: 0.2,
+            probability: 0.0949,
+            useGradient: true,
+        },
+        {
+            stroke: "#603B2A",
+            color: "#603B2A",
+            gradient: {
+                colors: ["#ff5947", "#610606"], // Ejemplo: rojo a verde
+                stops: [0, 1],
+            },
+            textGradient: {
+                // Nuevo: gradiente para el texto
+                colors: ["#ff5947", "#ffffff"], // Ejemplo: rojo a verde
+                stops: [0, 0.6],
+            },
+            label: "☠️",
+            probability: 0.166,
             useGradient: true,
         },
     ];
@@ -844,10 +904,12 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
     );
     const mPlayBtn = document.querySelector("#m-popup__btn-play");
     const mWinnerPopup = document.querySelector(".m-popup-winner-container");
+    const mLostPopup = document.querySelector(".m-popup-lost-container");
     const mGoogleCredentials = document.querySelector(".popup-credentials");
 
     // Variable global para almacenar los datos
     let mGoogleSheetsData = [];
+    let mGoogleSheetsSpinned = false;
 
     const mDia = mCtx.canvas.width;
     const mRad = mDia / 2;
@@ -937,11 +999,11 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
 
         // Estilo del texto
         const fontSize = window.screen.availWidth <= 1280 ? 24 : 60;
-        const smallTextAdjust = ["50% 1p"].includes(mSector.label) ? 0.8 : 1;
+        const smallTextAdjust = ["50% 1p"].includes(mSector.label) ? 0.8 : 0.8;
         mCtx.font = `400 ${fontSize * smallTextAdjust}px 'Bebas Neue', sans-serif`;
 
         if (["Caña", "1 Coctail", "Crepe"].includes(mSector.label)) {
-            mCtx.font = "400 37px 'Bebas Neue', sans-serif";
+            mCtx.font = "400 30px 'Bebas Neue', sans-serif";
         }
 
         // Dibujar texto
@@ -961,7 +1023,7 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
         } else if (mSector.label == "Caña") {
             mCtx.fillText(mSector.label, mRad * 0.6, 5);
         } else if (mSector.label == "Tequeños") {
-            mCtx.fillText(mSector.label, mRad * 0.6, 5);
+            mCtx.fillText(mSector.label, mRad * 0.6, 2);
         } else if (mSector.label == "Crepe") {
             mCtx.fillText(mSector.label, mRad * 0.6, 5);
         } else {
@@ -984,8 +1046,8 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
     mDrawWheel(() => {
         console.log("Wheel terminado de dibujar!");
         // Tu código aquí
-        loaderContainer.style.display = 'none';
-        mMegaWheelContainer.style.display = 'flex';
+        loaderContainer.style.display = "none";
+        mMegaWheelContainer.style.display = "flex";
     });
 
     function mGetWinningSector() {
@@ -1016,73 +1078,79 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 mIsSpinning = false;
 
                 const mWinner = mGetWinningSector();
-                winnerTemporalProduct = mWinner;
-                mSpinEl.textContent = mWinner.label;
-                mSpinEl.style.background = mWinner.color;
-                mSpinEl.style.color = mWinner.text;
 
-                mEvents.fire("spinEnd", mWinner);
+                if (mWinner.label == "☠️") {
+                    mLostPopup.style.opacity = "1";
+                    mLostPopup.style.zIndex = "2";
+                } else {
+                    winnerTemporalProduct = mWinner;
+                    mSpinEl.textContent = mWinner.label;
+                    mSpinEl.style.background = mWinner.color;
+                    mSpinEl.style.color = mWinner.text;
 
-                function mGenerateCode(mProduct) {
-                    const mPrefixes = {
-                        Crepe: "1",
-                        Tequeños: "2",
-                        Caña: "3",
-                        "1 Salchipapa": "4",
-                        "1 Coctail": "5",
-                        "50% 1p": "6",
-                    };
+                    mEvents.fire("spinEnd", mWinner);
 
-                    if (!mPrefixes[mProduct]) {
-                        throw new Error("Producto no válido");
+                    function mGenerateCode(mProduct) {
+                        const mPrefixes = {
+                            Crepe: "1",
+                            Tequeños: "2",
+                            Caña: "3",
+                            "1 Salchipapa": "4",
+                            "1 Coctail": "5",
+                            "50% 1p": "6",
+                        };
+
+                        if (!mPrefixes[mProduct]) {
+                            throw new Error("Producto no válido");
+                        }
+
+                        const mChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+                        let mCode = mPrefixes[mProduct];
+
+                        for (let i = 0; i < 13; i++) {
+                            mCode += mChars.charAt(
+                                Math.floor(Math.random() * mChars.length),
+                            );
+                        }
+
+                        return mCode;
                     }
 
-                    const mChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-                    let mCode = mPrefixes[mProduct];
+                    console.log(mGenerateCode(mWinner.label));
+                    let mCode = mGenerateCode(mWinner.label);
+                    const mCodePopupWinner = document.querySelector(
+                        "body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > button > p",
+                    );
+                    const mProductPopupWinner = document.querySelector(
+                        "body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > header > h1 > span",
+                    );
+                    mCodePopupWinner.textContent = mCode;
+                    mProductPopupWinner.innerHTML = mWinner.label;
+                    mWinnerPopup.style.opacity = "1";
+                    mWinnerPopup.style.zIndex = "2";
 
-                    for (let i = 0; i < 13; i++) {
-                        mCode += mChars.charAt(
-                            Math.floor(Math.random() * mChars.length),
-                        );
-                    }
+                    //Inicializacion de supabase para insertar codigo en la base de datos
+                    const { createClient } = supabase;
 
-                    return mCode;
+                    const mSUPABASE_URL =
+                        "https://ntihsielwhbvsdrakvhb.supabase.co";
+                    const mSUPABASE_ANON_KEY =
+                        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aWhzaWVsd2hidnNkcmFrdmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjg4MjU5ODIsImV4cCI6MjA0NDQwMTk4Mn0.LhveM1sPAh2P3pxAbK2EyXcJWah56V6_4L01T6mmQtU";
+
+                    const mSupabaseClient = createClient(
+                        mSUPABASE_URL,
+                        mSUPABASE_ANON_KEY,
+                    );
+
+                    let { data: codes, error } = await mSupabaseClient
+                        .from("codes")
+                        .insert([
+                            {
+                                code: mCode,
+                            },
+                        ])
+                        .select();
                 }
-
-                console.log(mGenerateCode(mWinner.label));
-                let mCode = mGenerateCode(mWinner.label);
-                const mCodePopupWinner = document.querySelector(
-                    "body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > button > p",
-                );
-                const mProductPopupWinner = document.querySelector(
-                    "body > div.b > div.mobile > main > aside > div.container__wheel-container > section > div > div.m-popup-winner-container > div > header > h1 > span",
-                );
-                mCodePopupWinner.textContent = mCode;
-                mProductPopupWinner.innerHTML = mWinner.label;
-                mWinnerPopup.style.opacity = "1";
-                mWinnerPopup.style.zIndex = "2";
-
-                //Inicializacion de supabase para insertar codigo en la base de datos
-                const { createClient } = supabase;
-
-                const mSUPABASE_URL =
-                    "https://ntihsielwhbvsdrakvhb.supabase.co";
-                const mSUPABASE_ANON_KEY =
-                    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50aWhzaWVsd2hidnNkcmFrdmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjg4MjU5ODIsImV4cCI6MjA0NDQwMTk4Mn0.LhveM1sPAh2P3pxAbK2EyXcJWah56V6_4L01T6mmQtU";
-
-                const mSupabaseClient = createClient(
-                    mSUPABASE_URL,
-                    mSUPABASE_ANON_KEY,
-                );
-
-                let { data: codes, error } = await mSupabaseClient
-                    .from("codes")
-                    .insert([
-                        {
-                            code: mCode,
-                        },
-                    ])
-                    .select();
             }
 
             mAng += mAngVel;
@@ -1117,7 +1185,6 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 mGoogleCredentials.children[0].textContent.toLowerCase();
             let mGoogleSheetsName;
             let mGoogleSheetsStars;
-            let mGoogleSheetsSpinned;
 
             // Proceso de datos - ahora trabajamos directamente con arrays
             let mFoundMatch = false; // Flag to track if we found any match

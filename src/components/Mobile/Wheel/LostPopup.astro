@@ -1,0 +1,90 @@
+---
+import Star from "../../../assets/Wheel/star.png";
+---
+
+<div class="popup">
+    <header class="popup__header">
+        <h1 class="popup__header__title">💀 VAYA...</h1>
+        <p class="popup__header__txt">
+             No has tenido suerte esta vez, ¡Intentalo <br>otra vez mañana!
+        </p>
+    </header>
+    <button type="button" class="popup__btn popup-lost__btn" id="m-popup__close--5">
+        cerrar
+    </button>
+</div>
+
+
+<style lang="scss">
+    .popup {
+        width: 350px;
+        height: 415px;
+        position: absolute;
+        border: 9px solid #FF9500;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #111111;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 60px;
+                text-align: center;
+
+                &__product-winner{
+                    color: #FF9500;
+                }
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 20px;
+                text-align: center;
+
+                &__link {
+                    text-decoration: underline;
+                    color: #603b2a;
+                    font-weight: 100;
+                }
+            }
+        }
+
+        &__btn {
+            background: transparent;
+            border: 2px solid #FFFFFF;
+            background-color: #FF9500;
+            border-radius: 39.5px;
+            width: 208px;
+            height: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 27px;
+            color: #111;
+            font-weight: 500;
+        }
+    }
+</style>
+
+<script is:inline>
+    const mPopup5 = document.querySelector('.m-popup-lost-container');
+    const mClose5 = document.querySelector("#m-popup__close--5")
+
+    mClose5.addEventListener('click', () =>{
+        // mPopup5.style.animation = "m-revert-popup 1s forwards";
+        // mPopup5.style.zIndex = "-1";
+        location.reload();
+    })
+</script>
