@@ -71,6 +71,7 @@ import Quim from "../assets/Header/hero-img.png";
         z-index: -1;
         opacity: 0;
         transform: translateY(-100vh);
+        background-color: #0f0;
 
         @keyframes popup {
             0% {
@@ -164,6 +165,9 @@ import Quim from "../assets/Header/hero-img.png";
         lang.addEventListener(
             "click",
             (evt) => {
+                popup.style.background = "rgba(108, 108, 108, 0.36)";
+                popup.style.boxShadow = "0 4px 30px rgba(0, 0, 0, 0.1)";
+                popup.style.backdropFilter = "blur(12.5px)";
                 popup.style.animation = "popup 1s forwards";
                 popup.style.zIndex = "2";
                 redirect = evt.target.alt;
@@ -205,14 +209,20 @@ import Quim from "../assets/Header/hero-img.png";
                     subtitle.textContent = "OGNI GIRO CONTA!";
                     btn.textContent = "GIRARE!";
                 }
-            },
-            { once: true },
+            }
         );
     });
-    btn.addEventListener('click', () =>{
+    btn.addEventListener("click", () => {
         window.location.href = window.location.origin + "#n";
-    })
+    });
     closeBtn.addEventListener("click", () => {
         window.location.href = window.location.origin + redirect;
+    });
+    popup.addEventListener("click", () => {
+        popup.style.background = "transparent";
+        popup.style.boxShadow = "none";
+        popup.style.backdropFilter = "none";
+        popup.style.animation = "none";
+        popup.style.zIndex = "-1";
     });
 </script>
