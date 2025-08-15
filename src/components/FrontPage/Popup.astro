@@ -12,7 +12,7 @@ import Wheel from "../../assets/FrontPage/wheel.png";
         <img src={Wheel.src} alt="TheCubeWorld" class="popup-container__part__img">
         <button type="button" class="popup-container__part__btn">¡GIRAR!</button>
     </aside>
-    <div class="popup-container__close">X</div>
+    <div class="popup-container__close"><i class="fa-solid fa-xmark"></i></div>
 </div>
 
 <style lang="scss">
@@ -82,8 +82,9 @@ import Wheel from "../../assets/FrontPage/wheel.png";
         &__close{
             font-family: 'Bebas Neue', system-ui;
             position: absolute;
-            background-color: #603B2A;
-            color: #fff;
+            background-color: #FFC000;
+            color: #603B2A;
+            border: 7px solid #603B2A;
             width: 60px;
             height: 60px;
             display: flex;
