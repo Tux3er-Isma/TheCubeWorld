@@ -4,13 +4,13 @@ import Img1 from "../../../assets/Main/Img3.png";
 import Img2 from "../../../assets/Main/Img2.png";
 import Img3 from "../../../assets/Main/Img1.png";
 import Img4 from "../../../assets/Main/Img4.png";
+import Leafs from "../../../assets/Main/leafs.png";
 import ImgLoader from "../../Loaders/ImgLoader.astro";
 ---
 
 <section class="section" id="c">
     <article class="section__article section__article--1">
-        <a
-            href="/frontPage"
+        <a href="/frontPage"
             ><h1 class="section__article__title">LA CARTA.</h1></a
         >
         <h2 class="section__article__subtitle">
@@ -79,17 +79,15 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
             </div>
         </div>
     </article>
-    <!-- <article class="section__article section__article--3">
-        <h1 class="section__article__title section__article__title--big">
-            NUESTROS <span
-                class="section__article__title section__article__title--big--color"
-                >Restaurantes
-            </span>
-        </h1>
-        <h2 class="section__article__subtitle">
-            AREPAS, BRAVAS Y SALCHIPAPAS CON SUS<br /> TOPPINGS, APERITIVOS VENEZOLANOS...
-        </h2>
-    </article> -->
+    <article class="section__article section__article--3">
+        <a href="/frontPage"><button class="section__article__btn">
+            <img src={Leafs.src} class="section__article__btn__leafs" />
+            <h2 class="section__article__btn__title">VER CARTA</h2>
+            <i
+                    class="fa-solid fa-arrow-up-right-from-square section__article__btn__icon"
+                ></i>
+        </button></a>
+    </article>
 </section>
 
 <style lang="scss">
@@ -107,6 +105,10 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
                 gap: 10px;
                 flex-wrap: wrap;
                 justify-content: center;
+                margin-left: 0px;
+            }
+
+            &--3 {
                 margin-left: 0px;
             }
 
@@ -131,6 +133,7 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
                 font-weight: 400;
                 font-size: 16px;
             }
+            /* Rectangle 309 */
 
             &__part {
                 gap: 10px;
@@ -149,6 +152,52 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
                         width: 170px;
                         border-radius: 5px;
                     }
+                }
+            }
+
+            &__btn {
+                width: 357.43px;
+                height: 70px;
+                display: flex;
+                align-items: center;
+                background: #603b2a;
+                position: relative;
+                border: 6px solid #ff9500;
+                border-left: 0px;
+                box-shadow:
+                    0px 0px 49.14px #b46a04,
+                    0px 0px 28.08px #b46a04,
+                    0px 0px 16.38px #b46a04,
+                    0px 0px 8.19px #b46a04,
+                    0px 0px 2.34px #b46a04,
+                    0px 0px 1.17px #b46a04;
+                border-radius: 0px 34px 0px 0px;
+                justify-content: end;
+
+                &__leafs{
+                    position: absolute;
+                    top: -20px;
+                    left: -20px;
+                }
+
+                &__title {
+                    font-family: "Bebas Neue", sans-serif;
+                    text-decoration: underline;
+                    color: #fff;
+                    font-size: 48px;
+                    font-style: normal;
+                    font-weight: 400;
+                    font-size: 48.474px;
+                    line-height: 58px;
+                    text-decoration-line: underline;
+                    text-shadow: 0px 0px 4px rgba(255, 255, 255, 0.55);
+                    width: 200px;
+                }
+
+                &__icon{
+                    font-size: 28.23px;
+                    color: #fff;
+                    margin-right: 20px;
                 }
             }
         }
