@@ -5,73 +5,73 @@
         "title2": "",
         "Nachos": [
             {
-                "title": "Nachos",
+                "title": "Nachos Sagrados",
                 "id": "1-1"
             },
             {
-                "name": "Queso y Guacamole",
-                "price": "10.50€",
-                "description": "Queso rallado, salsa de queso y guacamole aparte",
+                "name": "Pachamama",
+                "price": "11.50€",
+                "description": "Con queso fundido y guacamole fresco, representando la unión de la Madre Tierra y la abundancia verde.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/689b908280c24badc81bcbc7ff53498d/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bolognesa",
-                "price": "11.50€",
-                "description": "Queso rallado, salsa de queso y bolognesa",
+                "name": "Fuego Sagrado",
+                "price": "13.50€",
+                "description": "Con salsa boloñesa casera ligeramente especiada y queso, una intensidad que enciende el espíritu.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Reina y Queso",
-                "price": "11.50€",
-                "description": "Queso rallado, salsa de queso y mezcla de reina pepiada",
+                "name": "Reina Mestiza",
+                "price": "12.50€",
+                "description": "Con nuestra cremosa mezcla de pollo y aguacate (la clásica Reina Pepiada venezolana), un bocado noble digno de dioses.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Mexicanos",
-                "price": "14.50€",
-                "description": "Queso rallado, salsa de queso y bolognesa picante, judías negras, jalapeños y guacamole",
+                "name": "Jaguar Nocturno",
+                "price": "15.50€",
+                "description": "Con carne guisada picante, frijoles negros, jalapeños y guacamole, poderoso y salvaje como el espíritu del Jaguar.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
             {
-                "title": "Bravas",
+                "title": "Patatas Bravas Sagradas",
                 "id": "1-2"
             },
             {
-                "name": "Normales",
-                "price": "10.50€",
-                "description": "Patatas con salsa brava a parte",
+                "name": "Clásicas de Fuego",
+                "price": "9.50€",
+                "description": "Con nuestra salsa brava casera aparte – una llama picante que despierta tus sentidos.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/fc6f4a7f8cc03dd0e1dd3ac7c35f3517/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Con Queso",
-                "price": "10.70€",
-                "description": "Patatas con queso rallado y salsa brava a parte",
+                "name": "Bendición de Queso",
+                "price": "9.70€",
+                "description": "Cubiertas de un manto sagrado de queso fundido, que armoniza la fuerza del picante con la suavidad.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Con Bacon",
-                "price": "11.50€",
-                "description": "Patatas con queso rallado, bacon cortado y salsa brava a parte",
+                "name": "Humo Sagrado",
+                "price": "12.50€",
+                "description": "Con crujientes trocitos de bacon ahumado y queso fundido, una ofrenda terrenal que añade profundidad al fuego.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Pelirroja",
+                "name": "Atardecer Ardiente",
                 "price": "13.00€",
-                "description": "Patatas con queso rallado, huevo frito, pollo guisado y salsa brava",
+                "description": "Con pollo guisado en salsa roja, huevo frito y queso, una combinación potente como el sol del atardecer.",
                 "img": "/entrante-bomba-pelirroja.png"
             },
             {
-                "name": "Bomba Pollo",
-                "price": "13.00€",
-                "description": "Patatas con queso rallado, huevo frito, carne pollo estilo Reina y salsa brava",
+                "name": "Amanecer Dorado",
+                "price": "13.50€",
+                "description": "Con pollo adobado al estilo Reina Pepiada, huevo frito campesino y queso fundido – evoca el sol naciente llenando de energía el plato.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Carnívora",
-                "price": "14.00€",
-                "description": "Patatas con queso rallado, huevo frito, carne mechada y salsa brava",
+                "name": "Fiera Nocturna",
+                "price": "14.50€",
+                "description": "Con carne mechada especiada, huevo frito y queso fundido – un tributo al instinto del cazador nocturno bajo la luna.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
@@ -81,61 +81,60 @@
                 "id": "1-3"
             },
             {
-                "name": "Normales",
+                "name": "Clásica del Pueblo",
                 "price": "9.50€",
-                "description": "Ketchup y mayonesa",
+                "description": "Papas con ketchup y mayonesa casera – sencilla y sabrosa, para disfrutar sin prisas.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/7c31cd3833760d2d9914c835ade70897/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Queso",
-                "price": "9.70€",
-                "description": "Ketchup, mayonesa y queso rallado",
+                "name": "Queso Divino",
+                "price": "10.70€",
+                "description": "Papas con queso rallado fundido, ketchup y mayonesa – un regalo de los dioses para los amantes del queso.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Huevo y Queso",
-                "price": "9.90€",
-                "description": "Ketchup, mayonesa, queso rallado y huevo frito",
+                "name": "Huevo Dorado",
+                "price": "10.90€",
+                "description": "Papas con queso fundido y un huevo frito encima, símbolo de prosperidad, más ketchup y mayonesa.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/7140aebe468754a676e3aef80a7118e7/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bacon, Huevo y Queso",
-                "price": "11.50€",
-                "description": "Ketchup, mayonesa, queso rallado, bacon y huevo frito",
+                "name": "Banquete del Cazador",
+                "price": "12.50€",
+                "description": "Papas con queso, bacon crujiente, huevo frito, ketchup y mayonesa – abundancia y fuerza en un plato digno de un cazador.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Pollo",
-                "price": "12.00€",
-                "description": "Ketchup, mayonesa, queso rallado, huevo frito y Reina Pepiada",
+                "name": "Canto del Gallo",
+                "price": "13.50€",
+                "description": "Papas con queso, pollo mechado al estilo Reina (pollo + aguacate), huevo frito, ketchup y mayonesa – anuncia un nuevo día lleno de sabor.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Pelirroja",
-                "price": "12.00€",
-                "description": "Ketchup, mayonesa, queso rallado, huevo frito y pollo guisado",
+                "name": "Danza del Fuego",
+                "price": "13.50€",
+                "description": "Papas con queso, pollo guisado en salsa roja, huevo frito, ketchup y mayonesa – una fiesta de sabores que celebran el fuego de la vida.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "13.00€",
-                "description": "Salchicha vegana, ketchup, mayonesa vegana, queso vegano y Heura",
+                "name": "Madre Tierra (Vegana)",
+                "price": "15.00€",
+                "description": "Papas con salchicha vegetal, mayonesa vegana, queso vegano rallado y trocitos de Heura – 100% vegetal, en armonía con la tierra.",
                 "img": ""
             },
             {
-                "name": "Bomba Mixta",
-                "price": "13.00€",
-                "description": "Ketchup, Mayonesa, queso rallado, huevo frito y mezcla de mechada y Reina",
+                "name": "Dualidad Perfecta",
+                "price": "15.50€",
+                "description": "Papas con queso, mezcla de carne mechada y pollo Reina, huevo frito, ketchup y mayonesa – la unión de dos mundos en equilibrio delicioso.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Bomba Carnívora",
-                "price": "14.00€",
-                "description": "Ketchup, mayonesa, queso rallado, huevo frito y carne mechada",
+                "name": "Fuerza Salvaje",
+                "price": "14.50€",
+                "description": "Papas con queso, carne mechada jugosa, huevo frito, ketchup y mayonesa – el instinto animal hecho sabor, solo para espíritus valientes.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ]
-
     },
     "aperitivos": {
         "title": "ENTRANTES",
@@ -147,9 +146,9 @@
                 "id": "2-1"
             },
             {
-                "name": "Tequeños",
-                "price": "10.50€",
-                "description": "Dedos hechos con harina de trigo, rellenos de rico queso de vaca. Si buscas probar un plato típico venezolano, aquí lo tienes!",
+                "name": "Bastones de Luz",
+                "price": "11.50€",
+                "description": "Nuestros tequeños venezolanos artesanales. Dedos de masa de trigo crujiente rellenos de queso blanco fundido; simbolizan antorchas de luz.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c751666491f0805c40cd9b9dcabc9e95/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
@@ -159,9 +158,9 @@
                 "id": "2-2"
             },
             {
-                "name": "Plátano Frito con Queso",
+                "name": "Sol Dorado",
                 "price": "10.50€",
-                "description": "Plátano típicpo de Venezuela, es una delicia, no podrás parar de comer!",
+                "description": "Plátano macho maduro frito hasta quedar dorado como el sol, coronado con queso rallado fundido. Rodajas dulces y saladas.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/63d45b471f974956d1667c2cb46664f8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
@@ -171,8 +170,10 @@
                 "id": "2-3"
             },
             {
-                "pataconTitle": "¿QUÉ ES UN PATACÓN?",
-                "pataconImg": "/patacon.png"
+                "name": "Monedas de Abundancia",
+                "price": "11.50€",
+                "description": "Patacones crujientes (rodajas de plátano verde aplastadas y fritas) servidos con la cobertura de tu elección. Elige tu topping favorito.",
+                "img": "/patacon.png"
             }
         ],
         "Platanitos": [
@@ -181,9 +182,9 @@
                 "id": "2-4"
             },
             {
-                "name": "Platanitos con salsa guacamole",
+                "name": "Platanitos Mágicos",
                 "price": "10.50€",
-                "description": "Parecido a los nachos pero con plátano, ¿Te atreves a probar algo nuevo?",
+                "description": "Finitas láminas crujientes de plátano verde, servidas con suave guacamole casero. Parecidos a nachos pero nacidos de la selva.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/0c65e6d5cfb1a2041599a70c4b784161/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
@@ -193,187 +194,192 @@
                 "id": "2-5"
             },
             {
-                "name": "Yuka Selvática",
-                "price": "10.50€",
-                "description": "Con vegetales, cebolla, pimiento rojo amarillo verde avinagrado",
+                "name": "Yuca Selvática",
+                "price": "11.50€",
+                "description": "Bastones de yuca frita, servidos con un colorido salteado de vegetales, cebolla y pimientos tricolor ligeramente encurtidos. Vegano.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/20059da5de28d7a8c6e4bf56c0e1db8c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Yuka Llanera",
-                "price": "11.50€",
-                "description": "Con ternera y salsa venezolana"
+                "name": "Espíritu Llanero",
+                "price": "12.50€",
+                "description": "Yuca frita acompañada de tiernos trocitos de ternera salteados con nuestra salsa criolla especial. Un tributo al llano venezolano."
             }
         ]
     },
     "arepas": {
         "title": "arepas o crepes",
         "icon": "/arepa.png",
-        "title2": "",
+        "title2": "Sagradas (Rellenos Tradicionales y Conscientes)",
         "Arepas": [
             {
                 "title": "Arepas",
                 "id": "3-1"
             },
             {
-                "name": "Princesa",
+                "name": "Guerrera del Alba",
                 "price": "10.50€",
-                "description": "Pollo mechado con tomate, perejil y mayonesa, con o sin queso.",
+                "description": "(Antigua Princesa) Pollo mechado con tomate fresco, perejil y suave mayonesa de la casa, con opción de queso fundido.",
                 "img": "/arepa-princesa.png"
             },
             {
-                "name": "Clásica",
+                "name": "Sol Naciente",
                 "price": "10.50€",
-                "description": "Queso rallado, huevo frito y jamón dulce.",
+                "description": "(Antigua Clásica) Huevo frito de yema dorada, queso rallado fundido y jamón dulce.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Platanera",
+                "name": "Dualidad Tropical",
                 "price": "10.50€",
-                "description": "Plátano maduro con queso amarillo rallado y bacon a la plancha.",
+                "description": "(Antigua Platanera) Dulce plátano maduro a la plancha y crujiente bacon ahumado, unidos por queso amarillo fundido y guacamole.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/minion.png"
             },
             {
-                "name": "Vegetariana",
+                "name": "Corazón Verde",
                 "price": "10.50€",
-                "description": "Queso rallado, huevo frito y aguacate molido (opcional tomate en rodajas).",
+                "description": "(Antigua Vegetariana) Aguacate molido fresco, huevo frito campero y queso rallado fundido (opcional tomate en rodajas).",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pata Pata",
+                "name": "Tierra y Semilla",
                 "price": "10.50€",
-                "description": "Aguacate en láminas, caraotas y queso rallado."
+                "description": "(Antigua Pata-Pata) Láminas de aguacate cremoso, caraotas negras guisadas y queso blanco rallado."
             },
             {
-                "name": "Dominó",
+                "name": "Sol y Luna",
                 "price": "10.50€",
-                "description": "Caraotas y queso blanco.",
+                "description": "(Antigua Dominó) Mezcla clásica de caraotas negras refritas y queso blanco venezolano.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Napolitana",
-                "price": "10.50€",
-                "description": "El sabor italiano con salsa boloñesa, un poco de queso parmesano y queso rallado."
+                "name": "Roma",
+                "price": "13.50€",
+                "description": "(Antigua Napolitana) Salsa boloñesa casera cocinada lentamente dentro de la arepa, con queso parmesano, pesto y mozzarella di bufala."
             },
             {
-                "name": "Tun Tun",
+                "name": "Espíritu de Agua",
                 "price": "10.50€",
-                "description": "Arepa que lleva atún, tomate, lechuga y aguacate, cilantro, con un toque de mayonesa para darle un toque cremoso.",
+                "description": "(Antigua Tun-Tun) Atún al natural mezclado con tomate, lechuga fresca, aguacate, cilantro y suave mayo de limón.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Americana",
-                "price": "10.50€",
-                "description": "Un toque americano con bacon, huevo frito, queso rallado."
+                "name": "Guerrero del Sol",
+                "price": "12.50€",
+                "description": "(Antigua Americana) Bacon a la plancha, huevo frito y queso rallado fundido dentro de una arepa."
             },
             {
-                "name": "Reina Pepiada",
-                "price": "11.50€",
-                "description": "Pollo mechado con aguacate, mayonesa y queso rallado. 100% venezolana.",
+                "name": "Maria Lionza",
+                "price": "12.50€",
+                "description": "(Reina Pepiada) Clásica arepa venezolana de pollo mechado mezclado con aguacate y mayonesa suave, aderezada con queso rallado.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
             },
             {
-                "name": "Rey",
-                "price": "11.50€",
-                "description": "Carne mechada con ensalada (repollo, zanahoria y mayonesa).",
+                "name": "Espíritu del Rey",
+                "price": "12.50€",
+                "description": "(Antigua Rey) Carne de ternera mechada y jugosa, acompañada de ensalada rallada, mayonesa y cebolla crujiente.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ee9c2cf94f3e66c609e7a8f699cb43ea/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Príncipe",
-                "price": "11.50€",
-                "description": "Pollo mechado con aguacate molido y mayonesa para darle cremosidad, acompañada con una ensalada venezolana con repollo, zanahoria y cebolla caramelizada.",
+                "name": "Espíritu del Príncipe",
+                "price": "12.50€",
+                "description": "(Antigua Príncipe) Pollo mechado aderezado, aguacate cremoso, ensalada venezolana y cebolla caramelizada.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pelirroja",
-                "price": "11.50€",
-                "description": "Pollo guisado con queso rallado.",
+                "name": "Fuego Crepuscular",
+                "price": "12.50€",
+                "description": "(Antigua Pelirroja) Pollo guisado en salsa de tomate especiada con queso amarillo rallado.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Carnívora",
-                "price": "11.50€",
-                "description": "Carne mechada guisada con pimientos, cebolla, cilantro y queso rallado.",
+                "name": "Cazador Nocturno",
+                "price": "12.50€",
+                "description": "(Antigua Carnívora) Carne mechada de ternera guisada con pimientos, cebolla, cilantro y queso rallado fundido.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/6b4b7f3bde903d12806d798cc3460a9c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/planta.png"
             },
             {
-                "name": "Piolín",
-                "price": "11.50€",
-                "description": "Pollo mechado previamente hervido con crema de queso, cebolla caramelizada y plátano frito (opción queso rallado).",
+                "name": "Colibrí Dorado",
+                "price": "12.50€",
+                "description": "(Antigua Piolín) Delicado pollo mechado en suave crema de queso, con cebolla caramelizada dulce y tostones de plátano frito.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "A Contra corriente",
-                "price": "12.50€",
-                "description": "Queso de cabra, salmón ahumado y cebolla caramelizada. ¿Añadimos aguacate molido?",
+                "name": "Espíritu del Río",
+                "price": "14.50€",
+                "description": "(Antigua A Contra Corriente) Queso de cabra fundido, salmón ahumado y cebolla caramelizada.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pabellón",
-                "price": "12.50€",
-                "description": "Carne mechada con plátano frito, caraotas y queso blanco."
+                "name": "Cacique Guaicaipuro",
+                "price": "14.50€",
+                "description": "(Antigua Pabellón) Carne mechada de ternera sazonada, tajadas de plátano frito dulce, caraotas negras guisadas y queso blanco rallado."
             },
             {
-                "name": "Mexicana",
-                "price": "12.50€",
-                "description": "Mezcla de carne mechada y ají, con guacamole y judías negras (caraotas)."
-            },
-            {
-                "name": "Bomba de Pollo",
+                "name": "Mexicano",
                 "price": "13.50€",
-                "description": "Mezcla de ‘Reina’ con plátano frito, huevo frito y queso rallado.",
+                "description": "(Antigua Mexicana) Picante combinación de carne mechada con ají, frijoles negros, guacamole fresco y un toque de picante jalapeño."
+            },
+            {
+                "name": "Solar",
+                "price": "14.50€",
+                "description": "(Antigua Bomba de Pollo) Generosa mezcla de nuestra Reina Pepiada combinada con plátano frito dulce, huevo frito y queso rallado.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mery Veggie",
+                "name": "Jardín Sagrado (Vegana)",
                 "price": "13.50€",
-                "description": "Arepa vegana con lechuga, tomate, aguacate, perejil y heura.",
+                "description": "(Antigua Mery Veggie) Arepa totalmente vegana repleta de lechuga, tomate, aguacate, perejil fresco y dados de Heura salteados con especias.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Vegetata",
+                "name": "Alma Vegana",
                 "price": "13.50€",
-                "description": "Plátano frito, mezcla de heura y queso rallado (opción de queso veggie).",
+                "description": "(Antigua Vegetata) Plátano frito crujiente mezclado con Heura guisada en especias y queso rallado (opción queso vegano).",
                 "img": "/arepa-vegetata.png"
             },
             {
-                "name": "Bomba Pelirroja",
+                "name": "Ritual de Fuego",
                 "price": "13.50€",
-                "description": "Pollo guisado con plátano frito, huevo frito y queso rallado.",
+                "description": "(Antigua Bomba Pelirroja) Pollo guisado al estilo criollo, acompañado de plátano frito, huevo frito y queso rallado.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Ibérica",
+                "name": "Encuentro de Mundos",
                 "price": "13.50€",
-                "description": "Queso rallado, huevo frito y jamón ibérico (opcional tomate en rodajas).",
+                "description": "(Antigua Ibérica) Jamón ibérico curado de gran calidad, queso rallado fundido y huevo frito.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
                 "name": "Silvestre",
-                "price": "13.50€",
-                "description": "Carne mechada con crema de queso, salsa brava, queso rallado, cebolla frita y huevo frito.",
+                "price": "14.50€",
+                "description": "Carne mechada de ternera bañada en suave crema de queso de campo, con un toque de salsa brava picante, queso rallado, crujiente cebolla frita y huevo frito.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
                 "img2": "/silvestre.png"
             },
             {
-                "name": "Bomba Carnívora",
-                "price": "13.50€",
-                "description": "Si te gusta la carnívora, pero quieres subir el nivel. Carne mechada, queso rallado, plátano frito y huevo frito. ¿Podrás con ella?",
+                "name": "Espíritu Jaguar",
+                "price": "14.50€",
+                "description": "(Antigua Bomba Carnívora) Carne mechada sazonada, queso rallado fundido, plátano frito y huevo frito coronando. Poderosa y desafiante.",
                 "img": "/arepa-bomba-carnivora.png"
             },
             {
                 "name": "Caballero",
-                "price": "14.50€",
-                "description": "Carne mechada con plátano frito, huevo, caraotas y queso blanco (opción aguacate).",
+                "price": "15.50€",
+                "description": "Mezcla poderosa de carne mechada, plátano frito, huevo frito, caraotas negras y queso blanco rallado.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Rambo",
-                "price": "14.50€",
-                "description": "Queso rallado, caraotas(judías negras), bacon, guacamole y huevo."
+                "name": "Guerrero Indomable",
+                "price": "15.50€",
+                "description": "(Antigua Rambo) Una combinación atrevida de queso rallado, caraotas negras, crujientes trocitos de bacon, cremoso guacamole y huevo frito."
+            },
+            {
+                "name": "Arepa Bosque Místico",
+                "price": "12.50€",
+                "description": "(Nuevo) Masa de maíz ancestral rellena de salteado de hongos setas de temporada con ajo y hierbas, cebolla caramelizada y queso de cabra cremoso."
             }
         ]
     },
@@ -383,25 +389,25 @@
         "title2": "",
         "Ensaladas": [
             {
-                "title": "Ensaladas",
+                "title": "Ensaladas frescas del Alma",
                 "id": "4-1"
             },
             {
-                "name": "Con Pollo",
+                "name": "Guerrera (Con Pollo)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Mezclum de lechugas, vegetales de temporada y pollo a la plancha marinado con hierbas. Sencilla y proteica.",
                 "img": "/ensalada-pollo.png"
             },
             {
-                "name": "Con Atún",
+                "name": "Oceánica (Con Atún)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Mix de hojas verdes, atún, cebolla morada, maíz y tomate cherry. Sabor del mar con la frescura de la huerta.",
                 "img": "/ensalada-atun.png"
             },
             {
-                "name": "Vegetal",
+                "name": "Arcoíris (Vegetal)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Ensalada 100% vegetal con selección de hojas verdes, tomates, zanahoria rallada, remolacha, aguacate y semillas tostadas.",
                 "img": ""
             },
             {

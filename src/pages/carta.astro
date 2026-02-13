@@ -72,11 +72,11 @@ import dataMenu from "../data/menu.json";
         titlePlate="Vas a Comer"
     />
     <Main data={dataMenu} />
-    <h1 class="cs"> Cooming S🫓🫓n ... <br> 🚀 Disponible en móvil 🚀</h1>
+    <h1 class="cs">Cooming S🫓🫓n ... <br /> 🚀 Disponible en móvil 🚀</h1>
 </Layout>
 
 <style lang="scss">
-    html{
+    html {
         scroll-padding-top: 140px;
     }
 
@@ -88,6 +88,7 @@ import dataMenu from "../data/menu.json";
         overflow-x: hidden;
         flex-direction: column;
         background: url("../assets/FrontPage/repeat-bg.png");
+        background-color: #152018;
         background-position: -10px -1200px;
     }
 
@@ -164,8 +165,8 @@ import dataMenu from "../data/menu.json";
         }
     }
 
-    @media only screen and (min-width: 500px){
-        body{
+    @media only screen and (min-width: 500px) {
+        body {
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -173,15 +174,15 @@ import dataMenu from "../data/menu.json";
             background: #fbeee0;
         }
 
-        .cs{
+        .cs {
             text-align: center;
-            font-family: 'Poppins', sans-serif;
+            font-family: "Poppins", sans-serif;
             position: absolute;
         }
     }
 
-    @media only screen and (max-width: 480px){
-        .cs{
+    @media only screen and (max-width: 480px) {
+        .cs {
             display: none;
         }
     }

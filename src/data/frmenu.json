@@ -1,77 +1,77 @@
 {
     "entrantes": {
-        "title": "entrées",
+        "title": "entrantes",
         "icon": "/aperitivos.png",
         "title2": "",
         "Nachos": [
             {
-                "title": "Nachos",
+                "title": "Nachos Sagrados",
                 "id": "1-1"
             },
             {
-                "name": "Fromage et Guacamole",
-                "price": "10.50€",
-                "description": "Fromage râpé, sauce au fromage et guacamole à part",
+                "name": "Pachamama",
+                "price": "11.50€",
+                "description": "Avec du fromage fondu et du guacamole frais, représentant l'union de la Terre Mère et de l'abondance verte.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/689b908280c24badc81bcbc7ff53498d/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bolognaise",
-                "price": "11.50€",
-                "description": "Fromage râpé, sauce au fromage et bolognaise",
+                "name": "Fuego Sagrado",
+                "price": "13.50€",
+                "description": "Avec sauce bolognaise maison légèrement épicée et fromage, une intensité qui enflamme l'esprit.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/745bf2171b39f4bfb6c366d777021bd3/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Reine et Fromage",
-                "price": "11.50€",
-                "description": "Fromage râpé, sauce au fromage et mélange reina pepiada",
+                "name": "Reina Mestiza",
+                "price": "12.50€",
+                "description": "Avec notre mélange crémeux de poulet et d'avocat (la classique Reina Pepiada vénézuélienne), une bouchée noble digne des dieux.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/063974913c03f70227e85d9e0bcefdc6a96b83bf378d93356203ddbd1e9c282b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Mexicains",
-                "price": "14.50€",
-                "description": "Fromage râpé, sauce au fromage et bolognaise épicée, haricots noirs, jalapeños et guacamole",
+                "name": "Jaguar Nocturno",
+                "price": "15.50€",
+                "description": "Avec viande mijotée épicée, haricots noirs, jalapeños et guacamole, puissant et sauvage comme l'esprit du Jaguar.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/361c6e042a4d347e4f104844a4bb521b6a66b62fd7d6764a3811231c202b1ed8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
         "Bravas": [
             {
-                "title": "Bravas",
+                "title": "Patatas Bravas Sagradas",
                 "id": "1-2"
             },
             {
-                "name": "Normales",
-                "price": "10.50€",
-                "description": "Pommes de terre avec sauce brava à part",
+                "name": "Clásicas de Fuego",
+                "price": "9.50€",
+                "description": "Avec notre sauce brava maison à part – une flamme épicée qui éveille vos sens.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/fc6f4a7f8cc03dd0e1dd3ac7c35f3517/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Avec Fromage",
-                "price": "10.70€",
-                "description": "Pommes de terre avec fromage râpé et sauce brava à part",
+                "name": "Bendición de Queso",
+                "price": "9.70€",
+                "description": "Recouvertes d'un manteau sacré de fromage fondu, qui harmonise la force du piquant avec la douceur.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c31cd0908251b89838271166f43c147c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Avec Bacon",
-                "price": "11.50€",
-                "description": "Pommes de terre avec fromage râpé, bacon coupé et sauce brava à part",
+                "name": "Humo Sagrado",
+                "price": "12.50€",
+                "description": "Avec des morceaux croustillants de bacon fumé et du fromage fondu, une offrande terrestre qui ajoute de la profondeur au feu.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/467f0e78ae9205822d2b23613b600976/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Rousse",
+                "name": "Atardecer Ardiente",
                 "price": "13.00€",
-                "description": "Pommes de terre avec fromage râpé, œuf au plat, poulet mijoté et sauce brava",
+                "description": "Avec du poulet mijoté en sauce rouge, œuf frit et fromage, une combinaison puissante comme le soleil couchant.",
                 "img": "/entrante-bomba-pelirroja.png"
             },
             {
-                "name": "Bomba Poulet",
-                "price": "13.00€",
-                "description": "Pommes de terre avec fromage râpé, œuf au plat, poulet style Reine et sauce brava",
+                "name": "Amanecer Dorado",
+                "price": "13.50€",
+                "description": "Avec du poulet mariné style Reina Pepiada, œuf frit campagnard et fromage fondu – évoque le soleil levant remplissant l'assiette d'énergie.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/25b20ce61baf5f90a094a197c1dcfa5e/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Carnivore",
-                "price": "14.00€",
-                "description": "Pommes de terre avec fromage râpé, œuf au plat, viande effilochée et sauce brava",
+                "name": "Fiera Nocturna",
+                "price": "14.50€",
+                "description": "Avec viande effilochée épicée, œuf frit et fromage fondu – un hommage à l'instinct du chasseur nocturne sous la lune.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/76a6e769968aa53f395a3eb927ba2d4d81f6b89c902408727320e9900af5f19f?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             }
         ],
@@ -81,87 +81,86 @@
                 "id": "1-3"
             },
             {
-                "name": "Normales",
+                "name": "Clásica del Pueblo",
                 "price": "9.50€",
-                "description": "Ketchup et mayonnaise",
+                "description": "Frites avec ketchup et mayonnaise maison – simple et savoureuse, à déguster sans se presser.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/7c31cd3833760d2d9914c835ade70897/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Fromage",
-                "price": "9.70€",
-                "description": "Ketchup, mayonnaise et fromage râpé",
+                "name": "Queso Divino",
+                "price": "10.70€",
+                "description": "Frites avec fromage râpé fondu, ketchup et mayonnaise – un cadeau des dieux pour les amateurs de fromage.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/df18d4e38f56cb625f14016e7c7b44e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Œuf et Fromage",
-                "price": "9.90€",
-                "description": "Ketchup, mayonnaise, fromage râpé et œuf au plat",
+                "name": "Huevo Dorado",
+                "price": "10.90€",
+                "description": "Frites avec fromage fondu et un œuf frit par-dessus, symbole de prospérité, plus ketchup et mayonnaise.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/7140aebe468754a676e3aef80a7118e7/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bacon, Œuf et Fromage",
-                "price": "11.50€",
-                "description": "Ketchup, mayonnaise, fromage râpé, bacon et œuf au plat",
+                "name": "Banquete del Cazador",
+                "price": "12.50€",
+                "description": "Frites avec fromage, bacon croustillant, œuf frit, ketchup et mayonnaise – abondance et force dans une assiette digne d'un chasseur.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/16fb84caf4a45fbad1ca4ab4a995e850/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Poulet",
-                "price": "12.00€",
-                "description": "Ketchup, mayonnaise, fromage râpé, œuf au plat et Reine Pepiada",
+                "name": "Canto del Gallo",
+                "price": "13.50€",
+                "description": "Frites avec fromage, poulet effiloché style Reina (poulet + avocat), œuf frit, ketchup et mayonnaise – annonce un nouveau jour plein de saveur.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/583381a14d65b02a920d956cc8e18895/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Bomba Rousse",
-                "price": "12.00€",
-                "description": "Ketchup, mayonnaise, fromage râpé, œuf au plat et poulet mijoté",
+                "name": "Danza del Fuego",
+                "price": "13.50€",
+                "description": "Frites avec fromage, poulet mijoté en sauce rouge, œuf frit, ketchup et mayonnaise – une fête de saveurs célébrant le feu de la vie.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c7220d9e92e104978c97601795b7471c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Salchiveggie",
-                "price": "13.00€",
-                "description": "Saucisse végane, ketchup, mayonnaise végane, fromage végane et Heura",
+                "name": "Madre Tierra (Vegana)",
+                "price": "15.00€",
+                "description": "Frites avec saucisse végétale, mayonnaise vegan, fromage vegan râpé et morceaux de Heura – 100% végétal, en harmonie avec la terre.",
                 "img": ""
             },
             {
-                "name": "Bomba Mixte",
-                "price": "13.00€",
-                "description": "Ketchup, mayonnaise, fromage râpé, œuf au plat et mélange de viande effilochée et Reine",
+                "name": "Dualidad Perfecta",
+                "price": "15.50€",
+                "description": "Frites avec fromage, mélange de viande effilochée et de poulet Reina, œuf frit, ketchup et mayonnaise – l'union de deux mondes dans un équilibre délicieux.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/c13e2b5c73d9f5b310684aa22f1fcfa95676d86aee2c00918afcd46fc4f5ccc9?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Bomba Carnivore",
-                "price": "14.00€",
-                "description": "Ketchup, mayonnaise, fromage râpé, œuf au plat et viande effilochée",
+                "name": "Fuerza Salvaje",
+                "price": "14.50€",
+                "description": "Frites avec fromage, viande effilochée juteuse, œuf frit, ketchup et mayonnaise – l'instinct animal fait saveur, seulement pour les esprits courageux.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ad4e2356706f24b2eb7c7378ca27974f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ]
-
     },
     "aperitivos": {
-        "title": "ENTRÉES",
+        "title": "ENTRANTES",
         "icon": "/flag.png",
-        "title2": "vénézuéliennes",
+        "title2": "vénézuéliens",
         "Tequeños": [
             {
                 "title": "Tequeños",
                 "id": "2-1"
             },
             {
-                "name": "Tequeños",
-                "price": "10.50€",
-                "description": "Bâtonnets faits avec de la farine de blé, farcis de délicieux fromage de vache. Si vous cherchez à goûter un plat typique vénézuélien, le voici !",
+                "name": "Bastones de Luz",
+                "price": "11.50€",
+                "description": "Nos tequeños vénézuéliens artisanaux. Doigts de pâte de blé croustillante farcis de fromage blanc fondu ; ils symbolisent des torches de lumière.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c751666491f0805c40cd9b9dcabc9e95/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
         "Platano frito": [
             {
-                "title": "Banane plantain frite",
+                "title": "Platano frito",
                 "id": "2-2"
             },
             {
-                "name": "Banane Plantain Frite avec Fromage",
+                "name": "Sol Dorado",
                 "price": "10.50€",
-                "description": "Banane plantain typique du Venezuela, c'est un délice, vous ne pourrez pas arrêter d'en manger !",
+                "description": "Banane plantain mûre frite jusqu'à devenir dorée comme le soleil, couronnée de fromage râpé fondu. Rondelles sucrées-salées.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/63d45b471f974956d1667c2cb46664f8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
@@ -171,204 +170,224 @@
                 "id": "2-3"
             },
             {
-                "pataconTitle": "QU'EST-CE QU'UN PATACÓN?",
-                "pataconImg": "/patacon.png"
+                "name": "Monedas de Abundancia",
+                "price": "11.50€",
+                "description": "Patacones croustillants (rondelles de plantain vert écrasées et frites) servis avec la garniture de votre choix. Choisissez votre topping favori.",
+                "img": "/patacon.png"
             }
         ],
         "Platanitos": [
             {
-                "title": "Petites bananes plantain",
+                "title": "Platanitos",
                 "id": "2-4"
             },
             {
-                "name": "Petites bananes plantain avec sauce guacamole",
+                "name": "Platanitos Mágicos",
                 "price": "10.50€",
-                "description": "Similaire aux nachos mais avec de la banane plantain, osez-vous essayer quelque chose de nouveau ?",
+                "description": "Fines lamelles croustillantes de plantain vert, servies avec un onctueux guacamole maison. Semblables aux nachos mais nés de la jungle.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/0c65e6d5cfb1a2041599a70c4b784161/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             }
         ],
         "Yuka frita": [
             {
-                "title": "Manioc frit",
+                "title": "Yuka frita",
                 "id": "2-5"
             },
             {
-                "name": "Manioc Frit",
-                "price": "10.50€",
-                "description": "Combinez-le avec des légumes, du bœuf et de la sauce guasaca +1€",
+                "name": "Yuca Selvática",
+                "price": "11.50€",
+                "description": "Bâtonnets de yuca frits, servis avec une colorée poêlée de légumes, oignon et poivrons tricolores légèrement marinés. Vegan.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/20059da5de28d7a8c6e4bf56c0e1db8c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Espíritu Llanero",
+                "price": "12.50€",
+                "description": "Yuca frite accompagnée de tendres morceaux de bœuf sautés avec notre sauce créole spéciale. Un hommage aux plaines vénézuéliennes.",
+                "img": ""
             }
         ]
     },
     "arepas": {
         "title": "arepas ou crêpes",
         "icon": "/arepa.png",
-        "title2": "",
+        "title2": "Sacrées (Garnitures Traditionnelles et Conscientes)",
         "Arepas": [
             {
                 "title": "Arepas",
                 "id": "3-1"
             },
             {
-                "name": "Princesse",
+                "name": "Guerrera del Alba",
                 "price": "10.50€",
-                "description": "Poulet effiloché avec tomate, persil et mayonnaise, avec ou sans fromage.",
+                "description": "(Anciennement Princesse) Poulet effiloché avec tomate fraîche, persil et douce mayonnaise maison, option fromage fondu.",
                 "img": "/arepa-princesa.png"
             },
             {
-                "name": "Classique",
+                "name": "Sol Naciente",
                 "price": "10.50€",
-                "description": "Fromage râpé, œuf au plat et jambon doux.",
+                "description": "(Anciennement Classique) Œuf frit au jaune doré, fromage râpé fondu et jambon doux.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/d72304156aba58d7d30ee59da3650e1358a9a270158dc0883b2cf6bdeb10058b?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Plantain",
+                "name": "Dualidad Tropical",
                 "price": "10.50€",
-                "description": "Banane plantain mûre avec fromage jaune râpé et bacon grillé.",
+                "description": "(Anciennement Platanera) Banane plantain douce grillée et bacon fumé croustillant, unis par du fromage jaune fondu et du guacamole.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/c32521ec3858d65200192da6e4b05ed8/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/minion.png"
             },
             {
-                "name": "Végétarienne",
+                "name": "Corazón Verde",
                 "price": "10.50€",
-                "description": "Fromage râpé, œuf au plat et avocat écrasé (tomate en rondelles en option).",
+                "description": "(Anciennement Végétarienne) Avocat frais écrasé, œuf frit campagnard et fromage râpé fondu (tomate en rondelles optionnelle).",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/aa8610959f6f040889feedb1cc789174/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pata Pata",
+                "name": "Tierra y Semilla",
                 "price": "10.50€",
-                "description": "Avocat en lamelles, haricots noirs et fromage râpé."
+                "description": "(Anciennement Pata-Pata) Lamelles d'avocat crémeux, haricots noirs mijotés et fromage blanc râpé.",
+                "img": ""
             },
             {
-                "name": "Dominó",
+                "name": "Sol y Luna",
                 "price": "10.50€",
-                "description": "Haricots noirs et fromage blanc.",
+                "description": "(Anciennement Dominó) Mélange classique de haricots noirs refrits et fromage blanc vénézuélien.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/b2cfb2995d9314aaa84c677868ad0e9f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Napolitaine",
-                "price": "10.50€",
-                "description": "La saveur italienne avec sauce bolognaise, un peu de parmesan et fromage râpé."
+                "name": "Roma",
+                "price": "13.50€",
+                "description": "(Anciennement Napolitaine) Sauce bolognaise maison cuite lentement à l'intérieur de l'arepa, avec parmesan, pesto et mozzarella di bufala.",
+                "img": ""
             },
             {
-                "name": "Tun Tun",
+                "name": "Espíritu de Agua",
                 "price": "10.50€",
-                "description": "Arepa avec thon, tomate, laitue et avocat, coriandre, avec une touche de mayonnaise pour un goût crémeux.",
+                "description": "(Anciennement Tun-Tun) Thon au naturel mélangé avec tomate, laitue fraîche, avocat, coriandre et douce mayo au citron.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/082a9e4278f1783add698d697eb57b3f2c212752be4e436af9cc4b007bce66b8?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "Americana",
-                "price": "10.50€",
-                "description": "Une touche américaine avec du bacon, un œuf au plat, du fromage râpé."
+                "name": "Guerrero del Sol",
+                "price": "12.50€",
+                "description": "(Anciennement Américaine) Bacon grillé, œuf frit et fromage râpé fondu à l'intérieur d'une arepa.",
+                "img": ""
             },
             {
-                "name": "Reine Pepiada",
-                "price": "11.50€",
-                "description": "Poulet effiloché avec avocat, mayonnaise et fromage râpé. 100% vénézuélienne.",
+                "name": "Maria Lionza",
+                "price": "12.50€",
+                "description": "(Reina Pepiada) Arepa vénézuélienne classique au poulet effiloché mélangé avec avocat et mayonnaise douce, rehaussée de fromage râpé.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dd4daada70eecfaa458185fc23af56ad/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-reina.png"
             },
             {
-                "name": "Roi",
-                "price": "11.50€",
-                "description": "Viande effilochée avec salade (chou, carotte et mayonnaise).",
+                "name": "Espíritu del Rey",
+                "price": "12.50€",
+                "description": "(Anciennement Roi) Viande de bœuf effilochée et juteuse, accompagnée de salade râpée, mayonnaise et oignon croustillant.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/ee9c2cf94f3e66c609e7a8f699cb43ea/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/corona-rey.png"
             },
             {
-                "name": "Prince",
-                "price": "11.50€",
-                "description": "Poulet effiloché avec avocat écrasé et mayonnaise pour plus de crémeux, accompagné d'une salade vénézuélienne avec du chou, de la carotte et de l'oignon caramélisé.",
+                "name": "Espíritu del Príncipe",
+                "price": "12.50€",
+                "description": "(Anciennement Prince) Poulet effiloché assaisonné, avocat crémeux, salade vénézuélienne et oignon caramélisé.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/a4128e3f1466e63e15260321d77eabf5/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Carnivore",
-                "price": "11.50€",
-                "description": "Viande effilochée mijotée avec poivrons, oignon, coriandre et fromage râpé.",
+                "name": "Fuego Crepuscular",
+                "price": "12.50€",
+                "description": "(Anciennement Rousse) Poulet mijoté en sauce tomate épicée avec fromage jaune râpé.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Cazador Nocturno",
+                "price": "12.50€",
+                "description": "(Anciennement Carnivore) Viande de bœuf effilochée mijotée avec poivrons, oignon, coriandre et fromage râpé fondu.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/6b4b7f3bde903d12806d798cc3460a9c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg",
                 "img2": "/planta.png"
             },
             {
-                "name": "Rousse",
-                "price": "11.50€",
-                "description": "Poulet mijoté avec fromage râpé.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Titi",
-                "price": "11.50€",
-                "description": "Poulet effiloché préalablement bouilli avec crème de fromage, oignon caramélisé et banane plantain frite (option fromage râpé).",
+                "name": "Colibrí Dorado",
+                "price": "12.50€",
+                "description": "(Anciennement Piolín) Délicat poulet effiloché dans une onctueuse crème de fromage, avec oignon caramélisé sucré et tostones de plantain frit.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/1747bd3f0ac815752328e27aa1945206682a0d86ce2c00341eb686e19509f591?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
             },
             {
-                "name": "À Contre-courant",
-                "price": "12.50€",
-                "description": "Fromage de chèvre, saumon fumé et oignon caramélisé. Ajoutons de l'avocat écrasé ?",
+                "name": "Espíritu del Río",
+                "price": "14.50€",
+                "description": "(Anciennement À Contre-Courant) Fromage de chèvre fondu, saumon fumé et oignon caramélisé.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/8560cfac18f8a3e31fd10eba7f42d45f/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Mexicaine",
-                "price": "12.50€",
-                "description": "Mélange de viande effilochée et de piment, avec guacamole et haricots noirs (caraotas)."
+                "name": "Cacique Guaicaipuro",
+                "price": "14.50€",
+                "description": "(Anciennement Pabellón) Viande de bœuf effilochée assaisonnée, tranches de plantain frit sucré, haricots noirs mijotés et fromage blanc râpé.",
+                "img": ""
             },
             {
-                "name": "Ibérique",
+                "name": "Mexicano",
                 "price": "13.50€",
-                "description": "Fromage râpé, œuf au plat et jambon ibérique (tomate en rondelles en option).",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+                "description": "(Anciennement Mexicaine) Combinaison épicée de viande effilochée au piment, haricots noirs, guacamole frais et une touche de jalapeño piquant.",
+                "img": ""
             },
             {
-                "name": "Mery Veggie",
-                "price": "13.50€",
-                "description": "Arepa végane avec laitue, tomate, avocat, persil et heura.",
-                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
-            },
-            {
-                "name": "Vegetata",
-                "price": "13.50€",
-                "description": "Banane plantain frite, mélange de heura et fromage râpé (option fromage végétal).",
-                "img": "/arepa-vegetata.png"
-            },
-            {
-                "name": "Bomba de Poulet",
-                "price": "13.50€",
-                "description": "Mélange de 'Reine' avec banane plantain frite, œuf au plat et fromage râpé.",
+                "name": "Solar",
+                "price": "14.50€",
+                "description": "(Anciennement Bomba au Poulet) Généreux mélange de notre Reina Pepiada combiné avec plantain frit sucré, œuf frit et fromage râpé.",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/530e285dbd00999318c7d7dab99507e4/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Pavillon",
+                "name": "Jardín Sagrado (Vegana)",
                 "price": "13.50€",
-                "description": "Viande effilochée avec banane plantain frite, haricots noirs et fromage blanc."
+                "description": "(Anciennement Mery Veggie) Arepa totalement vegan garnie de laitue, tomate, avocat, persil frais et dés de Heura sautés aux épices.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/727f2c52be45cbb84cf72a6755d42d4c/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Sylvestre",
+                "name": "Alma Vegana",
                 "price": "13.50€",
-                "description": "Viande effilochée avec crème de fromage, sauce brava, fromage râpé, oignon frit et œuf au plat.",
+                "description": "(Anciennement Vegetata) Plantain frit croustillant mélangé avec Heura mijoté aux épices et fromage râpé (option fromage vegan).",
+                "img": "/arepa-vegetata.png"
+            },
+            {
+                "name": "Ritual de Fuego",
+                "price": "13.50€",
+                "description": "(Anciennement Bomba Rousse) Poulet mijoté à la créole, accompagné de plantain frit, œuf frit et fromage râpé.",
+                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
+            },
+            {
+                "name": "Encuentro de Mundos",
+                "price": "13.50€",
+                "description": "(Anciennement Ibérique) Jambon ibérique séché de grande qualité, fromage râpé fondu et œuf frit.",
+                "img": "https://tb-static.uber.com/prod/image-proc/processed_images/adb0e76e9fe2cbf5d8083c3c52ee3bb0/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
+            },
+            {
+                "name": "Silvestre",
+                "price": "14.50€",
+                "description": "Viande de bœuf effilochée baignée dans une onctueuse crème de fromage de campagne, avec une touche de sauce brava piquante, fromage râpé, oignon frit croustillant et œuf frit.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/8bb48811140e5e6ada5ae30bef22d5c0be450d113e6f9472be1021f926d5c8dd?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d",
                 "img2": "/silvestre.png"
             },
             {
-                "name": "Bomba Rousse",
-                "price": "13.50€",
-                "description": "Poulet mijoté avec banane plantain frite, œuf au plat et fromage râpé.",
-                "img": "https://glovo.dhmedia.io/image/menus-glovo/products/ce3a81f9c632c98d88d674aca8d80549b4f01112c5e9349848076f2152b9bb82?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            },
-            {
-                "name": "Bomba Carnivore",
-                "price": "13.50€",
-                "description": "Si vous aimez la carnivore, mais que vous voulez passer au niveau supérieur. Viande effilochée, fromage râpé, banane plantain frite et œuf au plat. Pourrez-vous la terminer ?",
+                "name": "Espíritu Jaguar",
+                "price": "14.50€",
+                "description": "(Anciennement Bomba Carnivore) Viande effilochée assaisonnée, fromage râpé fondu, plantain frit et œuf frit couronnant. Puissante et défiant.",
                 "img": "/arepa-bomba-carnivora.png"
             },
             {
-                "name": "Chevalier",
-                "price": "14.50€",
-                "description": "Viande effilochée avec banane plantain frite, œuf, haricots noirs et fromage blanc (option avocat).",
+                "name": "Caballero",
+                "price": "15.50€",
+                "description": "Mélange puissant de viande effilochée, plantain frit, œuf frit, haricots noirs et fromage blanc râpé.",
                 "img": "https://glovo.dhmedia.io/image/menus-glovo/products/09b8f899961119084342d4f700a70c1ef4e94bea92b40c779a1d1fa5b64f5304?t=W3siYXZpZiI6eyJxIjoibG93In19LHsicmVzaXplIjp7IndpZHRoIjoyNjAsImhlaWdodCI6MjYwfX1d"
-            }, 
+            },
             {
-                "name": "Rambo",
-                "price": "14.50€",
-                "description": "Fromage râpé, haricots noirs, bacon, guacamole et œuf."
+                "name": "Guerrero Indomable",
+                "price": "15.50€",
+                "description": "(Anciennement Rambo) Une combinaison audacieuse de fromage râpé, haricots noirs, morceaux croustillants de bacon, guacamole crémeux et œuf frit.",
+                "img": ""
+            },
+            {
+                "name": "Arepa Bosque Místico",
+                "price": "12.50€",
+                "description": "(Nouveau) Pâte de maïs ancestrale farcie d'un sauté de champignons de saison à l'ail et aux herbes, oignon caramélisé et fromage de chèvre crémeux.",
+                "img": ""
             }
         ]
     },
@@ -378,25 +397,25 @@
         "title2": "",
         "Ensaladas": [
             {
-                "title": "Salades",
+                "title": "Salades fraîches de l'Âme",
                 "id": "4-1"
             },
             {
-                "name": "Au Poulet",
+                "name": "Guerrera (Au Poulet)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Mélange de laitues, légumes de saison et poulet grillé mariné aux herbes. Simple et protéinée.",
                 "img": "/ensalada-pollo.png"
             },
             {
-                "name": "Au Thon",
+                "name": "Oceánica (Au Thon)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Mix de feuilles vertes, thon, oignon rouge, maïs et tomates cerises. Saveur de la mer avec la fraîcheur du potager.",
                 "img": "/ensalada-atun.png"
             },
             {
-                "name": "Végétale",
+                "name": "Arcoíris (Végétale)",
                 "price": "9.50€",
-                "description": "",
+                "description": "Salade 100% végétale avec sélection de feuilles vertes, tomates, carotte râpée, betterave, avocat et graines toastées.",
                 "img": ""
             },
             {
@@ -466,7 +485,7 @@
                 "img": ""
             },
             {
-                "name": "Avec Fromage et Banane Plantain Frite",
+                "name": "Au Fromage et Plantain Frit",
                 "price": "6.00€",
                 "description": "",
                 "img": ""
@@ -474,19 +493,19 @@
             {
                 "name": "Pabellón",
                 "price": "8.00€",
-                "description": "Empanada géante, PAS disponible en version pastelito",
+                "description": "Empanada géante, NON disponible en version pastelito",
                 "img": ""
             },
             {
                 "name": "Pizza",
                 "price": "7.50€",
-                "description": "Sauce Bolognaise, jambon et fromage.",
+                "description": "Sauce bolognaise, jambon et fromage.",
                 "img": ""
             },
             {
                 "name": "Domino",
                 "price": "6.00€",
-                "description": "Caraotas et fromage.",
+                "description": "Haricots noirs et fromage.",
                 "img": ""
             }
         ],
@@ -498,7 +517,7 @@
             {
                 "name": "Soupe Vénézuélienne",
                 "price": "10.50€",
-                "description": "Soupe préparée avec beaucoup d'amour, contient des légumes, du bœuf ou du poulet, consultez le serveur pour connaître le type de soupe disponible aujourd'hui",
+                "description": "Soupe faite avec beaucoup d'affection, contient légumes, bœuf ou poulet, renseignez-vous auprès du serveur sur le type de soupe du jour",
                 "img": ""
             }
         ],
@@ -510,7 +529,7 @@
             {
                 "name": "Mini Arepas Gourmet",
                 "price": "18.00€",
-                "description": "Pour ceux qui veulent essayer plusieurs arepas à la fois sans être trop rassasiés. Choisissez 2 saveurs de la carte et créez votre assiette. Ces petites Arepas sont frites",
+                "description": "Pour ceux qui veulent goûter plusieurs arepas à la fois sans être trop rassasiés. Choisissez 2 saveurs de la carte et composez votre plat. Ces mini-arepas sont frites.",
                 "img": ""
             }
         ]
@@ -537,13 +556,13 @@
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/dce9f695698f9e869ba6281bfa471342/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Confiture de Lait",
+                "name": "Dulce de Leche",
                 "price": "6.50€",
                 "description": "",
                 "img": "https://tb-static.uber.com/prod/image-proc/processed_images/0b35c761759386057050ae9db7cfa9da/7f4ae9ca0446cbc23e71d8d395a98428.jpeg"
             },
             {
-                "name": "Confiture de Lait et Banane",
+                "name": "Dulce de Leche et Banane",
                 "price": "6.50€",
                 "description": "",
                 "img": ""
@@ -581,7 +600,7 @@
             {
                 "name": "Tequeños",
                 "price": "11.50€",
-                "description": "Tequeños avec Fromage et Nutella",
+                "description": "Tequeños au Fromage et Nutella",
                 "img": ""
             }
         ],
@@ -610,12 +629,12 @@
             {
                 "name": "Maracuyito",
                 "price": "7.50€",
-                "description": "Cocktail typique du Venezuela Recommandé! Jus d'orange + rhum + fruit de la passion"
+                "description": "Cocktail typique du Venezuela Recommandé ! Jus d'orange + rhum + fruit de la passion"
             },
             {
                 "name": "Piña Colada",
                 "price": "7.50€",
-                "description": "Rhum + coco + malibu + jus d'ananas"
+                "description": "Rhum + noix de coco + malibu + jus d'ananas"
             },
             {
                 "name": "Rosana",
@@ -638,9 +657,9 @@
                 "description": "Vin rouge + coca cola"
             },
             {
-                "name": "Paperon",
+                "name": "Papelon",
                 "price": "7.00€",
-                "description": "Eau + rhum + panela + citron pressé. Recommandé! Super frais et naturel"
+                "description": "Eau + rhum + panela + citron pressé. Recommandé ! Super frais et naturel"
             },
             {
                 "name": "Daiquiri",
@@ -650,7 +669,7 @@
             {
                 "name": "Michelada",
                 "price": "6.00€",
-                "description": "Jus de citron pressé, bière et sel sur le bord"
+                "description": "Jus de citron pressé, bière et sel sur le bord du verre"
             }
         ],
         "Vinos": [
@@ -688,7 +707,7 @@
                 "price": "3.20€"
             },
             {
-                "name": "Amstel Sans Alcool Torréfiée",
+                "name": "Amstel Sans Alcool Grillée",
                 "price": "3.00€"
             },
             {
@@ -696,11 +715,11 @@
                 "price": "3.00€"
             },
             {
-                "name": "Águila non Filtrée",
+                "name": "Águila Non Filtrée",
                 "price": "3.50€"
             },
             {
-                "name": "18/70 'La Blonde'",
+                "name": "18/70 'La Rubia'",
                 "price": "3.50€"
             },
             {
@@ -712,25 +731,25 @@
                 "price": "3.50€"
             },
             {
-                "name": "Bière sans Gluten",
+                "name": "Bière Sans Gluten",
                 "price": "3.50€"
             },
             {
                 "name": "Demi (Águila ou Radler)",
-                "price": "2.25€"
+                "price": "2.50€"
             },
             {
-                "name": "Petit Pichet (Águila ou Radler)",
+                "name": "Jarrita (Águila ou Radler)",
                 "price": "3.40€"
             },
             {
-                "name": "Grand Pichet (Águila ou Radler)",
+                "name": "Jarre (Águila ou Radler)",
                 "price": "3.80€"
             }
         ],
         "Refresco": [
             {
-                "title": "Sodas",
+                "title": "Soda",
                 "id": "6-4"
             },
             {
@@ -758,11 +777,11 @@
         ],
         "Papelon con Limon": [
             {
-                "title": "Papelón au Citron",
+                "title": "Papelon con Limon",
                 "id": "6-6"
             },
             {
-                "name": "Papelón au Citron",
+                "name": "Papelon con Limon",
                 "price": "3.60€"
             }
         ]
