@@ -4,26 +4,31 @@ import Star from "../../assets/Wheel/star.png";
 
 <div class="popup">
     <header class="popup__header">
-        <h1 class="popup__header__title">¡HAS GANADO: <span class="popup__header__title__product-winner"></span>!</h1>
+        <h1 class="popup__header__title">
+            ¡HAS GANADO: <span class="popup__header__title__product-winner"
+            ></span>!
+        </h1>
         <p class="popup__header__txt">
-             Entra en el restaurante y enseñale este codigo a<br /> nuestro personal:
+            Entra en el restaurante y enseñale este codigo a<br /> nuestro personal:
         </p>
     </header>
     <button type="button" class="popup__btn">
         <p class="popup__btn__code"></p>
     </button>
+    <p class="popup__disclaimer">
+        * Aplica para personas presentes dentro del restaurante
+    </p>
 </div>
-
 
 <style lang="scss">
     .popup {
         width: 666px;
         height: 415px;
         position: absolute;
-        border: 9px solid #FF9500;
+        border: 9px solid #ff9500;
         border-radius: 56px;
         z-index: 2;
-        background-color: #3E2A2A;
+        background-color: #3e2a2a;
         color: #fff;
         display: flex;
         flex-direction: column;
@@ -41,8 +46,8 @@ import Star from "../../assets/Wheel/star.png";
                 font-size: 77px;
                 text-align: center;
 
-                &__product-winner{
-                    color: #FF9500;
+                &__product-winner {
+                    color: #ff9500;
                 }
             }
 
@@ -62,7 +67,7 @@ import Star from "../../assets/Wheel/star.png";
 
         &__btn {
             background: transparent;
-            border: 3px solid #FF9500;
+            border: 3px solid #ff9500;
             border-radius: 39.5px;
             width: 338px;
             height: 57px;
@@ -74,12 +79,21 @@ import Star from "../../assets/Wheel/star.png";
             color: #7b4902;
             font-weight: 500;
 
-            &__code{
-                font-family: 'Bebas Neue', sans-serif;
-                color: #FF9500;
+            &__code {
+                font-family: "Bebas Neue", sans-serif;
+                color: #ff9500;
                 font-size: 30px;
                 font-weight: bold;
             }
+        }
+
+        &__disclaimer {
+            font-family: "Poppins", sans-serif;
+            font-weight: 300;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            letter-spacing: 0.02em;
         }
     }
 </style>
