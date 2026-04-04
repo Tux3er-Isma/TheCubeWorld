@@ -606,8 +606,8 @@ import bigStar from "../../assets/Wheel/big-star.png";
         return e;
     })();
     // Connecting to GoogleSheets DataBase
-    let part1 = "AKfycbykwzLi7tCzDkqnmuk45tFaRDKfo";
-    let part2 = "_dzU9xzFLRK2jsSI4St-TcfMLXLg9-Kz_q8EClBmg";
+    let part1 = "AKfycbwZsSUcpV-Bx6c-97qz1sWJw0Oqac3-Gqru6vPKWlX1vDG8XGwwX3yg6";
+    let part2 = "_kaYl84M9dNQA";
     const GOOGLE_SCRIPT_URL = `https://script.google.com/macros/s/${part1 + part2}/exec`;
 
     // Función para obtener datos iniciales del servidor
@@ -1015,16 +1015,28 @@ import bigStar from "../../assets/Wheel/big-star.png";
             let googleSheetsStars;
             let googleSheetsSpinned;
 
+            // DEBUG
+            console.log("=== DEBUG WHEEL ===");
+            console.log("googleName del usuario:", googleName);
+            console.log("googleSheetsData:", googleSheetsData);
+
             // Proceso de datos - ahora trabajamos directamente con arrays
             let foundMatch = false; // Flag to track if we found any match
+            let rowsToMark = []; // Nombres de filas a marcar como spinned=false
+
+            // Normalización: quitar acentos, espacios extra, y comparar en minúsculas
+            const normalizeString = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, " ");
 
             // Iteramos sobre los datos que ahora son arrays
-            googleSheetsData.forEach((dataArray) => {
+            googleSheetsData.forEach((dataArray, index) => {
                 // Verificar que el array tenga al menos 2 elementos
                 if (Array.isArray(dataArray) && dataArray.length >= 2) {
                     googleSheetsName = dataArray[0]; // Nombre en posición 0
                     googleSheetsStars = parseInt(dataArray[1], 10); // Estrellas en posición 1
                     googleSheetsSpinned = dataArray[2];
+
+                    // DEBUG
+                    console.log(`Row ${index}: nombre="${googleSheetsName}", stars=${googleSheetsStars}, spinned=${googleSheetsSpinned} (tipo: ${typeof googleSheetsSpinned})`);
 
                     // Verificar que las estrellas sean un número válido
                     if (isNaN(googleSheetsStars)) {
@@ -1035,68 +1047,18 @@ import bigStar from "../../assets/Wheel/big-star.png";
                     }
 
                     //Verificamos si el nombre de la reseña coincide con el nombre del usuario
-                    if (googleName == googleSheetsName.toLowerCase()) {
+                    const normalizedGoogleName = normalizeString(googleName);
+                    const normalizedSheetName = normalizeString(googleSheetsName);
+
+                    if (normalizedGoogleName === normalizedSheetName) {
                         console.log(
                             `Usuario encontrado: ${googleSheetsName} con ${googleSheetsStars} estrellas`,
                         );
-                        const nameToDelete = googleSheetsName;
                         foundMatch = true; // Set the flag to true when found
-                        let confetti = new Confetti("popup__btn-play");
-                        if (googleSheetsSpinned == true) {
-                            spin.addEventListener(
-                                "click",
-                                () => {
-                                    congratulationsPopup.style.animation =
-                                        "popup 1s forwards";
-                                    congratulationsPopup.style.zIndex = "2";
-                                    playBtn.addEventListener("click", () => {
-                                        congratulationsPopup.style.animation =
-                                            "revert-popup 1s forwards";
-                                        congratulationsPopup.style.zIndex =
-                                            "-1";
-                                        // Pass in the id of an element
 
-                                        // Edit given parameters
-                                        confetti.setCount(75);
-                                        confetti.setSize(1);
-                                        confetti.setPower(25);
-                                        confetti.setFade(false);
-                                        confetti.destroyTarget(true);
-                                        spin.addEventListener("click", () => {
-                                            setupSpin();
-                                            // audio.play();
-                                            //Funcion para eliminar el usuario de la base de datos
-                                            async function deleteUser() {
-                                                try {
-                                                    const response =
-                                                        await fetch(
-                                                            `https://script.google.com/macros/s/AKfycbwAwewOmRX-KxDbfwVcSHHiZgpCEkv7yAgC2fVw5O2hXu-OUyVZRv92hVSo2JjoJDhI8A/exec?action=marcarSpinnedFalse&nombre=${nameToDelete}`,
-                                                            {
-                                                                method: "GET",
-                                                                mode: "cors",
-                                                            },
-                                                        );
-                                                    console.log(
-                                                        `Usuario eliminado. Status: ${response.status}`,
-                                                    );
-                                                } catch (error) {
-                                                    console.error(
-                                                        "Error al eliminar usuario",
-                                                        error,
-                                                    );
-                                                }
-                                            }
-                                            deleteUser();
-                                        });
-                                    });
-                                },
-                                { once: true },
-                            );
-                        } else {
-                            spin.addEventListener("click", () => {
-                                timePopup.style.animation = "popup 1s forwards";
-                                timePopup.style.zIndex = "2";
-                            });
+                        // Guardar las filas a marcar (evitar duplicados)
+                        if (!rowsToMark.includes(googleSheetsName)) {
+                            rowsToMark.push(googleSheetsName);
                         }
                     }
                 } else {
@@ -1104,12 +1066,80 @@ import bigStar from "../../assets/Wheel/big-star.png";
                 }
             });
 
+            console.log("foundMatch:", foundMatch);
+            console.log("rowsToMark:", rowsToMark);
+
             // Solo ejecutar si no se encontró ninguna coincidencia
             if (!foundMatch) {
                 spin.addEventListener("click", () => {
                     errorPopup.style.animation = "popup 1s forwards";
                     errorPopup.style.zIndex = "2";
                 }); // Se ejecutará solo una vez
+            } else {
+                // Hay coincidencia - verificar si puede girar ANTES de marcar
+                let canSpin = false;
+                console.log("=== CHECKING CAN SPIN ===");
+                console.log("googleName (lowercase):", googleName);
+                for (const dataArray of googleSheetsData) {
+                    if (Array.isArray(dataArray) && dataArray.length >= 2) {
+                        const sheetName = dataArray[0];
+                        const sheetSpinned = dataArray[2];
+                        console.log(`Comparando: sheetName="${sheetName}" (normalized: ${normalizeString(sheetName)}) === googleName="${googleName}" (normalized: ${normalizeString(googleName)}) | sheetSpinned=${sheetSpinned} (tipo: ${typeof sheetSpinned})`);
+                        // Comparar tanto string "true" como boolean true
+                        if (normalizeString(sheetName) === normalizeString(googleName) && (sheetSpinned == true || sheetSpinned == "true")) {
+                            console.log("¡CAN SPIN ES TRUE!");
+                            canSpin = true;
+                            break;
+                        }
+                    }
+                }
+                console.log("canSpin final:", canSpin);
+
+                let confetti = new Confetti("popup__btn-play");
+                if (canSpin) {
+                    // Configurar popup de congratulations
+                    spin.addEventListener(
+                        "click",
+                        () => {
+                            congratulationsPopup.style.animation =
+                                "popup 1s forwards";
+                            congratulationsPopup.style.zIndex = "2";
+                            playBtn.addEventListener("click", () => {
+                                congratulationsPopup.style.animation =
+                                    "revert-popup 1s forwards";
+                                congratulationsPopup.style.zIndex = "-1";
+                                confetti.setCount(75);
+                                confetti.setSize(1);
+                                confetti.setPower(25);
+                                confetti.setFade(false);
+                                confetti.destroyTarget(true);
+                                // Cuando el usuario confirma, marcar las filas y luego girar
+                                spin.addEventListener("click", async () => {
+                                    setupSpin();
+                                    // Marcar TODAS las filas con este nombre como spinned=false
+                                    for (const name of rowsToMark) {
+                                        try {
+                                            await fetch(
+                                                `https://script.google.com/macros/s/${part1 + part2}/exec?action=marcarSpinnedFalse&nombre=${name}`,
+                                                { method: "GET", mode: "cors" },
+                                            );
+                                            console.log(`Fila de ${name} marcada como spinned=false`);
+                                        } catch (error) {
+                                            console.error(`Error al marcar ${name}:`, error);
+                                        }
+                                    }
+                                });
+                            });
+                        },
+                        { once: true },
+                    );
+                } else {
+                    // No puede girar - ya giró hoy
+                    spin.addEventListener("click", () => {
+                        timePopup.style.animation = "popup 1s forwards";
+                        timePopup.style.zIndex = "2";
+                    });
+                }
             }
         }
     }

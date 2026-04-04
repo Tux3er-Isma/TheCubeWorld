@@ -706,8 +706,8 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
         return e;
     })();
     // Connecting to GoogleSheets DataBase
-    let mPart1 = "AKfycbykwzLi7tCzDkqnmuk45tFaRDKfo";
-    let mPart2 = "_dzU9xzFLRK2jsSI4St-TcfMLXLg9-Kz_q8EClBmg";
+    let mPart1 = "AKfycbwZsSUcpV-Bx6c-97qz1sWJw0Oqac3-Gqru6vPKWlX1vDG8XGwwX3yg6";
+    let mPart2 = "_kaYl84M9dNQA";
     const mGOOGLE_SCRIPT_URL = `https://script.google.com/macros/s/${mPart1 + mPart2}/exec`;
 
     // Función para obtener datos iniciales del servidor
@@ -1188,6 +1188,10 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
 
             // Proceso de datos - ahora trabajamos directamente con arrays
             let mFoundMatch = false; // Flag to track if we found any match
+            let mRowsToMark = []; // Nombres de filas a marcar como spinned=false
+
+            // Normalización: quitar acentos, espacios extra, y comparar en minúsculas
+            const normalizeString = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, " ");
 
             // Iteramos sobre los datos que ahora son arrays
             mGoogleSheetsData.forEach((mDataArray) => {
@@ -1206,68 +1210,18 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                     }
 
                     //Verificamos si el nombre de la reseña coincide con el nombre del usuario
-                    if (mGoogleName == mGoogleSheetsName.toLowerCase()) {
+                    const normalizedGoogleName = normalizeString(mGoogleName);
+                    const normalizedSheetName = normalizeString(mGoogleSheetsName);
+
+                    if (normalizedGoogleName === normalizedSheetName) {
                         console.log(
                             `Usuario encontrado: ${mGoogleSheetsName} con ${mGoogleSheetsStars} estrellas`,
                         );
-                        const mNameToDelete = mGoogleSheetsName;
-                        let mConfetti = new Confetti("m-popup__btn-play");
                         mFoundMatch = true; // Set the flag to true when found
 
-                        if (mGoogleSheetsSpinned == true) {
-                            mSpin.addEventListener(
-                                "click",
-                                () => {
-                                    mCongratulationsPopup.style.animation =
-                                        "m-popup 1s forwards";
-                                    mCongratulationsPopup.style.zIndex = "2";
-                                    mPlayBtn.addEventListener("click", () => {
-                                        mCongratulationsPopup.style.animation =
-                                            "m-revert-popup 1s forwards";
-                                        mCongratulationsPopup.style.zIndex =
-                                            "-1";
-                                        mConfetti.setCount(75);
-                                        mConfetti.setSize(1);
-                                        mConfetti.setPower(25);
-                                        mConfetti.setFade(false);
-                                        mConfetti.destroyTarget(true);
-                                        mSpin.addEventListener("click", () => {
-                                            mSetupSpin();
-
-                                            //Funcion para eliminar el usuario de la base de datos
-                                            async function mDeleteUser() {
-                                                try {
-                                                    const mResponse =
-                                                        await fetch(
-                                                            `https://script.google.com/macros/s/AKfycbwAwewOmRX-KxDbfwVcSHHiZgpCEkv7yAgC2fVw5O2hXu-OUyVZRv92hVSo2JjoJDhI8A/exec?action=marcarSpinnedFalse&nombre=${mNameToDelete}`,
-                                                            {
-                                                                method: "GET",
-                                                                mode: "cors",
-                                                            },
-                                                        );
-
-                                                    console.log(
-                                                        `Usuario eliminado. Status: ${mResponse.status}`,
-                                                    );
-                                                } catch (mError) {
-                                                    console.error(
-                                                        "Error al eliminar usuario",
-                                                        mError,
-                                                    );
-                                                }
-                                            }
-                                            mDeleteUser();
-                                        });
-                                    });
-                                },
-                                { once: true },
-                            );
-                        } else {
-                            mSpin.addEventListener("click", () => {
-                                mTimePopup.style.animation =
-                                    "popup 1s forwards";
-                                mTimePopup.style.zIndex = "2";
-                            });
+                        // Guardar las filas a marcar (evitar duplicados)
+                        if (!mRowsToMark.includes(mGoogleSheetsName)) {
+                            mRowsToMark.push(mGoogleSheetsName);
                         }
                     }
                 } else {
@@ -1281,6 +1235,65 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                     mErrorPopup.style.animation = "m-popup 1s forwards";
                     mErrorPopup.style.zIndex = "2";
                 });
+            } else {
+                // Hay coincidencia - verificar si puede girar ANTES de marcar
+                let mCanSpin = false;
+                for (const dataArray of mGoogleSheetsData) {
+                    if (Array.isArray(dataArray) && dataArray.length >= 2) {
+                        const sheetName = dataArray[0];
+                        const sheetSpinned = dataArray[2];
+                        if (normalizeString(sheetName) === normalizeString(mGoogleName) && (sheetSpinned == true || sheetSpinned == "true")) {
+                            mCanSpin = true;
+                            break;
+                        }
+                    }
+                }
+
+                let mConfetti = new Confetti("m-popup__btn-play");
+                if (mCanSpin) {
+                    // Configurar popup de congratulations
+                    mSpin.addEventListener(
+                        "click",
+                        () => {
+                            mCongratulationsPopup.style.animation =
+                                "m-popup 1s forwards";
+                            mCongratulationsPopup.style.zIndex = "2";
+                            mPlayBtn.addEventListener("click", () => {
+                                mCongratulationsPopup.style.animation =
+                                    "m-revert-popup 1s forwards";
+                                mCongratulationsPopup.style.zIndex = "-1";
+                                mConfetti.setCount(75);
+                                mConfetti.setSize(1);
+                                mConfetti.setPower(25);
+                                mConfetti.setFade(false);
+                                mConfetti.destroyTarget(true);
+                                // Cuando el usuario confirma, marcar las filas y luego girar
+                                mSpin.addEventListener("click", async () => {
+                                    mSetupSpin();
+                                    // Marcar TODAS las filas con este nombre como spinned=false
+                                    for (const name of mRowsToMark) {
+                                        try {
+                                            await fetch(
+                                                `https://script.google.com/macros/s/${mPart1 + mPart2}/exec?action=marcarSpinnedFalse&nombre=${name}`,
+                                                { method: "GET", mode: "cors" },
+                                            );
+                                            console.log(`Fila de ${name} marcada como spinned=false`);
+                                        } catch (mError) {
+                                            console.error(`Error al marcar ${name}:`, mError);
+                                        }
+                                    }
+                                });
+                            });
+                        },
+                        { once: true },
+                    );
+                } else {
+                    // No puede girar - ya giró hoy
+                    mSpin.addEventListener("click", () => {
+                        mTimePopup.style.animation = "popup 1s forwards";
+                        mTimePopup.style.zIndex = "2";
+                    });
+                }
             }
         }
     }
