@@ -1032,19 +1032,11 @@ import bigStar from "../../assets/Wheel/big-star.png";
                 // Verificar que el array tenga al menos 2 elementos
                 if (Array.isArray(dataArray) && dataArray.length >= 2) {
                     googleSheetsName = dataArray[0]; // Nombre en posición 0
-                    googleSheetsStars = parseInt(dataArray[1], 10); // Estrellas en posición 1
+                    googleSheetsStars = dataArray[1]; // Estrellas en posición 1 (puede ser número o texto como "FIVE")
                     googleSheetsSpinned = dataArray[2];
 
                     // DEBUG
                     console.log(`Row ${index}: nombre="${googleSheetsName}", stars=${googleSheetsStars}, spinned=${googleSheetsSpinned} (tipo: ${typeof googleSheetsSpinned})`);
-
-                    // Verificar que las estrellas sean un número válido
-                    if (isNaN(googleSheetsStars)) {
-                        console.warn(
-                            `Estrellas inválidas para ${googleSheetsName}: ${dataArray[1]}`,
-                        );
-                        return; // Continuar con el siguiente elemento
-                    }
 
                     //Verificamos si el nombre de la reseña coincide con el nombre del usuario
                     const normalizedGoogleName = normalizeString(googleName);

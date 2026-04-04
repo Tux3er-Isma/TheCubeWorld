@@ -1198,16 +1198,8 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 // Verificar que el array tenga al menos 2 elementos
                 if (Array.isArray(mDataArray) && mDataArray.length >= 2) {
                     mGoogleSheetsName = mDataArray[0]; // Nombre en posición 0
-                    mGoogleSheetsStars = parseInt(mDataArray[1], 10); // Estrellas en posición 1
+                    mGoogleSheetsStars = mDataArray[1]; // Estrellas en posición 1 (puede ser número o texto como "FIVE")
                     mGoogleSheetsSpinned = mDataArray[2];
-
-                    // Verificar que las estrellas sean un número válido
-                    if (isNaN(mGoogleSheetsStars)) {
-                        console.warn(
-                            `Estrellas inválidas para ${mGoogleSheetsName}: ${mDataArray[1]}`,
-                        );
-                        return; // Continuar con el siguiente elemento
-                    }
 
                     //Verificamos si el nombre de la reseña coincide con el nombre del usuario
                     const normalizedGoogleName = normalizeString(mGoogleName);
