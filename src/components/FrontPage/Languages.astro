@@ -2,14 +2,14 @@
 const { flag, link } = Astro.props;
 ---
 
-<a>
+<a href={link}>
     <div class="container language">
-        <img src={flag} class="container__img" alt={link}>
+        <img src={flag} class="container__img" alt={link} />
     </div>
 </a>
 
 <style lang="scss">
-    .container{
+    .container {
         width: 95px;
         height: 95px;
         border-radius: 50%;
@@ -19,7 +19,7 @@ const { flag, link } = Astro.props;
         align-items: center;
         overflow: hidden;
 
-        &__img{
+        &__img {
             width: 100%;
             height: 100%;
             object-fit: cover;
