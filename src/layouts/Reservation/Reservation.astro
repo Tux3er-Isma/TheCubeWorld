@@ -913,6 +913,20 @@ import "@fontsource-variable/antonio";
 		}
 	});
 
+	const quitDays = () =>{
+		const day = new Date(dateInput.value).getDay();
+		if (day === 2 || day === 3) {
+			error.innerHTML = "Lo sentimos, estamos cerrados los lunes y domingos.";
+			errorPopup.style.animation = "appear .4s forwards";
+			setTimeout(() => {
+				errorPopup.style.animation = "disappear 1.5s forwards";
+			}, 2000);
+			dateInput.value = "";
+		}
+	}
+
+	dateInput.addEventListener("change", quitDays);
+
 	// Selecciona el elemento <select>
 
 	// Función para generar opciones de tiempo
