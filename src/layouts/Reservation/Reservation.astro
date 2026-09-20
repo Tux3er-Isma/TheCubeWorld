@@ -867,71 +867,104 @@ import "@fontsource-variable/antonio";
 	dateInput.min = formatDate(today);
 	dateInput.max = formatDate(oneYearLater);
 
-	dateInput.addEventListener("change", () => {
-		const selectedDate = new Date(dateInput.value);
-		const isToday = selectedDate.toDateString() === today.toDateString();
+	const showErrorMsg = (msg) => {
+		error.innerHTML = msg;
+		errorPopup.style.animation = "none";
+		errorPopup.offsetHeight; // trigger reflow
+		errorPopup.style.animation = "appear .4s forwards";
+		setTimeout(() => {
+			errorPopup.style.animation = "disappear 1.5s forwards";
+		}, 2500);
+	};
 
-		if (dateInput.value == formatDate(today)) {
-			console.log(today.getHours() + ":" + today.getMinutes());
-			const generateTimeOptions = () => {
-				let options = "";
-				let startHour = today.getHours() + 1;
-				let endHour = 23.5; // 23:30 como 23.5 en pasos de media hora
+	const getValidHours = (selectedDateStr) => {
+		const isDeLaFont =
+			restaurant.trim().toUpperCase().includes("FONT") ||
+			document.body.dataset.restaurant === "3";
 
-				if (today.getMinutes() < 30) {
-					startHour = today.getHours() + 0.5;
-				} else if (today.getMinutes() >= 30) {
-					startHour = today.getHours() + 1;
-				}
+		let hours = [];
 
-				for (let time = startHour; time <= endHour; time += 0.5) {
-					const hour = Math.floor(time); // Parte entera (horas)
-					const minutes = time % 1 === 0 ? "00" : "30"; // Media hora
-					const formattedTime = `${hour.toString().padStart(2, "0")}:${minutes}`;
-					options += `<option value="${formattedTime}">${formattedTime}</option>`;
-				}
-
-				return options;
-			};
-			hourSelect.innerHTML = generateTimeOptions();
-		} else {
-			const generateTimeOptions = () => {
-				let options = "";
-				let startHour = 10;
-				let endHour = 23.5; // 23:30 como 23.5 en pasos de media hora
-
-				for (let time = startHour; time <= endHour; time += 0.5) {
-					const hour = Math.floor(time); // Parte entera (horas)
-					const minutes = time % 1 === 0 ? "00" : "30"; // Media hora
-					const formattedTime = `${hour.toString().padStart(2, "0")}:${minutes}`;
-					options += `<option value="${formattedTime}">${formattedTime}</option>`;
-				}
-
-				return options;
-			};
-			hourSelect.innerHTML = generateTimeOptions();
+		// Turno de comida: 12:00 a 16:00
+		for (let t = 12; t <= 16; t += 0.5) {
+			hours.push(t);
 		}
-	});
 
-	const quitDays = () =>{
-		const day = new Date(dateInput.value).getDay();
-		if (day === 2 || day === 3) {
-			error.innerHTML = "Lo sentimos, estamos cerrados los lunes y domingos.";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		// Turno de cena: 19:00 a 24:00 (00:00)
+		for (let t = 19; t <= 24; t += 0.5) {
+			hours.push(t);
+		}
+
+		// De La Font: Madrugada 00:30 a 04:00 (0.5 a 4.0)
+		if (isDeLaFont) {
+			for (let t = 0.5; t <= 4; t += 0.5) {
+				hours.push(t);
+			}
+		}
+
+		const formattedHours = hours.map((t) => {
+			let actualTime = t >= 24 ? t - 24 : t;
+			const h = Math.floor(actualTime);
+			const m = t % 1 === 0 ? "00" : "30";
+			return `${h.toString().padStart(2, "0")}:${m}`;
+		});
+
+		// Si la fecha seleccionada es hoy, filtrar las horas pasadas
+		if (selectedDateStr === formatDate(today)) {
+			const currentDecimal = today.getHours() + today.getMinutes() / 60;
+			return formattedHours.filter((timeStr) => {
+				const [hStr, mStr] = timeStr.split(":");
+				let hNum = parseInt(hStr, 10);
+				let mNum = parseInt(mStr, 10);
+				let timeDecimal = hNum + mNum / 60;
+				if (isDeLaFont && hNum <= 4) {
+					timeDecimal += 24;
+				}
+				return timeDecimal > currentDecimal + 0.5;
+			});
+		}
+
+		return formattedHours;
+	};
+
+	const handleDateChange = () => {
+		if (!dateInput.value) {
+			hourSelect.innerHTML = `<option value="" disabled selected>Seleccione una fecha antes</option>`;
+			return;
+		}
+
+		const [yearStr, monthStr, dayStr] = dateInput.value.split("-");
+		const year = parseInt(yearStr, 10);
+		const month = parseInt(monthStr, 10);
+		const day = parseInt(dayStr, 10);
+
+		const dateObj = new Date(year, month - 1, day);
+		const dayOfWeek = dateObj.getDay(); // 0 = Dom, 1 = Lun, 2 = Mar, 3 = Mié, 4 = Jue, 5 = Vie, 6 = Sáb
+
+		const isTuesdayOrWednesday = dayOfWeek === 2 || dayOfWeek === 3;
+		const isSep22 = month === 9 && day === 22;
+
+		if (isTuesdayOrWednesday && !isSep22) {
+			showErrorMsg("Lo sentimos, los restaurantes están cerrados los martes y miércoles.");
 			dateInput.value = "";
+			hourSelect.innerHTML = `<option value="" disabled selected>Seleccione una fecha antes</option>`;
+			return;
 		}
-	}
 
-	dateInput.addEventListener("change", quitDays);
+		const validHours = getValidHours(dateInput.value);
+		if (validHours.length === 0) {
+			showErrorMsg("Lo sentimos, no hay horas disponibles para el día de hoy.");
+			hourSelect.innerHTML = `<option value="" disabled selected>No hay horas disponibles</option>`;
+			return;
+		}
 
-	// Selecciona el elemento <select>
+		let options = `<option value="" disabled selected>Seleccione una hora</option>`;
+		validHours.forEach((h) => {
+			options += `<option value="${h}">${h}</option>`;
+		});
+		hourSelect.innerHTML = options;
+	};
 
-	// Función para generar opciones de tiempo
-
-	// Añadir las opciones al select
+	dateInput.addEventListener("change", handleDateChange);
 
 	closeBtn.addEventListener("click", () => {
 		successPopup.style.display = "none";
@@ -954,68 +987,51 @@ import "@fontsource-variable/antonio";
 		let isValid = true;
 
 		if (nameValue === "" || !nameRegex.test(nameValue)) {
-			error.innerHTML =
-				"El nombre no puede estar vacío y debe contener solo letras.";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+			showErrorMsg("El nombre no puede estar vacío y debe contener solo letras.");
 			isValid = false;
-		} else {
-			isValid = true;
 		}
 
-		if (phoneValue === "" || !phoneRegex.test(phoneValue)) {
-			error.innerHTML =
-				"El número de teléfono no puede estar vacío y debe ser válido";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		if (isValid && (phoneValue === "" || !phoneRegex.test(phoneValue))) {
+			showErrorMsg("El número de teléfono no puede estar vacío y debe ser válido.");
 			isValid = false;
-		} else {
-			isValid = true;
 		}
 
-		if (peopleValue === "" || isNaN(peopleValue) || peopleValue <= 0) {
-			error.innerHTML =
-				"El número de personas debe ser un número válido mayor a 0.";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		if (isValid && (peopleValue === "" || isNaN(peopleValue) || peopleValue <= 0)) {
+			showErrorMsg("El número de personas debe ser un número válido mayor a 0.");
 			isValid = false;
-		} else if (parseInt(peopleValue) > 25) {
-			error.innerHTML = "El número máximo de personas es 25";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		} else if (isValid && parseInt(peopleValue) > 25) {
+			showErrorMsg("El número máximo de personas es 25.");
 			isValid = false;
-		} else {
-			isValid = true;
 		}
 
-		if (dateValue === "") {
-			error.innerHTML = "Debe seleccionar una fecha.";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		if (isValid && dateValue === "") {
+			showErrorMsg("Debe seleccionar una fecha.");
 			isValid = false;
-		} else {
-			isValid = true;
+		} else if (isValid) {
+			const [yearStr, monthStr, dayStr] = dateValue.split("-");
+			const year = parseInt(yearStr, 10);
+			const month = parseInt(monthStr, 10);
+			const day = parseInt(dayStr, 10);
+			const dateObj = new Date(year, month - 1, day);
+			const dayOfWeek = dateObj.getDay();
+			const isTuesdayOrWednesday = dayOfWeek === 2 || dayOfWeek === 3;
+			const isSep22 = month === 9 && day === 22;
+
+			if (isTuesdayOrWednesday && !isSep22) {
+				showErrorMsg("Lo sentimos, los restaurantes están cerrados los martes y miércoles.");
+				isValid = false;
+			}
 		}
 
-		if (timeValue === "") {
-			error.innerHTML = "Debe seleccionar una hora.";
-			errorPopup.style.animation = "appear .4s forwards";
-			setTimeout(() => {
-				errorPopup.style.animation = "disappear 1.5s forwards";
-			}, 2000);
+		if (isValid && timeValue === "") {
+			showErrorMsg("Debe seleccionar una hora.");
 			isValid = false;
-		} else {
-			isValid = true;
+		} else if (isValid) {
+			const validHours = getValidHours(dateValue);
+			if (!validHours.includes(timeValue)) {
+				showErrorMsg("A esa hora no estamos abiertos.");
+				isValid = false;
+			}
 		}
 
 		if (isValid) {
@@ -1049,12 +1065,11 @@ import "@fontsource-variable/antonio";
 					timeInput.value = "";
 					allergyInput.value = "";
 					emailInput.value = "";
-					phoneInput.value = ""
+					phoneInput.value = "";
 				}, 1000);
 			} catch (err) {
 				console.error(err);
 			}
-			// Aquí puedes continuar con el envío del formulario o realizar otra acción.
 		}
 	});
 </script>

@@ -9,8 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/netlify": "^6.1.0",
-    "@astrojs/vercel": "^8.0.6",
+    "@astrojs/netlify": "^8.2.6",
+    "@astrojs/vercel": "^11.0.10",
     "@auth/core": "^0.37.4",
     "@fontsource-variable/antonio": "^5.1.1",
     "@fontsource-variable/outfit": "^5.1.1",
@@ -23,7 +23,7 @@
     "@fontsource/staatliches": "^5.1.1",
     "@supabase/supabase-js": "^2.48.1",
     "@types/nodemailer": "^6.4.17",
-    "astro": "^5.2.5",
+    "astro": "^7.3.3",
     "astro-i18next": "^1.0.0-beta.21",
     "auth-astro": "^4.2.0",
     "nodemailer": "^6.10.0"

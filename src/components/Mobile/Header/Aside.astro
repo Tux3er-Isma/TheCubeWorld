@@ -4,36 +4,46 @@ import Img2 from "../../../assets/Header/slider-1.png";
 ---
 
 <aside class="container">
-    <a href="/choose"><button type="button" class="container__btn">RESERVAR MESA</button></a>
+    <a href="/choose"
+        ><button type="button" class="container__btn">RESERVAR MESA</button></a
+    >
     <div class="container__part">
-        <img src={Img1.src} class="container__part__img container__part__img--1">
-        <video class="container__part__img container__part__img--2" autoplay muted loop playsinline>
-            <source src="/thecubeday.mp4" type="video/mp4">
+        <img
+            src={Img1.src}
+            class="container__part__img container__part__img--1"
+        />
+        <video
+            class="container__part__img container__part__img--2"
+            autoplay
+            muted
+            loop
+            playsinline
+        >
+            <source src="/thecubeday.mp4" type="video/mp4" />
         </video>
     </div>
 </aside>
 
 <style lang="scss">
-    .container{
-
-        &__btn{
+    .container {
+        &__btn {
             width: 100%;
-            font-family: 'Bebas Neue', sans-serif;
-            background-color: #FFA600;
+            font-family: "Bebas Neue", sans-serif;
+            background-color: #ffa600;
             color: #090909;
             font-size: 63px;
         }
 
-        &__part{
+        &__part {
             margin-top: 20px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
 
-            &__img{
+            &__img {
                 object-fit: cover;
 
-                &--1{
+                &--1 {
                     width: 321px;
                     height: 301px;
                     position: absolute;
@@ -42,10 +52,10 @@ import Img2 from "../../../assets/Header/slider-1.png";
                     touch-action: none;
                 }
 
-                &--2{
+                &--2 {
                     width: 360px;
                     height: 226px;
-                    border: 7px solid #603B2A;
+                    border: 7px solid #603b2a;
                     border-radius: 23px;
                     transform: translateX(130px);
                     z-index: 1;
@@ -63,10 +73,12 @@ import Img2 from "../../../assets/Header/slider-1.png";
     let ismDragging = false;
 
     document.addEventListener("DOMContentLoaded", () => {
-        const card = document.querySelector('.container__part__img--1');
+        const card = document.querySelector(".container__part__img--1");
 
         if (!card) {
-            console.error("No se encontró el elemento .container__part__img--1");
+            console.error(
+                "No se encontró el elemento .container__part__img--1",
+            );
             return;
         }
 
@@ -95,7 +107,7 @@ import Img2 from "../../../assets/Header/slider-1.png";
                 document.addEventListener("mouseup", endDrag);
             }
 
-            card.style.cursor = 'grabbing';
+            card.style.cursor = "grabbing";
         }
 
         function dragMove(e) {
@@ -117,8 +129,8 @@ import Img2 from "../../../assets/Header/slider-1.png";
             // Calcula las nuevas coordenadas
             const top = card.offsetTop + newmY;
             const left = card.offsetLeft + newmX;
-            if (left > 70){
-                left -= 100
+            if (left > 70) {
+                left -= 100;
             }
 
             // Aplica las nuevas coordenadas al elemento
@@ -129,7 +141,7 @@ import Img2 from "../../../assets/Header/slider-1.png";
         function endDrag(e) {
             ismDragging = false;
 
-            card.style.cursor = 'grab';
+            card.style.cursor = "grab";
 
             // Quita los eventos globales
             document.removeEventListener("mousemove", dragMove);
