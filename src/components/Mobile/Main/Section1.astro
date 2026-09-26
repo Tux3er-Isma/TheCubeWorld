@@ -80,13 +80,31 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
         </div>
     </article>
     <article class="section__article section__article--3">
-        <a href="/frontPage"><button class="section__article__btn">
-            <img src={Leafs.src} class="section__article__btn__leafs" />
-            <h2 class="section__article__btn__title">VER CARTA</h2>
-            <i
+        <div class="section__article__indicator">
+            <img
+                src="/assets/carta_arrow.png"
+                alt="Flecha"
+                class="section__article__indicator__arrow"
+            />
+            <img
+                src="/assets/carta_text.png"
+                alt="Haz clic aquí"
+                class="section__article__indicator__text"
+            />
+        </div>
+        <a href="/frontPage">
+            <button class="section__article__btn">
+                <img
+                    src={Leafs.src}
+                    class="section__article__btn__leafs"
+                    alt="Hojas decorativas"
+                />
+                <h2 class="section__article__btn__title">VER CARTA</h2>
+                <i
                     class="fa-solid fa-arrow-up-right-from-square section__article__btn__icon"
                 ></i>
-        </button></a>
+            </button>
+        </a>
     </article>
 </section>
 
@@ -110,6 +128,36 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
 
             &--3 {
                 margin-left: 0px;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            &__indicator {
+                display: flex;
+                align-items: flex-end;
+                justify-content: flex-end;
+                width: 357.43px;
+                padding-right: 10px;
+                margin-bottom: 2px;
+                z-index: 2;
+
+                &__arrow {
+                    width: 140px;
+                    height: auto;
+                    object-fit: contain;
+                    transform: translateY(6px);
+                    transform: translateX(35px);
+                }
+
+                &__text {
+                    width: 195px;
+                    height: auto;
+                    object-fit: contain;
+                    transform: rotate(-5deg);
+                    transform: translateY(-10px);
+                }
             }
 
             &__title {
@@ -174,10 +222,14 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
                 border-radius: 0px 34px 0px 0px;
                 justify-content: end;
 
-                &__leafs{
+                &__leafs {
                     position: absolute;
-                    top: -20px;
-                    left: -20px;
+                    top: -15px;
+                    left: -15px;
+                    width: 110px;
+                    height: auto;
+                    z-index: 5;
+                    pointer-events: none;
                 }
 
                 &__title {
@@ -194,7 +246,7 @@ import ImgLoader from "../../Loaders/ImgLoader.astro";
                     width: 200px;
                 }
 
-                &__icon{
+                &__icon {
                     font-size: 28.23px;
                     color: #fff;
                     margin-right: 20px;
