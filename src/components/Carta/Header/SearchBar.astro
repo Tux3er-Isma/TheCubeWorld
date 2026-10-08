@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     aside.style.display = "block";
                 });
                 section.querySelectorAll(".section__main__aside__card-container").forEach(container => {
-                    container.style.display = "block";
+                    container.style.removeProperty("display");
                 });
                 section.querySelectorAll(".dish-card").forEach(card => {
                     card.style.display = "flex";

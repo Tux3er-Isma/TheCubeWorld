@@ -51,7 +51,7 @@ const sectionArr = Object.values(section);
 <style lang="scss">
     .section {
         &__header {
-            margin-top: 60px;
+            margin-top: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -67,10 +67,9 @@ const sectionArr = Object.values(section);
                 font-family: "Holtwood One SC", serif;
                 color: #fff;
                 text-align: center;
-                width: 70vw;
-                line-height: 37px;
-                padding-top: 20px;
-                padding-bottom: 20px;
+                width: auto;
+                line-height: 1.1;
+                padding: 16px 0;
 
                 &__span{
                     margin-top: 5px;
@@ -81,22 +80,24 @@ const sectionArr = Object.values(section);
         }
 
         &__main {
-            margin-top: 20px;
+            margin-top: 12px;
 
             &__aside {
                 &__title {
-                    color: #fff;
-                    font-family: "Bebas Neue", sans-serif;
-                    font-size: 35px;
-                    text-align: center;
-                    margin-top: 0px;
-                    margin-bottom: 0px;
-                    padding-top: 25px;
-                    padding-bottom: 20px;
+                    color: #2d2925;
+                    font-family: "Poppins", sans-serif;
+                    font-weight: 700;
+                    font-size: clamp(20px, 2vw, 28px);
+                    text-align: left;
+                    margin: 0;
+                    padding: 22px 4px 14px;
+                    text-transform: uppercase;
                 }
 
                 &__card-container{
-                    overflow: hidden;
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 16px;
                 }
             }
         }
@@ -112,6 +113,25 @@ const sectionArr = Object.values(section);
                     width: 50px;
                     height: 50px;
                 }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 760px) {
+        .section {
+            &__header {
+                margin-top: 28px;
+                border-radius: 12px;
+                padding: 0 12px;
+
+                &__icon { width: 46px; height: 46px; }
+
+                &__title { font-size: 25px; }
+            }
+
+            &__main__aside__card-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
             }
         }
     }
