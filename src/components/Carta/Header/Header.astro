@@ -9,7 +9,7 @@ import Aside from "./Aside.astro";
 <header class="header">
     <Nav txt={txt} itemsArr={itemsArr} titlePlate={titlePlate} />
     <h1 class="header__title">{title}</h1>
-    <div class="header__video-container" aria-hidden="true">
+    <div class="header__video-container">
         <img
             src={Leafs.src}
             alt="TheCubeWorld"
@@ -26,14 +26,22 @@ import Aside from "./Aside.astro";
 <style lang="scss">
     .header {
         &__title {
-            display: none;
+            padding-top: 140px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            color: #fff;
             font-family: "Bebas Neue";
             font-size: 87.69px;
             text-align: center;
         }
 
         &__video-container {
-            display: none;
+            width: 100vw;
+            height: 434px;
+            position: relative;
+            z-index: 1;
+            border-top: 5px solid #FFA500;
+            border-bottom: 5px solid #FFA500;
 
             &__leafs {
                 width: 308px;
@@ -64,4 +72,9 @@ import Aside from "./Aside.astro";
         }
     }
 
+    @media only screen and (min-width: 900px){
+        .header{
+            display: none;
+        }
+    }
 </style>

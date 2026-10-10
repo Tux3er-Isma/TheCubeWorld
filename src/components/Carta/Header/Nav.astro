@@ -29,22 +29,22 @@ import Plate from "../Plate/Plate.astro";
     .nav {
         position: fixed;
         z-index: 2;
-        top: 0;
-        width: 100%;
-        background: rgba(255, 252, 247, .97);
-        box-shadow: 0 2px 12px rgba(51, 40, 27, .12);
-        border-bottom: 1px solid #e6ddd1;
+        background: rgba(0, 0, 0, 0.51);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(15.1px);
+        -webkit-backdrop-filter: blur(15.1px);
+        border: 1px solid rgba(0, 0, 0, 0.17);
 
         &__part {
             width: 100vw;
-            height: 58px;
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: space-evenly;
             background-color: transparent;
 
             &__return {
-                color: #60452f;
+                color: #fff;
                 font-size: 17px;
                 font-weight: bold;
             }

@@ -14,29 +14,12 @@ import Section from "./Section.astro";
 
 <style lang="scss">
     .main {
-        width: min(1440px, 100%);
-        margin: 170px auto 0;
-        padding: 0 24px 64px;
+        margin-top: 80px;
     }
 
-    :global(body) {
-        width: 100% !important;
-        min-height: 100vh !important;
-        height: auto !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        display: block !important;
-        background: #f8f4ed !important;
-    }
-
-    :global(.cs) {
-        display: none !important;
-    }
-
-    @media only screen and (max-width: 640px) {
-        .main {
-            margin-top: 142px;
-            padding: 0 12px 42px;
+    @media only screen and (min-width: 900px){
+        .main{
+            display: none;
         }
     }
 </style>

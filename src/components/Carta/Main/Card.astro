@@ -66,21 +66,12 @@ if (!description) {
 <style lang="scss">
     .card {
         display: flex;
-        height: clamp(200px, 18vw, 230px);
-        padding: 0;
+        border: 1px solid #ddd;
+        padding: 10px;
         align-items: center;
         background-color: #fff;
-        gap: 0;
-        border: 1px solid #e4ded5;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 9px rgba(51, 40, 27, .08);
-        transition: transform .2s ease, box-shadow .2s ease;
-
-        &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(51, 40, 27, .13);
-        }
+        gap: 15px;
+        border: 0.2px solid #55657c30;
 
         @keyframes appear-card{
             0%{
@@ -95,12 +86,12 @@ if (!description) {
 
     .card__part {
         &--1 {
-            align-self: stretch;
-            width: 43%;
-            height: auto;
+            width: 100px;
+            height: 100px;
             display: flex;
             justify-content: center;
             align-items: center;
+            border-radius: 10px;
             overflow: hidden;
 
             &__no-image {
@@ -112,16 +103,15 @@ if (!description) {
             display: flex;
             flex: 1;
             justify-content: space-between;
-            align-items: stretch;
-            gap: 12px;
-            padding: 20px 18px 16px;
+            align-items: center;
         }
 
         &__img {
-            width: 100%;
-            height: 100%;
+            width: 100px;
+            height: 100px;
             object-fit: cover;
             border: none;
+            border-radius: 16px;
         }
 
         &__info-container {
@@ -132,10 +122,8 @@ if (!description) {
             }
 
             &__title {
-                margin: 0 0 7px;
-                font-size: clamp(16px, 1.4vw, 20px);
-                line-height: 1.15;
-                font-weight: 700;
+                font-size: 18px;
+                font-weight: 500;
 
                 &--bold {
                     font-weight: bold;
@@ -143,14 +131,8 @@ if (!description) {
             }
 
             &__txt {
-                margin: 0;
-                font-size: 13px;
-                line-height: 1.45;
-                color: #716a63;
-                display: -webkit-box;
-                -webkit-box-orient: vertical;
-                -webkit-line-clamp: 4;
-                overflow: hidden;
+                font-size: 14px;
+                color: #0000009b;
             }
         }
 
@@ -158,25 +140,22 @@ if (!description) {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            min-width: 52px;
-            justify-content: space-between;
-            gap: 14px;
+            gap: 25px;
 
             &--row {
                 flex-direction: row;
             }
 
             &__price {
-                font-size: 15px;
+                font-size: 16px;
                 font-weight: bold;
-                border-radius: 4px;
-                padding: 5px 7px;
-                white-space: nowrap;
+                border-radius: 7.18px;
+                padding: 5px;
             }
 
             &__btn {
-                width: 29px;
-                height: 29px;
+                width: 30px;
+                height: 30px;
                 border-radius: 50%;
                 font-size: 20px;
                 background-color: #000;
@@ -201,12 +180,6 @@ if (!description) {
                 }
             }
         }
-    }
-
-    @media only screen and (max-width: 430px) {
-        .card { height: 168px; }
-        .card__part--2 { padding: 15px 13px; }
-        .card__part__info-container__txt { font-size: 12px; }
     }
 
     .card[data-card="0"] {;
