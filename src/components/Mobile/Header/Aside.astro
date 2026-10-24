@@ -4,6 +4,18 @@ import Img2 from "../../../assets/Header/slider-1.png";
 ---
 
 <aside class="container">
+    <a
+        class="container__order-link"
+        href="https://cubeworld.revosolo.works/cubeday/online-ordering"
+    >
+        <img
+            class="container__order-link__scooter"
+            src="/images/delivery-scooter.png"
+            alt="Repartidor en moto"
+        />
+        <span>HAZ PEDIDO<br />DESDE CASA</span>
+        <span class="container__order-link__arrow" aria-hidden="true">→</span>
+    </a>
     <a href="/choose"
         ><button type="button" class="container__btn">RESERVAR MESA</button></a
     >
@@ -26,6 +38,56 @@ import Img2 from "../../../assets/Header/slider-1.png";
 
 <style lang="scss">
     .container {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        &__order-link {
+            box-sizing: border-box;
+            min-height: 94px;
+            margin: 0 16px 16px;
+            padding: 12px 18px 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff1d8;
+            color: #603b2a;
+            border: 5px solid #603b2a;
+            border-radius: 28px;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 38px;
+            line-height: 0.88;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            box-shadow: 0 6px 0 #ff9500;
+
+            &__arrow {
+                width: 46px;
+                height: 46px;
+                display: grid;
+                place-items: center;
+                flex: 0 0 auto;
+                background-color: #ff9500;
+                color: #090909;
+                border-radius: 50%;
+                font-family: Arial, sans-serif;
+                font-size: 32px;
+                font-weight: 700;
+            }
+
+            &__scooter {
+                width: 96px;
+                height: 72px;
+                flex: 0 0 auto;
+                object-fit: contain;
+            }
+
+            &:active {
+                transform: translateY(3px);
+                box-shadow: 0 3px 0 #ff9500;
+            }
+        }
+
         &__btn {
             width: 100%;
             font-family: "Bebas Neue", sans-serif;
