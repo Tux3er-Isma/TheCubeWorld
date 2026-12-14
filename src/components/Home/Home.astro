@@ -1,0 +1,118 @@
+---
+import Intro from "./Intro/Intro.astro";
+import Navigation from "./Navigation/Navigation.astro";
+import Hero from "./Hero/Hero.astro";
+import Restaurants from "./Restaurants/Restaurants.astro";
+import Dough from "./Dough/Dough.astro";
+import FAQ from "./FAQ/FAQ.astro";
+import FeaturedMenu from "./FeaturedMenu/FeaturedMenu.astro";
+import WheelPanel from "./WheelPanel/WheelPanel.astro";
+import Contact from "./Contact/Contact.astro";
+import Overlays from "./Overlays/Overlays.astro";
+import "../../styles/home.scss";
+---
+
+<div id="boot">
+    <div class="bx">
+        <div class="bt">The Cube del Alma</div>
+        <div class="bp"><span id="bootPct">0</span>%</div>
+        <div class="bl"><i id="bootBar"></i></div>
+        <div class="be" id="bootErr">No se ha podido cargar la web. Recarga la página.</div>
+    </div>
+</div>
+
+<main class="home-shell">
+    <Intro />
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+    <div class="topline" aria-hidden="true"><i id="topFill"></i></div>
+    <Navigation />
+    <div id="wrap">
+        <div id="track">
+            <Hero />
+            <Restaurants />
+            <Dough />
+            <FAQ />
+            <FeaturedMenu />
+            <WheelPanel />
+            <Contact />
+        </div>
+    </div>
+    <Overlays />
+</main>
+
+<script is:inline>
+    (() => {
+        window.__as = (source) =>
+            "/thecubeday/" + (source === "vid/seq.mp4" ? "vid/day.mp4" : source);
+        window.__homeDisableHorizontalWheel = true;
+
+        const boot = document.getElementById("boot");
+        const bootPct = document.getElementById("bootPct");
+        const bootBar = document.getElementById("bootBar");
+        const bootErr = document.getElementById("bootErr");
+        let loaded = 0;
+        const total = 9;
+
+        const paint = () => {
+            const value = Math.round((loaded / total) * 100);
+            if (bootPct) bootPct.textContent = String(value);
+            if (bootBar) bootBar.style.width = value + "%";
+        };
+
+        const load = (src) =>
+            new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = src;
+                script.onload = () => {
+                    loaded++;
+                    paint();
+                    resolve();
+                };
+                script.onerror = () => reject(new Error(src));
+                document.body.appendChild(script);
+            });
+
+        window.__homeFallback = () => {
+            document.body.classList.add("home-no-runtime");
+            const intro = document.getElementById("intro");
+            if (intro) intro.remove();
+            document.querySelectorAll(".pb").forEach((image) => {
+                image.style.visibility = "visible";
+            });
+            if (boot) boot.remove();
+        };
+
+        const libraries = [
+            "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",
+            "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js",
+            "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js",
+            "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js",
+        ];
+
+        const start = async () => {
+            try {
+                for (const library of libraries) await load(library);
+                await load("/thecubeday/rounded-box.js");
+                await load("/thecubeday/menu.js");
+                await load("/thecubeday/app.js");
+                await load("/thecubeday/faq.js");
+                paint();
+                if (boot) {
+                    boot.style.transition = "opacity .4s";
+                    boot.style.opacity = "0";
+                    setTimeout(() => boot.remove(), 450);
+                }
+            } catch (error) {
+                console.error("No se ha podido cargar la Home", error);
+                if (bootErr) bootErr.style.display = "block";
+                window.__homeFallback();
+            }
+        };
+
+        start();
+    })();
+</script>

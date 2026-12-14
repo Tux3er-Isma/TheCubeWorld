@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Home from "../components/Home/Home.astro";
+---
+
+<Layout title="The Cube del Alma — cocina venezolana en Tarragona">
+	<Fragment slot="head">
+		<meta
+			name="description"
+			content="The Cube Day, The Cube Fusion y The Cube de la Font: arepas hechas al momento, patacones, tequeños y coctelería venezolana en Tarragona. Pide a domicilio o reserva mesa."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Hanken+Grotesk:wght@400..800&display=swap"
+			rel="stylesheet"
+		/>
+	</Fragment>
+	<Home />
+</Layout>

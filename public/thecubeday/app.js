@@ -1,0 +1,2548 @@
+(() => {
+  "use strict";
+  if (!window.gsap || !window.ScrollTrigger || !window.Lenis || !window.THREE) {
+    if (window.__homeFallback) window.__homeFallback();
+    return;
+  }
+  const e = (e, t = document) => t.querySelector(e),
+    t = (e, t = document) => [...t.querySelectorAll(e)],
+    a = () => matchMedia("(max-width: 860px)").matches,
+    o = matchMedia("(pointer:fine)").matches,
+    r = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    n = (e, t, a) => Math.max(t, Math.min(a, e)),
+    i = (e, t, a) => e + (t - e) * a,
+    s = {
+      get(e, t) {
+        try {
+          const a = localStorage.getItem(e);
+          return null == a ? t : JSON.parse(a);
+        } catch (e) {
+          return t;
+        }
+      },
+      set(e, t) {
+        try {
+          localStorage.setItem(e, JSON.stringify(t));
+        } catch (e) {}
+      },
+      del(e) {
+        try {
+          localStorage.removeItem(e);
+        } catch (e) {}
+      },
+    },
+    c = (e) =>
+      null == e ? "Consultar" : e.toFixed(2).replace(".", ",") + " €",
+    l = (e) =>
+      null == e
+        ? "Consultar"
+        : (e % 1 ? e.toFixed(2).replace(".", ",") : e.toFixed(0)) + " €",
+    d = (e) => (window.__as ? window.__as(e) : e);
+  let p;
+  function f(t) {
+    const a = e("#toast");
+    ((a.textContent = t),
+      a.classList.add("show"),
+      clearTimeout(p),
+      (p = setTimeout(() => a.classList.remove("show"), 2200)));
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  const u = "#603b2a",
+    h = `stroke="${u}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`,
+    g = {
+      arepa: `<ellipse cx="100" cy="132" rx="70" ry="28" fill="#f0bd6e" ${h}/>\n    <path d="M36 118c14-16 26-4 36-12s22-10 30 0 22-8 32 0 20-6 30 8" fill="none" stroke="#3a8d3f" stroke-width="12" stroke-linecap="round"/>\n    <path d="M44 120c10 6 22 2 30 6m16-2c12 4 20 0 30 4m14-4c8 2 16 0 22 4" fill="none" stroke="#fff6d6" stroke-width="6" stroke-linecap="round"/>\n    <circle cx="66" cy="110" r="7" fill="#e21b1b"/><circle cx="120" cy="106" r="7" fill="#e21b1b"/><circle cx="148" cy="114" r="6" fill="#e21b1b"/>\n    <g transform="rotate(-7 100 86)"><ellipse cx="100" cy="86" rx="70" ry="30" fill="#f6cf88" ${h}/>\n    <g fill="#a0622d"><circle cx="70" cy="80" r="4"/><circle cx="96" cy="72" r="4"/><circle cx="124" cy="80" r="4"/><circle cx="110" cy="94" r="4"/><circle cx="82" cy="94" r="3"/></g></g>`,
+      empanada: `<path d="M26 136C34 56 166 56 174 136Z" fill="#f2a936" ${h}/>\n    <g fill="#e08a1e" stroke="${u}" stroke-width="3">${[40, 58, 76, 94, 112, 130, 148, 164].map((e) => `<circle cx="${e}" cy="136" r="8"/>`).join("")}</g>\n    <path d="M70 92c8-6 16-6 22 0m14-4c8-4 16-2 20 4" fill="none" stroke="#c97412" stroke-width="5" stroke-linecap="round"/>`,
+      papas: `<g ${h} fill="#ffd23f">\n    <rect x="60" y="40" width="16" height="80" rx="4" transform="rotate(-10 68 80)"/><rect x="84" y="30" width="16" height="90" rx="4"/>\n    <rect x="106" y="36" width="16" height="84" rx="4" transform="rotate(8 114 78)"/><rect x="124" y="46" width="16" height="74" rx="4" transform="rotate(16 132 83)"/></g>\n    <path d="M52 96h96l-12 80H64Z" fill="#e21b1b" ${h}/><path d="M60 118h80" stroke="#fff" stroke-width="8"/>\n    <circle cx="100" cy="146" r="13" fill="#ffd23f" ${h}/>`,
+      nachos: `<g ${h}><path d="M40 150 70 70l40 70Z" fill="#ffc83d"/><path d="M84 150l36-90 36 88Z" fill="#ffb21f"/><path d="M60 160l50-60 34 64Z" fill="#ffd45e"/></g>\n    <path d="M64 120c10 8 18-6 28 4s20-4 30 6 18-2 24 6" fill="none" stroke="#ff9500" stroke-width="10" stroke-linecap="round"/>\n    <circle cx="100" cy="100" r="8" fill="#3a8d3f"/><circle cx="132" cy="112" r="6" fill="#e21b1b"/>`,
+      ensalada: `<g fill="#46a957" ${h}><circle cx="72" cy="92" r="22"/><circle cx="104" cy="80" r="24"/><circle cx="134" cy="94" r="20"/></g>\n    <circle cx="90" cy="100" r="10" fill="#e21b1b" ${h}/><circle cx="122" cy="104" r="9" fill="#ffd23f" ${h}/>\n    <path d="M30 104h140a70 64 0 0 1-140 0Z" fill="#fff" ${h}/><path d="M50 128h100" stroke="#ff9500" stroke-width="6" stroke-linecap="round"/>`,
+      sopa: `<path d="M74 66c-8-12 8-18 0-30m26 30c-8-12 8-18 0-30m26 30c-8-12 8-18 0-30" fill="none" ${h}/>\n    <path d="M28 96h144a72 66 0 0 1-144 0Z" fill="#ff9500" ${h}/><ellipse cx="100" cy="96" rx="72" ry="14" fill="#ffc062" ${h}/>\n    <circle cx="80" cy="96" r="5" fill="#46a957"/><circle cx="112" cy="94" r="5" fill="#e21b1b"/><circle cx="130" cy="98" r="4" fill="#46a957"/>`,
+      platano: `<g ${h}>${[
+        [62, 80],
+        [110, 70],
+        [146, 96],
+        [78, 128],
+        [124, 130],
+      ]
+        .map(
+          ([e, t]) =>
+            `<ellipse cx="${e}" cy="${t}" rx="30" ry="22" fill="#f4b400"/><ellipse cx="${e}" cy="${t}" rx="18" ry="12" fill="#ffd96a" stroke="none"/>`,
+        )
+        .join(
+          "",
+        )}</g>\n    <path d="M52 110c20 8 40-6 60 4s40-2 56 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+      patacon: `<path d="M30 112c0-30 30-48 70-48s70 18 70 48-30 46-70 46-70-16-70-46Z" fill="#f2b84b" ${h}/>\n    <path d="M58 104c10-14 30-16 40-6s30 6 44 0" fill="none" stroke="#3a8d3f" stroke-width="14" stroke-linecap="round"/>\n    <path d="M52 122l12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8" fill="none" stroke="#e21b1b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>\n    <path d="M60 136h80" stroke="#fff6d6" stroke-width="6" stroke-linecap="round"/>`,
+      tequeno: `<g ${h}>${[
+        [50, -18],
+        [86, -6],
+        [122, 8],
+      ]
+        .map(
+          ([e, t], a) =>
+            `<g transform="rotate(${t} 100 ${e + 40})"><rect x="40" y="${e + 24}" width="120" height="30" rx="15" fill="#f2b250"/>\n    <path d="M70 ${e + 24}l-10 30M96 ${e + 24}l-10 30M122 ${e + 24}l-10 30" stroke="#c9802a" stroke-width="4"/><ellipse cx="160" cy="${e + 39}" rx="8" ry="13" fill="#fff6d6"/></g>`,
+        )
+        .join("")}</g>`,
+      crep: `<path d="M34 150h132L100 44Z" fill="#f7d79a" ${h}/><path d="M66 110l14 10 12-12 14 12 12-10 14 12" fill="none" stroke="#5b2b14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>\n    <g fill="#fff3b0" ${h}><circle cx="82" cy="140" r="11"/><circle cx="108" cy="136" r="11"/><circle cx="132" cy="142" r="10"/></g>`,
+      cerveza: `<path d="M140 80h16a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16h-16" fill="none" ${h} stroke-width="10"/>\n    <rect x="48" y="66" width="96" height="104" rx="12" fill="#ffb300" ${h}/>\n    <path d="M70 90v60M96 90v60M122 90v60" stroke="#ffd45e" stroke-width="7" stroke-linecap="round"/>\n    <g fill="#fff" ${h}><circle cx="62" cy="62" r="16"/><circle cx="88" cy="54" r="18"/><circle cx="116" cy="56" r="17"/><circle cx="136" cy="64" r="14"/></g>`,
+      copa: `<path d="M128 40l14 48" ${h}/><path d="M104 44a40 22 0 0 1 64-8Z" fill="#e21b1b" ${h}/>\n    <path d="M44 72h112l-56 58Z" fill="#ff7a3d" ${h}/><path d="M100 130v34m-30 6h60" fill="none" ${h}/>\n    <circle cx="152" cy="74" r="16" fill="#9be15d" ${h}/><path d="M152 62v24M140 74h24" stroke="${u}" stroke-width="3"/>`,
+      vino: `<path d="M64 46h72c4 46-12 74-36 74S60 92 64 46Z" fill="#fff" ${h}/><path d="M64 74h72c-4 28-16 46-36 46S66 102 64 74Z" fill="#8b1a2b"/>\n    <path d="M64 46h72c4 46-12 74-36 74S60 92 64 46Z" fill="none" ${h}/><path d="M100 120v40m-28 8h56" fill="none" ${h}/>`,
+      zumo: `<path d="M110 30l-6 70" ${h} stroke-width="8"/><path d="M110 30l-6 70" stroke="#e21b1b" stroke-width="3" stroke-dasharray="8 8"/>\n    <path d="M58 64h84l-10 108H68Z" fill="#ff9500" ${h}/><path d="M62 86h76" stroke="#ffc062" stroke-width="6"/>\n    <circle cx="142" cy="66" r="22" fill="#ffd23f" ${h}/><path d="M142 48v36M126 66h32M130 54l24 24M154 54l-24 24" stroke="#e8a400" stroke-width="3"/>`,
+    };
+  function m(e) {
+    const t = (e || "").toLowerCase(),
+      a = [],
+      o = (e) => e.test(t);
+    return (
+      o(/lechuga|ensalada|repollo|heura/) &&
+        a.push(
+          '<path d="M34 120c14-14 26-2 36-10s22-8 30 0 22-8 32 0 20-4 34 8" fill="none" stroke="#4caf50" stroke-width="12" stroke-linecap="round"/>',
+        ),
+      o(/carne|mechad|bolo/) &&
+        a.push(
+          '<path d="M42 116c8-8 16 4 24-4s16 4 24-2 16 6 24-2 16 4 24-2 10 4 16 2" fill="none" stroke="#7a3b1e" stroke-width="13" stroke-linecap="round"/>',
+        ),
+      o(/pollo|reina/) &&
+        a.push(
+          '<path d="M44 114c8-6 14 4 22-2s14 4 22-2 14 4 22-2 14 4 22-2 10 4 14 2" fill="none" stroke="#e8b86a" stroke-width="13" stroke-linecap="round"/>',
+        ),
+      o(/atún|atun|salm/) &&
+        a.push(
+          '<path d="M44 114c10-8 22 4 34-2s22 4 34-2 20 6 26 2" fill="none" stroke="#f28c74" stroke-width="12" stroke-linecap="round"/>',
+        ),
+      o(/bacon|jamón|jamon|serrano/) &&
+        a.push(
+          '<path d="M48 108c10 8 20-8 30 0s20-8 30 0 20-8 30 0" fill="none" stroke="#d9534f" stroke-width="8" stroke-linecap="round"/>',
+        ),
+      o(/aguacate|guacamole|guasaca/) &&
+        a.push(
+          `<g fill="#8bc34a" stroke="${u}" stroke-width="3"><ellipse cx="62" cy="110" rx="13" ry="8"/><ellipse cx="98" cy="106" rx="13" ry="8"/><ellipse cx="136" cy="110" rx="13" ry="8"/></g>`,
+        ),
+      o(/plátano|platano/) &&
+        a.push(
+          `<g fill="#f4b400" stroke="${u}" stroke-width="3"><ellipse cx="78" cy="108" rx="15" ry="9"/><ellipse cx="120" cy="106" rx="15" ry="9"/></g>`,
+        ),
+      o(/caraotas|judías|judias/) &&
+        a.push(
+          `<g fill="#2b2b2b">${[56, 70, 84, 112, 126, 142].map((e, t) => `<ellipse cx="${e}" cy="${112 + (t % 2) * 4}" rx="5" ry="4"/>`).join("")}</g>`,
+        ),
+      o(/huevo/) &&
+        a.push(
+          `<ellipse cx="100" cy="104" rx="26" ry="11" fill="#fff" stroke="${u}" stroke-width="3"/><circle cx="104" cy="103" r="7" fill="#ffb300"/>`,
+        ),
+      o(/tomate|brava|sriracha|ají|aji/) &&
+        a.push(
+          '<g fill="#e21b1b"><circle cx="66" cy="106" r="6"/><circle cx="150" cy="110" r="6"/><circle cx="110" cy="114" r="5"/></g>',
+        ),
+      o(/queso|parmesano|crema de queso/) &&
+        a.push(
+          '<path d="M50 118l10-6m6 8 12-8m8 8 12-8m8 8 12-8m8 8 12-8" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/>',
+        ),
+      a.length ||
+        a.push(
+          '<path d="M36 118c14-16 26-4 36-12s22-10 30 0 22-8 32 0 20-6 30 8" fill="none" stroke="#3a8d3f" stroke-width="12" stroke-linecap="round"/>',
+        ),
+      a.slice(0, 5).join("")
+    );
+  }
+  const y = {
+    arepas: "#e5c6a5",
+    aperitivos: "#ffd3ac",
+    postres: "#f6d3c4",
+    bebidas: "#ffc85a",
+  };
+  function b(e, t, a) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs>${`<pattern id="p${e}${t}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="rgba(96,59,42,.16)"/></pattern>`}</defs><rect width="200" height="200" fill="${y[t] || "#ffd3ac"}"/><rect width="200" height="200" fill="url(#p${e}${t})"/><g transform="translate(14 10) scale(.86)">${
+      a && "arepa" === e
+        ? (function (e) {
+            return `<ellipse cx="100" cy="132" rx="70" ry="28" fill="#f0bd6e" ${h}/>${m(e.d + " " + e.n)}\n    <g transform="translate(0 -18) rotate(-10 100 84)"><ellipse cx="100" cy="82" rx="70" ry="30" fill="#f6cf88" ${h}/>\n    <g fill="#a0622d"><circle cx="70" cy="76" r="4"/><circle cx="96" cy="68" r="4"/><circle cx="124" cy="76" r="4"/><circle cx="110" cy="90" r="4"/><circle cx="82" cy="90" r="3"/></g></g>`;
+          })(a)
+        : a && "patacon" === e
+          ? (function (e) {
+              return `<path d="M28 124c0-26 30-42 72-42s72 16 72 42-30 40-72 40-72-14-72-40Z" fill="#f2b84b" ${h}/>\n    <path d="M44 128c10 10 30 16 56 16s46-6 56-16" fill="none" stroke="#d99a2b" stroke-width="5" stroke-linecap="round"/>\n    <g transform="translate(0 4)">${m(e.d + " " + e.n)}</g>`;
+            })(a)
+          : g[e] || g.arepa
+    }</g></svg>`;
+  }
+  const w = window.MENU || [],
+    v = {};
+  w.forEach((e, t) =>
+    e.groups.forEach((a, o) =>
+      a.items.forEach((r, n) => {
+        const i = `${t}-${o}-${n}`;
+        v[i] = Object.assign(r, {
+          id: i,
+          cat: e.id,
+          catName: e.name,
+          grp: a.name,
+        });
+      }),
+    ),
+  );
+  const x = (e, t, a) =>
+      Object.values(v).find(
+        (o) => o.cat === e && (!t || o.grp === t) && o.n === a,
+      ),
+    k = (e) => (e.img ? d(`img/${e.img}.webp`) : null),
+    M = (e, t) =>
+      e.img
+        ? `<img src="${k(e)}" alt="${e.n}" loading="${t ? "eager" : "lazy"}" draggable="false">`
+        : b(e.g, e.cat, e),
+    $ = (() => {
+      const t = {
+        ok: !1,
+        gather: 0,
+        burst: 0,
+        spin: 0.25,
+        focus: null,
+        hover: !1,
+      };
+      let r;
+      try {
+        r = new THREE.WebGLRenderer({
+          canvas: e("#gl"),
+          alpha: !0,
+          antialias: !0,
+          powerPreference: "high-performance",
+        });
+      } catch (e) {
+        return t;
+      }
+      ((t.ok = !0),
+        r.setPixelRatio(Math.min(2, devicePixelRatio)),
+        (r.outputEncoding = THREE.sRGBEncoding));
+      const n = new THREE.Scene(),
+        s = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 100);
+      s.position.z = 12;
+      const c = new THREE.Group();
+      n.add(c);
+      const l = new THREE.Group();
+      (c.add(l), n.add(new THREE.AmbientLight(16777215, 0.62)));
+      const p = new THREE.DirectionalLight(16777215, 1.05);
+      (p.position.set(3, 4, 6), n.add(p));
+      const f = new THREE.PointLight(16749824, 0.5, 30);
+      function u() {
+        (r.setSize(innerWidth, innerHeight, !1),
+          (s.aspect = innerWidth / innerHeight),
+          s.updateProjectionMatrix());
+      }
+      (f.position.set(-5, -3, 4), n.add(f), u(), addEventListener("resize", u));
+      function h() {
+        const e = (() => {
+            const e =
+              2 * Math.tan(THREE.MathUtils.degToRad(s.fov / 2)) * s.position.z;
+            return { h: e, w: e * s.aspect };
+          })(),
+          a = t.pose;
+        (c.position.set(
+          (a.x / innerWidth - 0.5) * e.w,
+          -(a.y / innerHeight - 0.5) * e.h,
+          0,
+        ),
+          c.scale.setScalar((a.s * (e.h / innerHeight)) / 2));
+      }
+      t.pose = {
+        x: innerWidth / 2,
+        y: 0.46 * innerHeight,
+        s: 0.3 * Math.min(innerWidth, innerHeight),
+      };
+      const g = a() ? 3600 : 8e3,
+        m = new Float32Array(3 * g),
+        y = new Float32Array(3 * g),
+        b = new Float32Array(3 * g),
+        w = new Float32Array(3 * g),
+        v = new Float32Array(g),
+        x = [
+          [0.98, 0.93, 0.88],
+          [0.9, 0.78, 0.65],
+          [0.9, 0.78, 0.65],
+          [1, 0.58, 0],
+        ];
+      for (let e = 0; e < g; e++) {
+        const t = 4 + 7 * Math.random(),
+          a = Math.random() * Math.PI * 2,
+          o = Math.acos(2 * Math.random() - 1);
+        ((y[3 * e] = t * Math.sin(o) * Math.cos(a)),
+          (y[3 * e + 1] = t * Math.sin(o) * Math.sin(a) * 0.7),
+          (y[3 * e + 2] = t * Math.cos(o)));
+        const r = Math.floor(3 * Math.random()),
+          n = Math.random() < 0.5 ? -1 : 1,
+          i = [
+            2 * Math.random() - 1,
+            2 * Math.random() - 1,
+            2 * Math.random() - 1,
+          ];
+        i[r] = n;
+        for (let t = 0; t < 3; t++) b[3 * e + t] = 1.03 * i[t];
+        (w.set(
+          x[Math.random() < 0.12 ? 3 : Math.floor(3 * Math.random())],
+          3 * e,
+        ),
+          (v[e] = Math.random()));
+      }
+      m.set(y);
+      const k = new THREE.BufferGeometry();
+      (k.setAttribute("position", new THREE.BufferAttribute(m, 3)),
+        k.setAttribute("color", new THREE.BufferAttribute(w, 3)));
+      const M = new THREE.PointsMaterial({
+          size: a() ? 0.06 : 0.045,
+          vertexColors: !0,
+          transparent: !0,
+          opacity: 0.95,
+          depthWrite: !1,
+        }),
+        $ = new THREE.Points(k, M);
+      l.add($);
+      let E = -1,
+        T = -1;
+      function L(e) {
+        if (t.gather === E && t.burst === T && (t.gather >= 1 || t.burst >= 1))
+          return;
+        ((E = t.gather), (T = t.burst));
+        const a =
+            (r = t.gather) < 0.5
+              ? 4 * r * r * r
+              : 1 - Math.pow(-2 * r + 2, 3) / 2,
+          o = t.burst;
+        var r;
+        for (let t = 0; t < g; t++) {
+          const r = 3 * t,
+            n = 0.25 * (1 - a) * Math.sin(0.8 * e + 10 * v[t]);
+          for (let e = 0; e < 3; e++) {
+            let i = y[r + e] + (b[r + e] - y[r + e]) * a + n;
+            (o > 0 && (i = b[r + e] * (1 + o * (1.5 + 4 * v[t]))),
+              (m[r + e] = i));
+          }
+        }
+        ((k.attributes.position.needsUpdate = !0),
+          (M.opacity = 0.95 * (1 - o)),
+          ($.visible = o < 1));
+      }
+      let P = null,
+        C = [];
+      ((t.build = async () => {
+        const [e, a, o, n, i] = await Promise.all(
+            [
+              "img/logo-day.webp",
+              "img/logo-fusion.webp",
+              "img/logo-font.webp",
+              "img/d-carne.webp",
+              "img/d-teq3.webp",
+            ].map((e) => {
+              return (
+                (t = d(e)),
+                new Promise((e) => {
+                  const a = new Image();
+                  ((a.crossOrigin = "anonymous"),
+                    (a.onload = () => e(a)),
+                    (a.onerror = () => e(null)),
+                    (a.src = t));
+                })
+              );
+              var t;
+            }),
+          ),
+          s = r.capabilities.getMaxAnisotropy(),
+          c = (e, t) => {
+            const a = document.createElement("canvas");
+            a.width = a.height = 1024;
+            const o = a.getContext("2d");
+            (o.scale(2, 2),
+              (o.fillStyle = e),
+              o.fillRect(0, 0, 512, 512),
+              t && t(o));
+            const r = new THREE.CanvasTexture(a);
+            return ((r.encoding = THREE.sRGBEncoding), (r.anisotropy = s), r);
+          },
+          p = (e) => (t) => {
+            if (!e) return;
+            const a = 360,
+              o = e.width / e.height,
+              r = o > 1 ? a : a * o,
+              n = o > 1 ? a / o : a;
+            t.drawImage(e, (512 - r) / 2, (512 - n) / 2, r, n);
+          },
+          f = (e) => (t) => {
+            if (!e) return;
+            const a = Math.max(512 / e.width, 512 / e.height),
+              o = e.width * a,
+              r = e.height * a;
+            t.drawImage(e, (512 - o) / 2, (512 - r) / 2, o, r);
+          },
+          u = [
+            c("#ffd3ac", p(a)),
+            c("#fbeee0", p(o)),
+            c("#603b2a", f(n)),
+            c("#603b2a", f(i)),
+            c("#191a1c", p(e)),
+            c("#ff9500", (e) => {
+              ((e.fillStyle = "#191a1c"),
+                (e.font = '900 112px Unbounded, "Arial Black", sans-serif'),
+                (e.textAlign = "center"),
+                (e.textBaseline = "middle"),
+                e.fillText("THE", 256, 196),
+                e.fillText("CUBE", 256, 318));
+            }),
+          ];
+        ((C = u.map(
+          (e) =>
+            new THREE.MeshStandardMaterial({
+              map: e,
+              roughness: 0.45,
+              metalness: 0.06,
+              transparent: !0,
+              opacity: 0,
+            }),
+        )),
+          (P = new THREE.Mesh(
+            new window.RoundedBoxGeometry(2, 2, 2, 8, 0.26),
+            C,
+          )),
+          P.scale.setScalar(0.001),
+          l.add(P),
+          (t.cube = P));
+      }),
+        (t.setOpacity = (e) =>
+          C.forEach((t) => {
+            ((t.opacity = e), (t.transparent = e < 1));
+          })),
+        (t.kick = (e = 2.5) => {
+          H.y += e;
+        }));
+      const A = new THREE.Raycaster(),
+        S = new THREE.Vector2(),
+        H = { x: 0, y: 0 },
+        R = { x: 0, y: 0 };
+      let B = null;
+      const q = (e, a) =>
+        !(!P || !t.interactive) &&
+        (S.set((e / innerWidth) * 2 - 1, (-a / innerHeight) * 2 + 1),
+        A.setFromCamera(S, s),
+        A.intersectObject(P).length > 0);
+      (addEventListener("pointermove", (e) => {
+        ((R.x = e.clientX / innerWidth - 0.5),
+          (R.y = e.clientY / innerHeight - 0.5),
+          B
+            ? ((H.y = 0.012 * (e.clientX - B.x)),
+              (H.x = 0.012 * (e.clientY - B.y)),
+              (B.x = e.clientX),
+              (B.y = e.clientY))
+            : o && (t.hover = q(e.clientX, e.clientY)));
+      }),
+        addEventListener(
+          "pointerdown",
+          (e) => {
+            e.target.closest(
+              "button,a,input,.pb,.holo,.carta,.sheet,.mesa,.menu,.rmodal,.ov,.dock,.loc-visual,.loc-body,.feat,.cs-cat,.r-wrap,.hero-pick",
+            ) ||
+              (q(e.clientX, e.clientY) &&
+                ((B = { x: e.clientX, y: e.clientY }),
+                (t.dragging = !0),
+                e.preventDefault()));
+          },
+          { passive: !1 },
+        ),
+        addEventListener("pointerup", () => {
+          ((B = null), (t.dragging = !1));
+        }));
+      const W = {
+        day: new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0.32, -0.42, 0),
+        ),
+        fusion: new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0.32, -Math.PI / 2 - 0.42, 0),
+        ),
+        font: new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0.32, Math.PI / 2 - 0.42, 0),
+        ),
+      };
+      let O = performance.now();
+      return (
+        gsap.ticker.add(() => {
+          const e = performance.now(),
+            a = Math.min(0.05, (e - O) / 1e3);
+          ((O = e),
+            L(e / 1e3),
+            t.focus && W[t.focus] && !B
+              ? l.quaternion.slerp(W[t.focus], 0.08)
+              : ((l.rotation.y += B ? H.y : (t.spin + H.y) * a),
+                (l.rotation.x += B ? H.x : H.x * a * 4),
+                B || ((H.x *= 0.94), (H.y *= 0.96))),
+            (c.rotation.x = i(c.rotation.x, 0.35 * R.y, 0.05)),
+            (c.rotation.y = i(c.rotation.y, 0.45 * R.x, 0.05)),
+            h(),
+            r.render(n, s));
+        }),
+        t
+      );
+    })(),
+    E = a();
+  let T = E;
+  addEventListener("resize", () => {
+    a() !== T && location.reload();
+  });
+  const L = new Lenis({
+    lerp: r ? 1 : 0.08,
+    smoothWheel: !0,
+    gestureOrientation: E ? "vertical" : "both",
+    wheelMultiplier: 1.1,
+  });
+  (L.on("scroll", ScrollTrigger.update),
+    gsap.ticker.add((e) => L.raf(1e3 * e)),
+    gsap.ticker.lagSmoothing(0),
+    L.stop());
+  const P = e("#track"),
+    C = t(".panel"),
+    A = e("#topFill");
+  let S = !1,
+    H = 0,
+    R = null;
+  const B = () => P.scrollWidth - innerWidth,
+    q = E
+      ? void 0
+      : gsap.to(P, {
+          x: () => -B(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#wrap",
+            pin: !0,
+            scrub: !0,
+            end: () => "+=" + B(),
+            invalidateOnRefresh: !0,
+            onUpdate: W,
+          },
+        });
+  function W(e) {
+    ((H = E ? e.scroll() : e.progress * B()),
+      (A.style.transform = `scaleX(${e.progress})`));
+    const t = H + 0.5 * (E ? innerHeight : innerWidth);
+    let a = C[0];
+    for (const e of C) (E ? e.offsetTop : e.offsetLeft) <= t && (a = e);
+    (a !== R &&
+      ((R = a),
+      document
+        .querySelectorAll(".top-links button")
+        .forEach((e) =>
+          e.classList.toggle(
+            "on",
+            e.dataset.go === a.id ||
+              ("day" === e.dataset.go && !!a.dataset.face),
+          ),
+        )),
+      ($.focus = a.dataset.face || null),
+      Y());
+  }
+  E && ScrollTrigger.create({ start: 0, end: "max", onUpdate: W });
+  let O = null;
+  function j() {
+    const e = t(".hw");
+    if (!e.length) return;
+    const a = e[0].getBoundingClientRect(),
+      o = e[1].getBoundingClientRect(),
+      r = E ? scrollY : 0;
+    O = {
+      the: { l: a.left, r: a.right, t: a.top + r, b: a.bottom + r },
+      cube: { l: o.left, r: o.right, t: o.top + r, b: o.bottom + r },
+    };
+  }
+  function I() {
+    const e = O;
+    if (a()) {
+      if (!e)
+        return {
+          x: 0.74 * innerWidth,
+          y: 0.5 * innerHeight,
+          s: 0.2 * innerWidth,
+        };
+      const t = e.cube.b - e.the.t,
+        a = Math.max(e.the.r, e.cube.r),
+        o = 0.97 * innerWidth - a,
+        r = n(Math.min(0.72 * o, 0.9 * t, 0.32 * innerWidth), 56, 150);
+      return { x: a + o / 2, y: e.the.t + 0.5 * t, s: r };
+    }
+    if (!e)
+      return {
+        x: 0.73 * innerWidth,
+        y: 0.4 * innerHeight,
+        s: Math.min(0.3 * innerHeight, 0.2 * innerWidth),
+      };
+    const t = e.cube.b - e.the.t,
+      o = n(1.36 * t, 180, 0.22 * innerWidth);
+    return {
+      x: Math.min(innerWidth - 0.9 * o, Math.max(e.the.r, e.cube.r) + 0.95 * o),
+      y: e.the.t + 0.5 * t,
+      s: o,
+    };
+  }
+  function z() {
+    return a() ? { x: 40, y: 36, s: 30 } : { x: 54, y: 46, s: 38 };
+  }
+  const X = e("#cubeBtn");
+  function Y() {
+    if (!S || !$.ok) return;
+    const e = n(H / (0.6 * (E ? innerHeight : innerWidth)), 0, 1),
+      t = e * e * (3 - 2 * e),
+      a = I(),
+      o = z();
+    (($.pose.x = i(a.x, o.x, t)),
+      ($.pose.y = i(a.y, o.y, t)),
+      ($.pose.s = i(a.s, o.s, t)),
+      ($.spin = i(0.25, 0.6, t)),
+      X.classList.toggle("docked", e > 0.9));
+  }
+  const F = [
+    "inicio",
+    "day",
+    "fusion",
+    "font",
+    "masa",
+    "faq",
+    "carta",
+    "ruleta",
+    "final",
+  ];
+  function G(e) {
+    const t = document.getElementById(e);
+    t &&
+      (D(),
+      L.scrollTo(
+        E ? t.offsetTop : q.scrollTrigger.start + Math.min(t.offsetLeft, B()),
+        { duration: r ? 0 : 1.8, easing: (e) => 1 - Math.pow(1 - e, 4) },
+      ));
+  }
+  function _(e) {
+    if (E)
+      return void L.scrollTo(L.scroll + e * innerHeight * 0.9, { duration: 1 });
+    const t = F.map((e) => document.getElementById(e)),
+      a = H + 10;
+    let o = t.findIndex((e, o) => !t[o + 1] || t[o + 1].offsetLeft > a);
+    const r = t[o];
+    if (r && r.offsetWidth > 1.4 * innerWidth) {
+      const t = a + e * innerWidth * 0.9;
+      if (
+        t > r.offsetLeft - 10 &&
+        t < r.offsetLeft + r.offsetWidth - 0.5 * innerWidth
+      )
+        return void L.scrollTo(q.scrollTrigger.start + t, { duration: 1.1 });
+    }
+    ((o = n(o + e, 0, t.length - 1)), G(t[o].id));
+  }
+  (e("#prevBtn").addEventListener("click", () => _(-1)),
+    e("#nextBtn").addEventListener("click", () => _(1)),
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-go]");
+      t && G(t.dataset.go);
+    }),
+    addEventListener("keydown", (e) => {
+      document.body.classList.contains("locked") ||
+        e.target.matches("input") ||
+        ("ArrowRight" !== e.key && "ArrowLeft" !== e.key) ||
+        (e.preventDefault(),
+        L.scrollTo(
+          L.scroll + ("ArrowRight" === e.key ? 1 : -1) * innerWidth * 0.7,
+          { duration: 1 },
+        ));
+    }),
+    (() => {
+      let t, a, o, r, n, i, s;
+      const c = e("#wrap");
+      E ||
+        (c.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.target.closest(".pb,.holo")) return;
+            const c = e.touches[0];
+            ((t = n = c.clientX),
+              (a = c.clientY),
+              (o = L.scroll),
+              (r = null),
+              (i = performance.now()),
+              (s = 0));
+          },
+          { passive: !0 },
+        ),
+        c.addEventListener(
+          "touchmove",
+          (e) => {
+            if (null == t) return;
+            const c = e.touches[0],
+              l = c.clientX - t,
+              d = c.clientY - a;
+            if (
+              (!r &&
+                Math.hypot(l, d) > 8 &&
+                (r = Math.abs(l) > Math.abs(d) ? "h" : "v"),
+              "h" === r)
+            ) {
+              e.preventDefault();
+              const t = performance.now();
+              ((s = (c.clientX - n) / Math.max(1, t - i)),
+                (n = c.clientX),
+                (i = t),
+                L.scrollTo(o - 1.2 * l, { immediate: !0 }));
+            }
+          },
+          { passive: !1 },
+        ),
+        c.addEventListener("touchend", () => {
+          ("h" === r &&
+            Math.abs(s) > 0.15 &&
+            L.scrollTo(L.scroll - 450 * s, { duration: 1.1 }),
+            (t = null));
+        }));
+    })());
+  const Z = e("#menu");
+  let U = !1;
+  function D() {
+    if (!U) return;
+    ((U = !1), X.setAttribute("aria-expanded", "false"));
+    const e = z();
+    (gsap.to(Z, {
+      clipPath: `circle(0px at ${e.x}px ${e.y}px)`,
+      duration: r ? 0 : 0.8,
+      ease: "power3.inOut",
+      onComplete: () => {
+        (Z.classList.remove("open"), Z.setAttribute("aria-hidden", "true"));
+      },
+    }),
+      Ae() || L.start());
+  }
+  X.addEventListener("click", () =>
+    U
+      ? D()
+      : (function () {
+          ((U = !0),
+            Z.classList.add("open"),
+            Z.setAttribute("aria-hidden", "false"),
+            X.setAttribute("aria-expanded", "true"),
+            L.stop());
+          const e = z();
+          (gsap.fromTo(
+            Z,
+            {
+              clipPath: `circle(0px at ${e.x}px ${e.y}px)`,
+            },
+            {
+              clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at ${e.x}px ${e.y}px)`,
+              duration: r ? 0 : 1,
+              ease: "power3.inOut",
+            },
+          ),
+            gsap.fromTo(
+              ".menu-list li",
+              { yPercent: 120, opacity: 0 },
+              {
+                yPercent: 0,
+                opacity: 1,
+                stagger: 0.05,
+                duration: 0.9,
+                ease: "power4.out",
+                delay: 0.3,
+              },
+            ),
+            gsap.fromTo(
+              ".menu-side > *",
+              { y: 30, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                stagger: 0.05,
+                duration: 0.8,
+                ease: "power3.out",
+                delay: 0.45,
+              },
+            ),
+            $.kick && $.kick(3));
+        })(),
+  );
+  const V = 60,
+    N = new Array(V),
+    Q = e("#seq"),
+    J = Q.getContext("2d"),
+    K = e("#amb").getContext("2d");
+  let ee = -1;
+  const te = document.createElement("video");
+  ((te.muted = !0),
+    (te.playsInline = !0),
+    (te.preload = "auto"),
+    (te.src = d("vid/seq.mp4")));
+  const ae = a() ? 400 : 560;
+  let oe = Promise.resolve();
+  const re = new Promise((e) => {
+    (te.readyState >= 1
+      ? e()
+      : te.addEventListener("loadedmetadata", e, { once: !0 }),
+      te.addEventListener("error", e, { once: !0 }));
+  });
+  function ne(e) {
+    return re.then(
+      () =>
+        new Promise((t) => {
+          if (N[e] || !te.duration) return t();
+          const a = Math.min(
+            te.duration - 0.05,
+            (e / 59) * (te.duration - 0.1),
+          );
+          let o = !1;
+          const r = () => {
+              o ||
+                ((o = !0),
+                clearTimeout(n),
+                te.removeEventListener("seeked", r),
+                (() => {
+                  try {
+                    const t = document.createElement("canvas");
+                    t.width = t.height = ae;
+                    const a = te.videoWidth,
+                      o = te.videoHeight,
+                      r = Math.min(a, o);
+                    (t
+                      .getContext("2d")
+                      .drawImage(
+                        te,
+                        (a - r) / 2,
+                        (o - r) / 2,
+                        r,
+                        r,
+                        0,
+                        0,
+                        ae,
+                        ae,
+                      ),
+                      (N[e] = t),
+                      (ee < 0 || Math.abs(e - ee) < 3) && (ee = -1));
+                  } catch (e) {}
+                  t();
+                })());
+            },
+            n = setTimeout(() => {
+              o || ((o = !0), te.removeEventListener("seeked", r), t());
+            }, 8e3);
+          (te.addEventListener("seeked", r), (te.currentTime = a));
+        }),
+    );
+  }
+  const ie = (e) => (oe = oe.then(() => ne(e)));
+  function se(e) {
+    let t = n(e, 0, 59);
+    for (; t > 0 && !N[t]; ) t--;
+    N[t] &&
+      t !== ee &&
+      ((ee = t),
+      J.drawImage(N[t], 0, 0, Q.width, Q.height),
+      K.drawImage(N[t], 0, 0, 64, 64));
+  }
+  const ce = t(".m-step"),
+    le = e("#mNum"),
+    de = t("#mDots li"),
+    pe = e(".m-ring-fg");
+  let fe = 0;
+  function ue(e) {
+    if (e === fe) return;
+    const t = ce[fe],
+      a = ce[e],
+      o = e > fe ? 1 : -1;
+    ((fe = e),
+      de.forEach((t, a) => t.classList.toggle("on", a === e)),
+      gsap.to(t, {
+        opacity: 0,
+        y: -30 * o,
+        duration: 0.3,
+        ease: "power2.in",
+        overwrite: !0,
+      }),
+      gsap.fromTo(
+        a,
+        { opacity: 0, y: 50 * o },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "back.out(1.6)",
+          delay: 0.1,
+          overwrite: !0,
+        },
+      ),
+      gsap
+        .timeline()
+        .to(le, { scale: 0, rotate: -90, duration: 0.2 })
+        .add(() => (le.textContent = e + 1))
+        .to(le, { scale: 1, rotate: -8, duration: 0.6, ease: "back.out(3)" }));
+  }
+  de[0].classList.add("on");
+  e("#csCats").innerHTML = [
+    ["Arepas", "arepas"],
+    ["Patacones", "aperitivos|Patacones"],
+    ["Tequeños", "aperitivos|Tequeños"],
+    ["Salchipapas", "aperitivos|Salchipapas"],
+    ["Bravas", "aperitivos|Bravas"],
+    ["Empanadas", "arepas|Empanadas"],
+    ["Nachos", "aperitivos|Nachos"],
+    ["Postres", "postres"],
+    ["Ensaladas", "arepas|Ensaladas"],
+    ["Yucas", "aperitivos|Yucas"],
+  ]
+    .map(([e, t]) => {
+      const [a, o] = t.split("|"),
+        r = o
+          ? ((e, t) => {
+              const a = w.find((t) => t.id === e);
+              return a && a.groups.find((e) => e.name === t);
+            })(a, o)
+          : null,
+        n = w.find((e) => e.id === a);
+      if (!n || (o && !r)) return "";
+      return `<button class="cs-cat" data-open-carta="${t}">${e}<small>${r ? r.items.length : n.groups.reduce((e, t) => e + t.items.length, 0)}</small></button>`;
+    })
+    .join("");
+  const he = [
+      ["arepas", null, "Reina Pepiada"],
+      ["aperitivos", "Tequeños", "Tequeños"],
+      ["arepas", null, "Cacique Guaicaipuro"],
+      ["aperitivos", "Salchipapas", "Dualidad perfecta"],
+      ["arepas", null, "Espíritu del Rey"],
+      ["aperitivos", "Bravas", "Fiera nocturna"],
+      ["arepas", null, "Cazador Nocturno"],
+      ["aperitivos", "Plátanos", "Plátano frito con queso"],
+      ["aperitivos", "Nachos", "Queso y guacamole"],
+      ["postres", "Crepes o gofres", "Crepe o gofre"],
+      ["aperitivos", "Bravas", "Clásicas de fuego"],
+      ["aperitivos", "Salchipapas", "Clásicas del pueblo"],
+    ]
+      .map((e) => x(...e))
+      .filter((e) => e && e.img),
+    ge = (e) =>
+      "aperitivos" === e.cat && "Bravas" === e.grp
+        ? "Bravas " + e.n.toLowerCase()
+        : "aperitivos" === e.cat && "Salchipapas" === e.grp
+          ? "Salchipapa " + e.n
+          : e.n;
+  ((e("#csGrid").innerHTML =
+    he
+      .map(
+        (e) =>
+          `<article class="feat" data-id="${e.id}" tabindex="0" role="button" aria-label="${ge(e)}, ${c(e.p)}"><img src="${k(e)}" alt="" loading="lazy" draggable="false"><span class="feat-price">${l(e.p)}</span><div class="feat-txt"><small>${((
+            e,
+          ) =>
+            "arepas" === e.cat
+              ? "Arepa"
+              : "postres" === e.cat
+                ? "Postre · " + e.grp
+                : (e.cat, e.grp))(
+            e,
+          )}</small><b>${ge(e)}</b></div><button class="feat-add" data-add="${e.id}" aria-label="Añadir ${ge(e)} a tu mesa">+</button></article>`,
+      )
+      .join("") +
+    `<button class="feat feat-all" data-open-carta><span class="fa-shine"></span><span class="fa-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-12-5-18-4v28c6-1 13 0 18 4 5-4 12-5 18-4V8c-6-1-13 0-18 4Z" fill="#fbeee0" stroke="#191a1c" stroke-width="3" stroke-linejoin="round"/><path d="M24 12v28M11 16c3 0 6 1 9 2M11 22c3 0 6 1 9 2M11 28c3 0 6 1 9 2M28 18c3-1 6-2 9-2M28 24c3-1 6-2 9-2M28 30c3-1 6-2 9-2" stroke="#191a1c" stroke-width="2.4" stroke-linecap="round"/></svg></span><small class="fa-n">${Object.keys(v).length} platos</small><b>Ver la carta completa</b><span class="fa-go">Abrir carta <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></button>`),
+    e("#csGrid").addEventListener("click", (e) => {
+      const t = e.target.closest("[data-add]");
+      if (t) return (e.stopPropagation(), void ct(t.dataset.add, t));
+      const a = e.target.closest(".feat[data-id]");
+      a && ot(a.dataset.id);
+    }),
+    e("#csGrid").addEventListener("keydown", (e) => {
+      "Enter" === e.key &&
+        e.target.matches(".feat[data-id]") &&
+        ot(e.target.dataset.id);
+    }));
+  const me = (e, t) => {
+      window.open(
+        "/carta" +
+          (t ? "?q=" + encodeURIComponent(t) : "") +
+          (e ? "#" + encodeURIComponent(e) : ""),
+        "_blank",
+      ) ||
+        (location.href = "/carta" + (e ? "#" + encodeURIComponent(e) : ""));
+    },
+    ye = () => {
+      const t = e("#qSearch").value.trim();
+      me("", t);
+    };
+  (e("#qGo").addEventListener("click", ye),
+    e("#qSearch").addEventListener("keydown", (e) => {
+      "Enter" === e.key && ye();
+    }));
+  const be = x("arepas", null, "Reina Pepiada").id;
+  e("#heroPick").addEventListener("click", (e) => {
+    e.target.closest(".pick-add") ? ct(be, e.target) : ot(be);
+  });
+  const we = {
+    day: [
+      ["arepas", null, "Espíritu del Rey"],
+      ["aperitivos", "Tequeños", "Tequeños"],
+      ["arepas", null, "Cacique Guaicaipuro"],
+    ],
+    fusion: [
+      ["aperitivos", "Nachos", "Queso y guacamole"],
+      ["arepas", null, "Cazador Nocturno"],
+      ["postres", "Crepes o gofres", "Crepe o gofre"],
+    ],
+    font: [
+      ["aperitivos", "Bravas", "Fiera nocturna"],
+      ["aperitivos", "Plátanos", "Plátano frito con queso"],
+      ["aperitivos", "Salchipapas", "Dualidad perfecta"],
+    ],
+  };
+  (t(".loc-dishes").forEach((e) => {
+    const t = (we[e.dataset.loc] || [])
+      .map((e) => x(...e))
+      .filter((e) => e && e.img);
+    ((e.querySelector(".loc-dish-row").innerHTML = t
+      .map(
+        (e) =>
+          `<button class="ld" data-id="${e.id}"><img src="${k(e)}" alt="" loading="lazy"><span><b>${ge(e)}</b><em>${l(e.p)}</em></span><i data-add="${e.id}" aria-label="Añadir ${ge(e)} a tu mesa">+</i></button>`,
+      )
+      .join("")),
+      e.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-add]");
+        if (t) return (e.stopPropagation(), void ct(t.dataset.add, t));
+        const a = e.target.closest(".ld");
+        a && ot(a.dataset.id);
+      }));
+  }),
+    (() => {
+      const t = e(".loc-day .w-lights");
+      if (t) {
+        const e = a() ? 11 : 22;
+        for (let a = 0; a < e; a++) {
+          const o = a / (e - 1),
+            r = o < 0.5 ? 2 * o : 2 * (o - 0.5),
+            n =
+              5 *
+              (o < 0.5
+                ? (1 - r) ** 2 * 4 + 2 * (1 - r) * r * 18 + r * r * 8
+                : (1 - r) ** 2 * 8 - 4 * (1 - r) * r + r * r * 6),
+            i = document.createElement("i");
+          ((i.style.cssText = `left:${100 * o}%;top:${n}%;animation-delay:${(a % 5) * -0.6}s`),
+            t.appendChild(i));
+        }
+      }
+      const o = e(".loc-fusion .w-bubbles");
+      if (o)
+        for (let e = 0; e < (a() ? 10 : 18); e++) {
+          const e = document.createElement("i"),
+            t = 6 + 18 * Math.random();
+          ((e.style.cssText = `left:${100 * Math.random()}%;width:${t}px;height:${t}px;animation-duration:${9 + 10 * Math.random()}s;animation-delay:${18 * -Math.random()}s`),
+            o.appendChild(e));
+        }
+    })(),
+    t("video[data-start]").forEach((e) =>
+      e.addEventListener(
+        "loadedmetadata",
+        () => {
+          try {
+            e.currentTime = +e.dataset.start;
+          } catch (e) {}
+        },
+        { once: !0 },
+      ),
+    ),
+    t("[data-holo]").forEach((e) => {
+      const t = e.querySelector("img");
+      (e.style.setProperty("--mask", `url("${t.src}")`),
+        (e.dataset.cursor = "Arrástrame"));
+      let a = null;
+      (e.addEventListener("pointermove", (t) => {
+        const o = e.getBoundingClientRect(),
+          r = (t.clientX - o.left) / o.width,
+          n = (t.clientY - o.top) / o.height;
+        (e.style.setProperty("--mx", 100 * r + "%"),
+          e.style.setProperty("--my", 100 * n + "%"),
+          a
+            ? (gsap.set(e, {
+                x: a.ox + t.clientX - a.x,
+                y: a.oy + t.clientY - a.y,
+              }),
+              gsap.to(e, {
+                rotation: a.r + 1.5 * (t.movementX || 0),
+                duration: 0.3,
+                overwrite: "auto",
+              }))
+            : gsap.to(e, {
+                rotationY: 36 * (r - 0.5),
+                rotationX: 36 * -(n - 0.5),
+                duration: 0.5,
+                ease: "power3.out",
+                transformPerspective: 600,
+              }));
+      }),
+        e.addEventListener("pointerleave", () => {
+          a ||
+            gsap.to(e, {
+              rotationY: 0,
+              rotationX: 0,
+              duration: 1.2,
+              ease: "elastic.out(1,.4)",
+            });
+        }),
+        e.addEventListener("pointerdown", (t) => {
+          (t.preventDefault(),
+            t.stopPropagation(),
+            e.setPointerCapture(t.pointerId),
+            e.classList.add("on"),
+            (a = {
+              x: t.clientX,
+              y: t.clientY,
+              ox: gsap.getProperty(e, "x"),
+              oy: gsap.getProperty(e, "y"),
+              r: gsap.getProperty(e, "rotation"),
+            }),
+            gsap.to(e, { scale: 1.15, duration: 0.3 }));
+        }));
+      const o = () => {
+        if (!a) return;
+        const t = a.r;
+        ((a = null),
+          e.classList.remove("on"),
+          gsap.to(e, {
+            x: 0,
+            y: 0,
+            rotation: t,
+            scale: 1,
+            rotationX: 0,
+            rotationY: 0,
+            duration: 1.4,
+            ease: "elastic.out(1,.35)",
+          }));
+      };
+      (e.addEventListener("pointerup", o),
+        e.addEventListener("pointercancel", o));
+    }));
+  const ve = e(".q-frame");
+  (ve.addEventListener("pointermove", (e) => {
+    const t = ve.getBoundingClientRect();
+    gsap.to(ve, {
+      rotationY: 14 * ((e.clientX - t.left) / t.width - 0.5),
+      rotationX: 14 * -((e.clientY - t.top) / t.height - 0.5),
+      transformPerspective: 1e3,
+      duration: 0.6,
+      ease: "power3.out",
+    });
+  }),
+    ve.addEventListener("pointerleave", () =>
+      gsap.to(ve, {
+        rotationY: 0,
+        rotationX: 0,
+        duration: 1,
+        ease: "power3.out",
+      }),
+    ));
+  const xe = (() => {
+    const o = { started: !1 };
+    if (!window.Matter)
+      return (
+        (o.start = () =>
+          t(".pb").forEach((e) => (e.style.visibility = "visible"))),
+        o
+      );
+    const {
+        Engine: r,
+        Bodies: i,
+        Composite: s,
+        Body: c,
+        Constraint: l,
+      } = Matter,
+      d = e("#pit"),
+      p = t(".pb", d),
+      f = r.create();
+    f.gravity.y = 1.15;
+    let u = [],
+      h = 0,
+      g = 0,
+      m = !1,
+      y = null;
+    function b() {
+      (s.remove(f.world, u),
+        (h = d.offsetWidth),
+        (g = d.offsetHeight - (a() ? 70 : 90)));
+      const e = 200;
+      ((u = [
+        i.rectangle(h / 2, g + 100, 3 * h, e, { isStatic: !0 }),
+        i.rectangle(-100, 0, e, 5 * g, { isStatic: !0 }),
+        i.rectangle(h + 100, 0, e, 5 * g, { isStatic: !0 }),
+      ]),
+        s.add(f.world, u));
+    }
+    ((o.start = () => {
+      o.started ||
+        ((o.started = !0),
+        (function () {
+          b();
+          const e = Math.min(h, g);
+          p.forEach((t, a) => {
+            const o = "circle" === t.dataset.shape,
+              r = (t.naturalWidth || 1) / (t.naturalHeight || 1);
+            let l = n(e * (o ? 0.27 : 0.32), 96, o ? 230 : 300);
+            !o && r < 1.1 && (l *= 0.8);
+            const d = l / r;
+            ((t.style.width = l + "px"), (t.style.height = d + "px"));
+            const p = n(Math.random() * h, l, h - l),
+              u = -d - 160 * a - 120 * Math.random(),
+              g = o
+                ? i.circle(p, u, 0.47 * l, {
+                    restitution: 0.55,
+                    friction: 0.25,
+                    frictionAir: 0.008,
+                    density: 0.002,
+                  })
+                : i.rectangle(p, u, 0.9 * l, 0.82 * d, {
+                    chamfer: { radius: 0.25 * Math.min(l, d) },
+                    restitution: 0.4,
+                    friction: 0.3,
+                    frictionAir: 0.01,
+                    density: 0.002,
+                  });
+            (c.setAngle(g, 1.2 * (Math.random() - 0.5)),
+              c.setAngularVelocity(g, 0.2 * (Math.random() - 0.5)),
+              (g._w = l),
+              (g._h = d),
+              (t._b = g),
+              (t.style.visibility = "visible"),
+              (t.dataset.cursor = "Lánzame"),
+              s.add(f.world, g));
+          });
+        })(),
+        (m = !0));
+    }),
+      gsap.ticker.add((e, t) => {
+        m &&
+          (r.update(f, Math.min(t, 32)),
+          p.forEach((e) => {
+            const t = e._b;
+            t &&
+              (e.style.transform = `translate(${t.position.x - t._w / 2}px,${t.position.y - t._h / 2}px) rotate(${t.angle}rad)`);
+          }));
+      }));
+    const w = (e) => {
+      const t = d.getBoundingClientRect();
+      return { x: e.clientX - t.left, y: e.clientY - t.top };
+    };
+    return (
+      p.forEach((e) => {
+        (e.addEventListener("pointerdown", (t) => {
+          if (!e._b) return;
+          (t.preventDefault(), e.setPointerCapture(t.pointerId));
+          const a = w(t),
+            o = e._b;
+          ((y = l.create({
+            pointA: a,
+            bodyB: o,
+            pointB: { x: a.x - o.position.x, y: a.y - o.position.y },
+            stiffness: 0.12,
+            damping: 0.05,
+            length: 0,
+          })),
+            (y.angleB = o.angle),
+            s.add(f.world, y));
+        }),
+          e.addEventListener("pointermove", (t) => {
+            y && y.bodyB === e._b && (y.pointA = w(t));
+          }));
+        const t = () => {
+          y && y.bodyB === e._b && (s.remove(f.world, y), (y = null));
+        };
+        (e.addEventListener("pointerup", t),
+          e.addEventListener("pointercancel", t));
+      }),
+      addEventListener("resize", () => {
+        o.started && b();
+      }),
+      o
+    );
+  })();
+  if (o && !r) {
+    const a = e(".cursor"),
+      o = a.firstElementChild,
+      r = { x: innerWidth / 2, y: innerHeight / 2 },
+      n = { x: r.x, y: r.y };
+    (addEventListener("pointermove", (e) => {
+      ((n.x = e.clientX), (n.y = e.clientY));
+    }),
+      gsap.ticker.add(() => {
+        ((r.x += 0.22 * (n.x - r.x)),
+          (r.y += 0.22 * (n.y - r.y)),
+          (a.style.transform = `translate(${r.x}px,${r.y}px)`));
+        const e = document.elementFromPoint(n.x, n.y),
+          t = e && e.closest && e.closest("[data-cursor]"),
+          i = t
+            ? t.dataset.cursor
+            : $.hover && !Ae()
+              ? $.dragging
+                ? ""
+                : "Gírame"
+              : "";
+        i
+          ? (o.textContent !== i && (o.textContent = i), a.classList.add("big"))
+          : a.classList.remove("big");
+      }),
+      t(".magnetic, .cta-big").forEach((e) => {
+        (e.addEventListener("pointermove", (t) => {
+          const a = e.getBoundingClientRect();
+          gsap.to(e, {
+            x: 0.2 * (t.clientX - a.left - a.width / 2),
+            y: 0.3 * (t.clientY - a.top - a.height / 2),
+            duration: 0.4,
+            ease: "power3.out",
+          });
+        }),
+          e.addEventListener("pointerleave", () =>
+            gsap.to(e, { x: 0, y: 0, duration: 1, ease: "elastic.out(1,.35)" }),
+          ));
+      }));
+  }
+  const ke = new IntersectionObserver(
+    (e) =>
+      e.forEach((e) => {
+        const t = e.target;
+        if (e.isIntersecting) {
+          const e = t.play();
+          e && e.catch && e.catch(() => {});
+        } else t.pause();
+      }),
+    {
+      threshold: 0.1,
+    },
+  );
+  t("video").forEach((e) => {
+    ((e.muted = !0), ke.observe(e));
+  });
+  ((e("#fxStars").innerHTML = Array.from({ length: 8 }, () => "<b>★</b>").join(
+    "",
+  )),
+    gsap.set("#fx i", { xPercent: -101 }));
+  let Me = null;
+  function $e(e = { x: 0.5, y: 0.55 }, t = 70) {
+    if (window.confetti && !r) {
+      try {
+        Me =
+          Me ||
+          ["🫓", "🧀", "🥑", "🌽", "🍹", "🥟"].map((e) =>
+            confetti.shapeFromText({ text: e, scalar: 2.4 }),
+          );
+      } catch (e) {
+        Me = [];
+      }
+      (Me.length &&
+        confetti({
+          shapes: Me,
+          scalar: 2.4,
+          particleCount: t,
+          spread: 100,
+          startVelocity: 45,
+          origin: e,
+          zIndex: 300,
+          ticks: 220,
+          gravity: 1,
+        }),
+        confetti({
+          particleCount: 90,
+          spread: 120,
+          startVelocity: 50,
+          origin: e,
+          colors: ["#ffcf00", "#0033ff", "#e21b1b", "#fbeee0", "#ff9500"],
+          zIndex: 300,
+        }));
+    }
+  }
+  function Ee(e) {
+    return new Promise((a) => {
+      if (r) return (e && e(), a());
+      const o = t("#fx i"),
+        n = t("#fxStars b"),
+        i = Math.min(0.3 * innerWidth, 0.14 * innerHeight);
+      (gsap.killTweensOf(o),
+        gsap.killTweensOf(n),
+        gsap
+          .timeline({ onComplete: a })
+          .set(o, { xPercent: -101 })
+          .set(n, { x: 0, y: 0, scale: 0 })
+          .to(o, {
+            xPercent: 0,
+            duration: 0.5,
+            ease: "power3.inOut",
+            stagger: 0.08,
+          })
+          .add(
+            () =>
+              n.forEach((e, t) => {
+                const a = ((20 * t - 70) * Math.PI) / 180;
+                gsap.fromTo(
+                  e,
+                  { x: 0, y: 0, scale: 0, rotate: -180 },
+                  {
+                    x: Math.sin(a) * i,
+                    y: -Math.cos(a) * i + 0.55 * i,
+                    scale: 1,
+                    rotate: 0,
+                    duration: 0.45,
+                    ease: "back.out(2.2)",
+                    delay: 0.035 * t,
+                  },
+                );
+              }),
+            "-=.12",
+          )
+          .add(() => {
+            e && e();
+          }, "+=.6")
+          .to(n, { scale: 0, duration: 0.22, stagger: 0.02 }, "+=.05")
+          .to(
+            o,
+            {
+              xPercent: 101,
+              duration: 0.55,
+              ease: "power3.inOut",
+              stagger: 0.08,
+            },
+            "-=.1",
+          ));
+    });
+  }
+  const Te = e("#pedido"),
+    Le = e("#reserva");
+  let Pe,
+    Ce = null;
+  function Ae() {
+    return !!Ce || Ye || U || Ke.classList.contains("open");
+  }
+  function Se(e) {
+    (D(),
+      it.classList.remove("open"),
+      Ce && Ce !== e && He(!0),
+      (Ce = e),
+      L.stop(),
+      document.body.classList.add("locked"),
+      e.classList.add("open"),
+      e.setAttribute("aria-hidden", "false"));
+  }
+  function He(e) {
+    const t = Ce;
+    t &&
+      ((Ce = null),
+      gsap.to(t, {
+        clipPath: "inset(0 0 100% 0)",
+        duration: e ? 0 : 0.7,
+        ease: "power4.inOut",
+        onComplete: () => {
+          (t.classList.remove("open"),
+            t.setAttribute("aria-hidden", "true"),
+            gsap.set(t, { clipPath: "none" }));
+        },
+      }),
+      document.body.classList.remove("locked"),
+      Ye || U || L.start());
+  }
+  function Re() {
+    (Ye && Je(),
+      rt(),
+      Be(),
+      Ee(() => {
+        (Se(Te),
+          (Te.scrollTop = 0),
+          (e(".pd-panel").scrollTop = 0),
+          (function () {
+            Pe && Pe.kill();
+            const e = (e) => Te.querySelector(e),
+              t = e("#pdArepa"),
+              o = e("#pdMoto"),
+              r = e(".moto-body"),
+              n = e("#pdStamp"),
+              i = [".ar-l1", ".ar-l2", ".ar-l3", ".ar-l4"].map(e),
+              s = Te.querySelectorAll(".steam path");
+            (gsap.killTweensOf([t, o, r, n, ...s]),
+              gsap.set([t, o, r, n], { clearProps: "transform,opacity" }),
+              gsap.set(e(".ar-shadow"), {
+                scale: 0.3,
+                opacity: 0,
+                transformOrigin: "50% 50%",
+              }),
+              gsap.set(e(".ar-plate"), {
+                scale: 0.4,
+                opacity: 0,
+                transformOrigin: "50% 50%",
+              }),
+              gsap.set([e(".ar-bot"), ...i, e(".ar-top")], {
+                y: -340,
+                opacity: 0,
+                scale: 1,
+                rotation: 0,
+                transformOrigin: "50% 100%",
+              }),
+              gsap.set(e(".steam"), { opacity: 0 }),
+              gsap.set(n, { scale: 0, rotate: -50 }),
+              gsap.set(o, { x: -innerWidth }));
+            const c = (Pe = gsap.timeline({ delay: 0.1 }));
+            (c
+              .to(e(".ar-shadow"), {
+                scale: 1,
+                opacity: 0.35,
+                duration: 0.5,
+                ease: "power2.out",
+              })
+              .to(
+                e(".ar-plate"),
+                { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" },
+                "<",
+              )
+              .to(
+                e(".ar-bot"),
+                { y: 0, opacity: 1, duration: 0.42, ease: "power3.in" },
+                "-=.15",
+              )
+              .to(e(".ar-bot"), {
+                scaleY: 0.8,
+                scaleX: 1.06,
+                duration: 0.09,
+                yoyo: !0,
+                repeat: 1,
+              }),
+              i.forEach((e, t) =>
+                c
+                  .to(
+                    e,
+                    { y: 0, opacity: 1, duration: 0.34, ease: "power3.in" },
+                    t ? "-=.16" : "+=.02",
+                  )
+                  .to(e, { scaleY: 0.65, duration: 0.07, yoyo: !0, repeat: 1 }),
+              ),
+              c
+                .set(e(".ar-top"), { opacity: 1, rotation: -28 }, "+=.05")
+                .to(e(".ar-top"), {
+                  y: 0,
+                  rotation: 0,
+                  duration: 0.5,
+                  ease: "power3.in",
+                })
+                .to(t, {
+                  scaleY: 0.88,
+                  scaleX: 1.06,
+                  transformOrigin: "50% 85%",
+                  duration: 0.1,
+                })
+                .to(t, {
+                  scaleY: 1,
+                  scaleX: 1,
+                  duration: 0.9,
+                  ease: "elastic.out(1,.32)",
+                })
+                .to(e(".steam"), { opacity: 0.8, duration: 0.5 }, "<")
+                .add(
+                  () => $e(a() ? { x: 0.5, y: 0.2 } : { x: 0.28, y: 0.42 }, 40),
+                  "<",
+                )
+                .to(
+                  n,
+                  { scale: 1, rotate: -12, duration: 0.7, ease: "back.out(3)" },
+                  "<.15",
+                )
+                .to(o, { x: 0, duration: 1.4, ease: "power3.out" }, "<.1")
+                .fromTo(
+                  o.querySelectorAll(".wheel"),
+                  { rotation: 0 },
+                  {
+                    rotation: 1080,
+                    transformOrigin: "50% 50%",
+                    duration: 1.4,
+                    ease: "power3.out",
+                  },
+                  "<",
+                )
+                .fromTo(
+                  o.querySelectorAll(".puffs circle"),
+                  {
+                    scale: 0.2,
+                    opacity: 0.9,
+                    transformOrigin: "50% 50%",
+                    x: 0,
+                  },
+                  {
+                    scale: 1.9,
+                    opacity: 0,
+                    x: -34,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    repeat: 2,
+                  },
+                  "<",
+                )
+                .to(
+                  r,
+                  {
+                    rotation: -7,
+                    transformOrigin: "20% 90%",
+                    duration: 0.16,
+                    yoyo: !0,
+                    repeat: 1,
+                    ease: "power2.out",
+                  },
+                  "-=.25",
+                )
+                .add(() => {
+                  (gsap.fromTo(
+                    s,
+                    { y: 14 },
+                    {
+                      y: -10,
+                      duration: 1.4,
+                      repeat: -1,
+                      yoyo: !0,
+                      ease: "sine.inOut",
+                      stagger: 0.2,
+                    },
+                  ),
+                    gsap.to(t, {
+                      y: -8,
+                      duration: 1.7,
+                      repeat: -1,
+                      yoyo: !0,
+                      ease: "sine.inOut",
+                    }),
+                    gsap.to(r, {
+                      y: -2,
+                      duration: 0.16,
+                      repeat: -1,
+                      yoyo: !0,
+                      ease: "sine.inOut",
+                    }),
+                    gsap.to(n, {
+                      rotate: -6,
+                      duration: 1.2,
+                      repeat: -1,
+                      yoyo: !0,
+                      ease: "sine.inOut",
+                    }));
+                }));
+          })(),
+          gsap.fromTo(
+            ".pd-panel > *",
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.05,
+              duration: 0.8,
+              ease: "power4.out",
+              delay: 0.2,
+              overwrite: !0,
+            },
+          ),
+          setTimeout(() => e("#pdGo").focus({ preventScroll: !0 }), 1400));
+      }));
+  }
+  function Be() {
+    const t = Object.keys(nt).filter((e) => v[e] && nt[e] > 0);
+    e("#pdMesa").innerHTML = t.length
+      ? '<p class="ov-picks-t" style="margin-top:0">Lo que tienes en tu mesa</p>' +
+        t
+          .map(
+            (e) =>
+              `<div class="pm"><span>${nt[e]} × ${v[e].n}</span><span>${c((v[e].p || 0) * nt[e])}</span></div>`,
+          )
+          .join("") +
+        `<div class="pm pm-t"><span>Total aprox.</span><span>${c(t.reduce((e, t) => e + (v[t].p || 0) * nt[t], 0))}</span></div>`
+      : "";
+  }
+  t("[data-close-ov]").forEach((e) => e.addEventListener("click", () => He()));
+  const qe = [
+    ["arepas", null, "Reina Pepiada"],
+    ["aperitivos", "Tequeños", "Tequeños"],
+    ["aperitivos", "Plátanos", "Plátano frito con queso"],
+    ["aperitivos", "Patacones", "Reina"],
+  ]
+    .map((e) => x(...e))
+    .filter(Boolean);
+  ((e("#pdPicks").innerHTML = qe
+    .map(
+      (e) =>
+        `<button class="pd-pick" data-add="${e.id}">${M(e)}${e.n}<i>+</i></button>`,
+    )
+    .join("")),
+    e("#pdPicks").addEventListener("click", (e) => {
+      const t = e.target.closest("[data-add]");
+      t && (ct(t.dataset.add, t), Be());
+    }),
+    e("#pdGo").addEventListener("click", () => {
+      $e({ x: 0.7, y: 0.6 }, 80);
+      const t = e("#pdArepa"),
+        a = e("#pdMoto");
+      (Pe && Pe.progress(1), gsap.killTweensOf(t));
+      const o = t.getBoundingClientRect(),
+        r = a.getBoundingClientRect();
+      (gsap
+        .timeline()
+        .to(t, {
+          x: r.left + 0.33 * r.width - (o.left + o.width / 2),
+          y: r.top + 0.35 * r.height - (o.top + o.height / 2),
+          scale: 0.2,
+          rotation: 360,
+          duration: 0.7,
+          ease: "power2.in",
+        })
+        .set(t, { opacity: 0 })
+        .to("#pdStamp", { scale: 0, duration: 0.2 }, 0)
+        .to(
+          a,
+          { x: 1.3 * innerWidth, duration: 0.9, ease: "power3.in" },
+          "-=.05",
+        ),
+        f("¡Pedido en marcha! Se abre la tienda online"));
+    }),
+    t(".rv-card").forEach((e) =>
+      e.addEventListener("click", () => {
+        const t = e.querySelector(".rv-stamp");
+        gsap.fromTo(
+          t,
+          { scale: 2.5, opacity: 0, rotate: 30 },
+          {
+            scale: 1,
+            opacity: 1,
+            rotate: 12,
+            duration: 0.5,
+            ease: "back.out(3)",
+          },
+        );
+        const a = e.getBoundingClientRect();
+        ($e(
+          {
+            x: (a.left + a.width / 2) / innerWidth,
+            y: (a.top + a.height / 2) / innerHeight,
+          },
+          40,
+        ),
+          f("¡Te esperamos! Se abre la reserva"));
+      }),
+    ),
+    document.addEventListener("click", (t) => {
+      if (t.target.closest("[data-open-pedido]"))
+        return (t.preventDefault(), void Re());
+      const o = t.target.closest("[data-open-reserva]");
+      if (o)
+        return (
+          t.preventDefault(),
+          (r = o.dataset.openReserva),
+          Ye && Je(),
+          rt(),
+          void Ee(() => {
+            (Se(Le),
+              (Le.scrollTop = 0),
+              gsap.from(".rv-head > *", {
+                y: 60,
+                opacity: 0,
+                stagger: 0.08,
+                duration: 0.9,
+                ease: "power4.out",
+                delay: 0.15,
+              }),
+              gsap.fromTo(
+                ".rv-plate",
+                { y: -300, rotate: -180, scale: 0.4 },
+                {
+                  y: 0,
+                  rotate: 0,
+                  scale: 1,
+                  stagger: 0.12,
+                  duration: 1,
+                  ease: "bounce.out",
+                  delay: 0.25,
+                },
+              ),
+              gsap.fromTo(
+                ".rv-card",
+                { y: 160, rotateX: -50, opacity: 0, transformPerspective: 1e3 },
+                {
+                  y: 0,
+                  rotateX: 0,
+                  opacity: 1,
+                  stagger: 0.12,
+                  duration: 1.1,
+                  ease: "power4.out",
+                  delay: 0.3,
+                },
+              ),
+              gsap.fromTo(
+                ".rv-logo",
+                { scale: 0, rotate: -200 },
+                {
+                  scale: 1,
+                  rotate: 0,
+                  stagger: 0.12,
+                  duration: 1,
+                  ease: "back.out(2)",
+                  delay: 0.6,
+                },
+              ),
+              r &&
+                setTimeout(() => {
+                  const t = e(`.rv-card[data-loc="${r}"]`);
+                  t &&
+                    (a() &&
+                      t.scrollIntoView({ block: "center", behavior: "smooth" }),
+                    gsap.fromTo(
+                      t,
+                      { scale: 1 },
+                      { scale: 1.04, duration: 0.3, yoyo: !0, repeat: 3 },
+                    ),
+                    t.focus({ preventScroll: !0 }));
+                }, 1300));
+          })
+        );
+      var r;
+      const n = t.target.closest("[data-open-carta]");
+      n && (t.preventDefault(), me(n.dataset.openCarta || ""));
+    }));
+  const We = e("#cartaOv"),
+    Oe = e("#cMain"),
+    je = e("#cInner"),
+    Ie = e("#cNav");
+  let ze = !1,
+    Xe = "",
+    Ye = !1;
+  const Fe = (e) => e.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function Ge() {
+    const e = Fe(Xe.trim());
+    let t = "",
+      a = "",
+      o = !1;
+    (w.forEach((r) => {
+      let n = "";
+      (r.groups.forEach((a) => {
+        const i = a.items.filter(
+          (t) =>
+            (!ze || t.veg) &&
+            (!e || Fe(t.n + " " + t.d + " " + a.name).includes(e)),
+        );
+        if (!i.length) return;
+        o = !0;
+        const s = r.id + "|" + a.name,
+          d = i.find((e) => e.img) || i[0];
+        ((t += `<section class="grp" data-key="${s}" data-cat="${r.id}">\n        <div class="grp-head"><div class="gh-media">${M(d)}</div><div class="gh-txt"><h3>${a.name}</h3><span>${i.length} ${1 === i.length ? "opción" : "opciones"}</span></div></div>\n        <div class="grp-grid">${i.map((e) => `<article class="card" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.n}, ${c(e.p)}">\n          <div class="card-media">${M(e)}</div><span class="card-price">${l(e.p)}</span>${e.veg ? `<span class="card-veg"><span class="leaf"></span>${e.vegan ? "Vegano" : "Veggie"}</span>` : ""}\n          <div class="card-body"><h4>${e.n}</h4>${e.d ? `<p>${e.d}</p>` : ""}</div>\n          <button class="card-add" data-add="${e.id}" aria-label="Añadir ${e.n} a tu mesa">+</button></article>`).join("")}</div></section>`),
+          (n += `<button data-key="${s}">${"Arepas" === a.name ? "Todas las arepas" : a.name}<small>${i.length}</small></button>`));
+      }),
+        n && (a += `<p class="cn-cat">${r.name}</p>${n}`));
+    }),
+      o ||
+        (t = `<p class="c-empty">Nada con “${Xe}”${ze ? " en veggie" : ""}.<small>Prueba con otro ingrediente o quita el filtro.</small></p>`),
+      (je.innerHTML = t),
+      (Ie.innerHTML = a),
+      (Oe[Ue.s] = 0),
+      (_e = 0),
+      Ne());
+  }
+  let _e = 0,
+    Ze = !1;
+  const Ue = E
+    ? { s: "scrollTop", o: "offsetTop", z: "scrollHeight", c: "clientHeight" }
+    : { s: "scrollLeft", o: "offsetLeft", z: "scrollWidth", c: "clientWidth" };
+  function De() {
+    const e = _e - Oe[Ue.s];
+    if (Math.abs(e) < 0.5) return ((Oe[Ue.s] = _e), void (Ze = !1));
+    ((Oe[Ue.s] += 0.13 * e), requestAnimationFrame(De));
+  }
+  function Ve(e) {
+    ((_e = n(e, 0, Oe[Ue.z] - Oe[Ue.c])),
+      Ze || ((Ze = !0), requestAnimationFrame(De)));
+  }
+  function Ne() {
+    const o = Oe[Ue.z] - Oe[Ue.c];
+    e("#cProg").style.transform = `scaleX(${o > 0 ? Oe[Ue.s] / o : 1})`;
+    let r = null;
+    if (
+      (t(".grp", je).forEach((e) => {
+        e[Ue.o] - 80 <= Oe[Ue.s] && (r = e.dataset.key);
+      }),
+      !r)
+    ) {
+      const t = e(".grp", je);
+      r = t && t.dataset.key;
+    }
+    t("button", Ie).forEach((e) => {
+      const t = e.dataset.key === r;
+      t !== e.classList.contains("on") &&
+        (e.classList.toggle("on", t),
+        t && a() && e.scrollIntoView({ inline: "center", block: "nearest" }));
+    });
+  }
+  function Qe() {
+    const e = t(".card, .grp-head", je)
+      .filter((e) => e[Ue.o] < Oe[Ue.s] + 1.4 * innerWidth)
+      .slice(0, 26);
+    gsap.from(e, {
+      y: 70,
+      opacity: 0,
+      rotate: () => gsap.utils.random(-5, 5),
+      duration: 0.8,
+      ease: "back.out(1.6)",
+      stagger: 0.025,
+      clearProps: "transform,opacity",
+    });
+  }
+  function Je() {
+    Ye &&
+      ((Ye = !1),
+      gsap.to(We, {
+        clipPath: `circle(0px at ${innerWidth / 2}px ${innerHeight / 2}px)`,
+        duration: r ? 0 : 0.7,
+        ease: "power3.inOut",
+        onComplete: () => {
+          (We.classList.remove("open"), We.setAttribute("aria-hidden", "true"));
+        },
+      }),
+      document.body.classList.remove("locked"),
+      U || Ce || L.start());
+  }
+  (E ||
+    Oe.addEventListener(
+      "wheel",
+      (e) => {
+        (e.preventDefault(),
+          Ze || (_e = Oe.scrollLeft),
+          Ve(
+            _e +
+              1.15 *
+                (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX),
+          ));
+      },
+      { passive: !1 },
+    ),
+    Oe.addEventListener(
+      "scroll",
+      () => {
+        (Ze || (_e = Oe[Ue.s]), Ne());
+      },
+      { passive: !0 },
+    ),
+    Ie.addEventListener("click", (t) => {
+      const a = t.target.closest("[data-key]");
+      if (!a) return;
+      const o = e(`.grp[data-key="${CSS.escape(a.dataset.key)}"]`, je);
+      o && Ve(o[Ue.o] - 20);
+    }),
+    e("#cSearch").addEventListener("input", (e) => {
+      ((Xe = e.target.value), Ge());
+    }),
+    e("#cVeg").addEventListener("click", (e) => {
+      ((ze = !ze),
+        e.currentTarget.setAttribute("aria-pressed", ze),
+        Ge(),
+        Qe());
+    }),
+    je.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-add]");
+      if (t) return (e.stopPropagation(), void ct(t.dataset.add, t));
+      const a = e.target.closest(".card");
+      a && ot(a.dataset.id);
+    }),
+    je.addEventListener("keydown", (e) => {
+      "Enter" === e.key && e.target.matches(".card") && ot(e.target.dataset.id);
+    }),
+    t("[data-close-carta]").forEach((e) => e.addEventListener("click", Je)));
+  const Ke = e("#sheet"),
+    et = e(".sheet-card");
+  let tt = null;
+  const at = (e) =>
+    (e || "")
+      .replace(/\(.*?\)/g, "")
+      .replace(/[.!¡¿?]/g, ",")
+      .split(/,|\+| y | con /i)
+      .map((e) => e.trim())
+      .filter(
+        (e) =>
+          e.length > 2 &&
+          e.length < 32 &&
+          !/^(un|una|el|la|para|si|recomendado)\b/i.test(e),
+      )
+      .slice(0, 8);
+  function ot(t) {
+    const o = v[t];
+    o &&
+      ((tt = o),
+      (e("#shMedia").innerHTML = M(o, !0)),
+      (e("#shGrp").textContent =
+        "Arepas" === o.grp ? "Arepas" : `${o.catName} — ${o.grp}`),
+      (e("#shName").textContent = o.n),
+      (e("#shDesc").textContent =
+        o.d ||
+        ("bebidas" === o.cat
+          ? "Pregunta por las opciones del día."
+          : "Pregunta al equipo por los detalles de este plato.")),
+      (e("#shIng").innerHTML =
+        at(o.d)
+          .map((e) => `<li>${e.charAt(0).toUpperCase() + e.slice(1)}</li>`)
+          .join("") +
+        (o.veg
+          ? `<li style="background:#2f6b3a;color:#fbeee0;border:0">${o.vegan ? "Vegano" : "Veggie"}</li>`
+          : "")),
+      (e("#shPrice").textContent = c(o.p)),
+      Ke.classList.add("open"),
+      Ke.setAttribute("aria-hidden", "false"),
+      L.stop(),
+      gsap.to(".sheet-bg", { opacity: 1, duration: 0.4 }),
+      gsap.fromTo(
+        et,
+        a() ? { y: "110%", x: 0 } : { x: "110%", y: 0 },
+        a()
+          ? { y: "0%", duration: 0.8, ease: "power4.out" }
+          : { x: "0%", duration: 0.9, ease: "power4.out" },
+      ),
+      gsap.from("#shMedia > *", {
+        scale: 1.3,
+        duration: 1.4,
+        ease: "power3.out",
+      }),
+      gsap.from(".sheet-ing li", {
+        y: 14,
+        opacity: 0,
+        stagger: 0.04,
+        duration: 0.5,
+        delay: 0.3,
+      }),
+      setTimeout(() => e(".sheet-x").focus({ preventScroll: !0 }), 300));
+  }
+  function rt() {
+    Ke.classList.contains("open") &&
+      (gsap.to(".sheet-bg", { opacity: 0, duration: 0.3 }),
+      gsap.to(
+        et,
+        a()
+          ? { y: "110%", duration: 0.45, ease: "power3.in" }
+          : { x: "110%", duration: 0.5, ease: "power3.in" },
+      ),
+      setTimeout(() => {
+        (Ke.classList.remove("open"),
+          Ke.setAttribute("aria-hidden", "true"),
+          Ye || U || Ce || L.start());
+      }, 500));
+  }
+  (t("[data-close-sheet]").forEach((e) => e.addEventListener("click", rt)),
+    e("#shAdd").addEventListener(
+      "click",
+      (e) => tt && ct(tt.id, e.currentTarget),
+    ));
+  let nt = s.get("cube_mesa", {});
+  if (nt && "object" === typeof nt) {
+    const migrated = {};
+    Object.keys(nt).forEach((key) => {
+      const qty = Number(nt[key]) || 0;
+      if (!qty) return;
+      if (v[key]) {
+        migrated[key] = (migrated[key] || 0) + qty;
+        return;
+      }
+      const [categoryId, groupIndex, itemIndex] = key.split("-");
+      const categoryIndex = w.findIndex((category) => category.id === categoryId);
+      const nextKey = categoryIndex + "-" + groupIndex + "-" + itemIndex;
+      if (categoryIndex >= 0 && v[nextKey]) {
+        migrated[nextKey] = (migrated[nextKey] || 0) + qty;
+      }
+    });
+    nt = migrated;
+  }
+  if (!s.get("cube_legacy_migrated", false)) {
+    try {
+      const legacy = s.get("dishes", []);
+      if (Array.isArray(legacy)) {
+        legacy.forEach((row) => {
+          const legacyName = Array.isArray(row) ? String(row[0] || "") : String(row && row.name || "");
+          if (!legacyName) return;
+          const match = Object.values(v).find(
+            (item) => item.n.toLowerCase() === legacyName.toLowerCase(),
+          );
+          if (match) nt[match.id] = (nt[match.id] || 0) + 1;
+        });
+      }
+    } catch (error) {
+      console.warn("No se pudo migrar el carrito antiguo", error);
+    }
+    s.set("cube_legacy_migrated", true);
+  }
+  const it = e("#mesa");
+  function st() {
+    const t = Object.keys(nt).filter((e) => v[e] && nt[e] > 0);
+    ((e("#mesaCount").textContent = t.reduce((e, t) => e + nt[t], 0)),
+      (e("#mesaTotal").textContent = c(
+        t.reduce((e, t) => e + (v[t].p || 0) * nt[t], 0),
+      )),
+      (e("#mesaList").innerHTML = t.length
+        ? t
+            .map(
+              (e) =>
+                `<li><div class="mn">${v[e].n}<small>${v[e].grp}</small></div><div class="qty"><button data-q="-1" data-id="${e}" aria-label="Quitar uno">−</button><b>${nt[e]}</b><button data-q="1" data-id="${e}" aria-label="Añadir uno">+</button></div></li>`,
+            )
+            .join("")
+        : "<li>Todavía nada. Abre la carta y pulsa + en lo que te apetezca.</li>"),
+      s.set("cube_mesa", nt));
+  }
+  function ct(t, a) {
+    ((nt[t] = (nt[t] || 0) + 1), st());
+    const o = e("#mesaBtn"),
+      r = a.getBoundingClientRect(),
+      n = o.getBoundingClientRect(),
+      i = v[t],
+      s = document.createElement("div");
+    ((s.innerHTML = i.img
+      ? `<img src="${k(i)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+      : ""),
+      Object.assign(s.style, {
+        position: "fixed",
+        left: r.left + r.width / 2 - 22 + "px",
+        top: r.top + r.height / 2 - 22 + "px",
+        width: "44px",
+        height: "44px",
+        borderRadius: "50%",
+        background: "#ff9500",
+        border: "3px solid #fbeee0",
+        zIndex: 400,
+        pointerEvents: "none",
+      }),
+      document.body.appendChild(s));
+    const c = n.left + n.width - 22 - (r.left + r.width / 2),
+      l = n.top + n.height / 2 - (r.top + r.height / 2);
+    (gsap
+      .timeline({
+        onComplete: () => {
+          (s.remove(),
+            o.classList.remove("bump"),
+            o.offsetWidth,
+            o.classList.add("bump"));
+        },
+      })
+      .to(s, { x: c, rotation: 360, duration: 0.8, ease: "power1.inOut" }, 0)
+      .to(s, { y: l - 140, duration: 0.36, ease: "power2.out" }, 0)
+      .to(s, { y: l, duration: 0.44, ease: "power2.in" }, 0.36)
+      .to(s, { scale: 0.3, duration: 0.2 }, 0.6),
+      f(`${i.n} — añadido a tu mesa`));
+  }
+  (e("#mesaList").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-q]");
+    t &&
+      ((nt[t.dataset.id] = Math.max(0, (nt[t.dataset.id] || 0) + +t.dataset.q)),
+      nt[t.dataset.id] || delete nt[t.dataset.id],
+      st());
+  }),
+    e("#mesaBtn").addEventListener("click", () => {
+      const e = !it.classList.contains("open");
+      (it.classList.toggle("open", e), it.setAttribute("aria-hidden", !e));
+    }),
+    e("#mesaClose").addEventListener("click", () => {
+      (it.classList.remove("open"), it.setAttribute("aria-hidden", "true"));
+    }),
+    e("#mesaClear").addEventListener("click", () => {
+      ((nt = {}), st());
+    }),
+    st());
+  addEventListener("keydown", (event) => {
+    if ("Escape" !== event.key) return;
+    if (Ke.classList.contains("open")) return rt();
+    if (it.classList.contains("open")) {
+      it.classList.remove("open");
+      it.setAttribute("aria-hidden", "true");
+      return;
+    }
+    if (Ce) return He();
+    if (Ye) return Je();
+    return void D();
+  });
+  const Pt = e("#inPct"),
+    Ct = { v: 0 };
+  let At = 0;
+  const St = [
+      "img/logo-day.webp",
+      "img/logo-fusion.webp",
+      "img/logo-font.webp",
+      "img/d-carne.webp",
+      "img/reina.webp",
+      "img/day-lamp.webp",
+    ],
+    Ht = St.length + 4,
+    Rt = () => {
+      (At++,
+        gsap.to(Ct, {
+          v: Math.round((At / Ht) * 100),
+          duration: 0.6,
+          onUpdate: () => (Pt.textContent = Math.round(Ct.v)),
+        }));
+    },
+    Bt = St.map(
+      (e) =>
+        new Promise((t) => {
+          const a = new Image();
+          ((a.onload = a.onerror =
+            () => {
+              (Rt(), t());
+            }),
+            (a.src = d(e)));
+        }),
+    ),
+    qt = [0, 20, 40, 59].map((e) => ie(e).then(Rt)),
+    Wt = (document.fonts ? document.fonts.ready : Promise.resolve()).then(
+      () => $.ok && $.build(),
+    );
+  let Ot;
+  (gsap.from("#inLine", { opacity: 0, y: 10, duration: 1, delay: 0.3 }),
+    gsap.set(".dock", { yPercent: 200 }),
+    $.ok && gsap.to($, { gather: 0.18, duration: 3, ease: "sine.inOut" }),
+    Promise.race([
+      Promise.all([
+        ...Bt,
+        ...qt,
+        Wt,
+        new Promise((e) => setTimeout(e, r ? 0 : 1500)),
+      ]),
+      new Promise((e) => setTimeout(e, 9e3)),
+    ]).then(function () {
+      ((Pt.textContent = 100),
+        se(0),
+        (function () {
+          (t(".reveal").forEach((e) =>
+            gsap.from(e, {
+              yPercent: 110,
+              rotate: 5,
+              opacity: 0,
+              duration: 1.1,
+              ease: "power4.out",
+              scrollTrigger: {
+                trigger: e,
+                containerAnimation: q,
+                start: "left 92%",
+                toggleActions: "play none none reverse",
+              },
+            }),
+          ),
+            document.querySelectorAll(".loc").forEach((e, t) => {
+              (gsap.from(e.querySelector(".loc-visual"), {
+                y: 100,
+                rotate: -3,
+                opacity: 0,
+                duration: 1.1,
+                ease: "power4.out",
+                scrollTrigger: {
+                  trigger: e,
+                  containerAnimation: q,
+                  start: E ? "top 85%" : "left 70%",
+                  toggleActions: "play none none reverse",
+                },
+              }),
+                gsap.from(
+                  e.querySelectorAll(
+                    ".loc-kicker, .loc-desc, .loc-addr, .loc-dishes, .lc-tags, .lc-btns",
+                  ),
+                  {
+                    y: 40,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.06,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                      trigger: e.querySelector(".loc-body"),
+                      containerAnimation: q,
+                      start: E ? "top 85%" : "left 80%",
+                      toggleActions: "play none none reverse",
+                    },
+                  },
+                ),
+                gsap.fromTo(
+                  e.querySelector(".loc-media > :first-child"),
+                  { xPercent: -5 },
+                  {
+                    xPercent: 5,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: e,
+                      containerAnimation: q,
+                      start: "left right",
+                      end: "right left",
+                      scrub: !0,
+                    },
+                  },
+                ),
+                gsap.fromTo(
+                  e.querySelector(".loc-dish"),
+                  { rotate: -40 },
+                  {
+                    rotate: 30,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: e,
+                      containerAnimation: q,
+                      start: "left right",
+                      end: "right left",
+                      scrub: !0,
+                    },
+                  },
+                ));
+            }));
+          const a = e("#masa");
+          (E
+            ? ScrollTrigger.create({
+                trigger: a,
+                start: "top top",
+                end: "bottom bottom",
+                onUpdate: (e) => {
+                  const t = e.progress;
+                  (se(Math.round(59 * t)),
+                    (pe.style.strokeDashoffset = 301.6 * (1 - t)),
+                    ue(Math.min(4, Math.floor(5 * t))));
+                },
+              })
+            : gsap.to(".m-stage", {
+                x: () => a.offsetWidth - innerWidth,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: a,
+                  containerAnimation: q,
+                  start: "left left",
+                  end: "right right",
+                  scrub: !0,
+                  invalidateOnRefresh: !0,
+                  onUpdate: (e) => {
+                    const t = e.progress;
+                    (se(Math.round(59 * t)),
+                      (pe.style.strokeDashoffset = 301.6 * (1 - t)),
+                      ue(Math.min(4, Math.floor(5 * t))));
+                  },
+                },
+              }),
+            gsap.fromTo(
+              ".m-bgword",
+              { x: "10vw" },
+              {
+                x: "-80vw",
+                ease: "none",
+                scrollTrigger: {
+                  trigger: a,
+                  containerAnimation: q,
+                  start: "left right",
+                  end: "right left",
+                  scrub: !0,
+                },
+              },
+            ),
+            gsap.fromTo(
+              ".m-plate",
+              { rotate: -40 },
+              {
+                rotate: 220,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: a,
+                  containerAnimation: q,
+                  start: "left left",
+                  end: "right right",
+                  scrub: !0,
+                },
+              },
+            ),
+            gsap.from(".m-frame", {
+              scale: 0.5,
+              rotate: -30,
+              ease: "none",
+              scrollTrigger: {
+                trigger: a,
+                containerAnimation: q,
+                start: "left right",
+                end: "left left",
+                scrub: !0,
+              },
+            }),
+            gsap.from(".feat", {
+              y: 80,
+              opacity: 0,
+              rotate: () => gsap.utils.random(-5, 5),
+              stagger: 0.05,
+              duration: 0.9,
+              ease: "back.out(1.4)",
+              scrollTrigger: {
+                trigger: ".cs-grid",
+                containerAnimation: q,
+                start: E ? "top 85%" : "left 90%",
+                toggleActions: "play none none reverse",
+              },
+            }),
+            gsap.from(".r-wrap", {
+              rotate: -240,
+              scale: 0.5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".ruleta",
+                containerAnimation: q,
+                start: "left right",
+                end: "left 25%",
+                scrub: !0,
+              },
+            }),
+            gsap.from(".r-lead, .r-prizes, .r-steps, [data-wheel-spin], .r-fine", {
+              x: 60,
+              opacity: 0,
+              stagger: 0.07,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: ".r-panel",
+                containerAnimation: q,
+                start: "left 88%",
+                toggleActions: "play none none reverse",
+              },
+            }),
+            gsap.from(".q-frame", {
+              scale: 0.6,
+              rotate: -10,
+              opacity: 0,
+              duration: 1.1,
+              ease: "back.out(1.4)",
+              scrollTrigger: {
+                trigger: ".final",
+                containerAnimation: q,
+                start: "left 80%",
+                toggleActions: "play none none reverse",
+              },
+            }),
+            ScrollTrigger.create({
+              trigger: ".f-pitzone",
+              containerAnimation: q,
+              start: "left 75%",
+              onEnter: () => xe.start(),
+            }),
+            gsap.from(".f-big", {
+              scale: 0.3,
+              opacity: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".f-pitzone",
+                containerAnimation: q,
+                start: "left right",
+                end: "left 20%",
+                scrub: !0,
+              },
+            }));
+        })(),
+        ScrollTrigger.refresh(),
+        j());
+      const o = I(),
+        n = gsap.timeline({
+          onComplete: () => {
+            ((S = !0),
+              L.start(),
+              e("#intro").remove(),
+              Y(),
+              (() => {
+                const h = location.hash.slice(1);
+                F.includes(h) && setTimeout(() => G(h), 900);
+              })(),
+              (async function () {
+                const e = [];
+                for (let t = 8; t >= 1; t >>= 1)
+                  for (let a = 0; a < V; a += t) e.includes(a) || e.push(a);
+                for (const t of e) await ie(t);
+              })());
+          },
+        });
+      $.ok && $.cube
+        ? (($.pose.x = innerWidth / 2),
+          ($.pose.y = 0.46 * innerHeight),
+          ($.pose.s = Math.min(innerWidth, innerHeight) * (a() ? 0.42 : 0.3)),
+          n
+            .to($, { gather: 1, duration: r ? 0 : 1.8, ease: "power3.inOut" })
+            .to(
+              $,
+              {
+                spin: 3,
+                duration: 1.1,
+                ease: "power2.in",
+              },
+              0,
+            )
+            .to(
+              $.cube.scale,
+              { x: 1, y: 1, z: 1, duration: 0.5, ease: "power2.out" },
+              "-=.35",
+            )
+            .to(
+              { o: 0 },
+              {
+                o: 1,
+                duration: 0.5,
+                onUpdate() {
+                  $.setOpacity(this.targets()[0].o);
+                },
+              },
+              "<",
+            )
+            .to($, { burst: 1, duration: 1.1, ease: "power2.out" }, "<.15")
+            .to(".in-ui, #inLine", { opacity: 0, duration: 0.4 }, "<")
+            .to($, { spin: 0.25, duration: 1.4, ease: "power3.out" }, "<")
+            .to(
+              ".in-top",
+              { yPercent: -100, duration: 1.1, ease: "power4.inOut" },
+              "-=.6",
+            )
+            .to(
+              ".in-bot",
+              { yPercent: 100, duration: 1.1, ease: "power4.inOut" },
+              "<",
+            )
+            .to(
+              $.pose,
+              { x: o.x, y: o.y, s: o.s, duration: 1.3, ease: "power4.inOut" },
+              "<",
+            ))
+        : (n
+            .to(".in-ui, #inLine", { opacity: 0, duration: 0.4 })
+            .to(".in-top", {
+              yPercent: -100,
+              duration: 1,
+              ease: "power4.inOut",
+            })
+            .to(
+              ".in-bot",
+              { yPercent: 100, duration: 1, ease: "power4.inOut" },
+              "<",
+            ),
+          (X.innerHTML = `<img src="${d("img/logo-day.webp")}" alt="" style="width:100%">`));
+      (n
+        .from(
+          ".hw",
+          { yPercent: 105, duration: 1.2, ease: "power4.out", stagger: 0.1 },
+          "-=.9",
+        )
+        .from(
+          ".hero-kicker, .hero-desc, .hero-chips li, .hero-cta > *",
+          {
+            y: 26,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            stagger: 0.05,
+          },
+          "-=.9",
+        )
+        .from(
+          ".hero-pick",
+          { x: 120, rotate: 8, opacity: 0, duration: 1, ease: "back.out(1.6)" },
+          "-=.6",
+        )
+        .to(
+          ".dock",
+          { yPercent: 0, duration: 1, ease: "back.out(1.6)" },
+          "-=.8",
+        )
+        .from(
+          ".top > *, .hero-tint",
+          { y: -20, opacity: 0, duration: 0.6, stagger: 0.05 },
+          "<",
+        ),
+        ($.interactive = !0));
+    }),
+    addEventListener("resize", () => {
+      (clearTimeout(Ot),
+        (Ot = setTimeout(() => {
+          (ScrollTrigger.refresh(), j(), Y());
+        }, 200)));
+    }));
+
+  document.addEventListener("click", (event) => {
+    const proxyButton = event.target.closest("[data-wheel-spin]");
+    if (!proxyButton) return;
+    const spinButton = a()
+      ? document.querySelector("#m-spin")
+      : document.querySelector("#spin");
+    if (spinButton) spinButton.click();
+  });
+})();

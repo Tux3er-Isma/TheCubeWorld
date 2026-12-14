@@ -1,0 +1,16 @@
+:root {
+    --home-night: #191a1c;
+    --home-cream: #fbeee0;
+    --home-cocoa: #603b2a;
+    --home-orange: #ff9500;
+    --home-mango: #e5c6a5;
+    --home-red: #e21b1b;
+    --home-green: #123b25;
+    --home-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+    --home-radius: 28px;
+    --home-pad: clamp(24px, 5vw, 82px);
+    --home-dock-height: 76px;
+    --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --home-display: "Unbounded", "Arial Black", sans-serif;
+    --home-body: "Hanken Grotesk", "Arial", sans-serif;
+}

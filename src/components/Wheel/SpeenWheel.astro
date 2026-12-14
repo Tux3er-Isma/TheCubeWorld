@@ -5,6 +5,7 @@ import ErrorPopup from "./ErrorPopup.astro";
 import CongratulationPopup from "./CongratulationPopup.astro";
 import TimePopup from "./TimePopup.astro";
 import WinnerPopup from "./WinnerPopup.astro";
+import RestaurantPopup from "./RestaurantPopup.astro";
 
 //Fonts
 //Staaliches
@@ -101,6 +102,9 @@ import bigStar from "../../assets/Wheel/big-star.png";
                 </div>
             </div>
         </div>
+    </div>
+    <div class="popup-restaurant-container">
+        <RestaurantPopup />
     </div>
     <div class="popup-container">
         <Popup />
@@ -280,11 +284,21 @@ import bigStar from "../../assets/Wheel/big-star.png";
         color: #fff;
     }
 
+    .popup-restaurant-container {
+        opacity: 0;
+        position: absolute;
+        width: 505.87px;
+        height: 100vh;
+        top: 0;
+        z-index: -1;
+    }
+
     .popup-container {
         opacity: 0;
         position: absolute;
         width: 505.87px;
         height: 100vh;
+        top: 0;
         z-index: -1;
     }
 
@@ -320,6 +334,7 @@ import bigStar from "../../assets/Wheel/big-star.png";
         position: absolute;
         width: 505.87px;
         height: 100vh;
+        top: 0;
         opacity: 0;
         z-index: -1;
     }
@@ -328,6 +343,7 @@ import bigStar from "../../assets/Wheel/big-star.png";
         position: absolute;
         width: 505.87px;
         height: 100vh;
+        top: 0;
         opacity: 0;
         z-index: -1;
     }
@@ -336,6 +352,7 @@ import bigStar from "../../assets/Wheel/big-star.png";
         position: absolute;
         width: 505.87px;
         height: 100vh;
+        top: 0;
         opacity: 0;
         z-index: -1;
     }
@@ -344,6 +361,7 @@ import bigStar from "../../assets/Wheel/big-star.png";
         position: absolute;
         width: 666px;
         height: 100vh;
+        top: 0;
         opacity: 0;
         z-index: -1;
     }
@@ -753,6 +771,97 @@ import bigStar from "../../assets/Wheel/big-star.png";
     // Variable global para almacenar los datos
     let googleSheetsData = [];
 
+    // Selección del restaurante (se pide en el primer clic sobre la ruleta)
+    const restaurantPopup = document.querySelector(
+        ".popup-restaurant-container",
+    );
+    const restaurantButtons = document.querySelectorAll(
+        "#popup--restaurant [data-restaurant]",
+    );
+    const WHEEL_RESTAURANT_KEY = "wheelRestaurant";
+    const WHEEL_FLOW_RESTART_KEY = "wheelFlowRestart";
+
+    const getWheelRestaurant = () =>
+        localStorage.getItem(WHEEL_RESTAURANT_KEY);
+
+    restaurantButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            localStorage.setItem(
+                WHEEL_RESTAURANT_KEY,
+                button.dataset.restaurant,
+            );
+            // Elegir restaurante (incluso el mismo) reinicia el flujo al paso 1
+            localStorage.setItem(WHEEL_FLOW_RESTART_KEY, "true");
+            const selectedRestaurantText = document.getElementById(
+                "popup__selected-restaurant",
+            );
+            if (selectedRestaurantText) {
+                selectedRestaurantText.textContent = button.textContent.trim();
+            }
+            restaurantPopup.style.animation = "revert-popup 1s forwards";
+            restaurantPopup.style.zIndex = "-1";
+            // Reanudar el flujo normal del clic en la ruleta
+            spin.click();
+        });
+    });
+
+    // Botón de cerrar el popup de restaurante (solo oculta, sin reanudar el giro)
+    const restaurantCloseBtn = document.getElementById(
+        "popup__close--restaurant",
+    );
+    if (restaurantCloseBtn) {
+        restaurantCloseBtn.addEventListener("click", () => {
+            restaurantPopup.style.animation = "revert-popup 1s forwards";
+            restaurantPopup.style.zIndex = "-1";
+        });
+    }
+
+    // Botón de retroceso (login, error y felicidades): volver a elegir restaurante
+    const backToRestaurant = () => {
+        localStorage.removeItem(WHEEL_RESTAURANT_KEY);
+        localStorage.setItem(WHEEL_FLOW_RESTART_KEY, "true");
+        const selectedRestaurantText = document.getElementById(
+            "popup__selected-restaurant",
+        );
+        if (selectedRestaurantText) {
+            selectedRestaurantText.textContent = "";
+        }
+        [popup, errorPopup, congratulationsPopup].forEach((el) => {
+            el.style.animation = "revert-popup 1s forwards";
+            el.style.zIndex = "-1";
+        });
+        restaurantPopup.style.animation = "popup 1s forwards";
+        restaurantPopup.style.zIndex = "2";
+    };
+
+    ["popup__back--1", "popup__back--2", "popup__back--3"].forEach((id) => {
+        document
+            .getElementById(id)
+            ?.addEventListener("click", backToRestaurant);
+    });
+
+    spin.addEventListener(
+        "click",
+        (event) => {
+            if (localStorage.getItem(WHEEL_FLOW_RESTART_KEY) === "true") {
+                event.stopImmediatePropagation();
+                localStorage.removeItem(WHEEL_FLOW_RESTART_KEY);
+                popup.style.animation = "popup 1s forwards";
+                popup.style.zIndex = "2";
+                return;
+            }
+
+            if (getWheelRestaurant()) {
+                return;
+            }
+
+            event.stopImmediatePropagation();
+            restaurantPopup.style.animation = "popup 1s forwards";
+            restaurantPopup.style.zIndex = "2";
+        },
+        true,
+    );
+
     if (window.screen.availWidth <= 1280) {
         ctx.canvas.width = 400;
         ctx.canvas.height = 400;
@@ -988,7 +1097,10 @@ import bigStar from "../../assets/Wheel/big-star.png";
 
         //Ahora tocará hacer dos verificaciones
         // 1. Primera vez que el usuario ha intentado girar la ruleta -> Lanzar popup de Iniciar Sesion con Google
-        if (googleCredentials.children.length == 0) {
+        if (
+            googleCredentials.children.length == 0 ||
+            localStorage.getItem(WHEEL_FLOW_RESTART_KEY) === "true"
+        ) {
             document.fonts.ready.then(() => {
                 drawWheel();
             });

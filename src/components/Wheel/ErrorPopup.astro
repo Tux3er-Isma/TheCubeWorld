@@ -15,10 +15,16 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource/poppins/900.css";
 import Star from "../../assets/Wheel/star.png";
+
+const errorReviewLinks = {
+    DAY: "https://maps.app.goo.gl/thE1gnR4mmZEnYzs9",
+    FUSION: "https://maps.app.goo.gl/EJFtdtZgTqdnXWpz6",
+    "DE LA FONT": "https://maps.app.goo.gl/HGGgru3QdDsf3XfX7",
+};
 ---
 
 <div class="popup">
-    <i class="fa-solid fa-x popup__close" id="popup__close--2"></i>
+    <i class="fa-solid fa-arrow-left popup__back" id="popup__back--2"></i>
     <header class="popup__header">
         <h1 class="popup__header__title">¡ESPERA!</h1>
         <p class="popup__header__txt">
@@ -49,7 +55,7 @@ import Star from "../../assets/Wheel/star.png";
             class="popup__interactive-container__btn-container popup__interactive-container__btn-container--2"
         >
             <p class="popup__interactive-container__btn-container__id">2</p>
-            <a href="/select"
+            <a href="/select" id="error__review-link" target="_blank"
                 ><button
                     type="button"
                     class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--2"
@@ -69,13 +75,6 @@ import Star from "../../assets/Wheel/star.png";
             <p class="popup__interactive-container__btn-container__tick popup__interactive-container__btn-container__tick--2">✅</p>
         </div>
     </div>
-    <div class="popup-credentials">
-        {
-            session?.user?.name && (
-                <p class="popup-credentials__name">{session.user.name}</p>
-            )
-        }
-    </div>
 </div>
 
 <style lang="scss">
@@ -92,11 +91,11 @@ import Star from "../../assets/Wheel/star.png";
         align-items: center;
         justify-content: space-evenly;
 
-        &__close {
+        &__back {
             position: absolute;
             font-weight: 600;
             font-size: 23px;
-            right: 30px;
+            left: 30px;
             top: 20px;
             color: #fff;
             border-radius: 50%;
@@ -222,12 +221,14 @@ import Star from "../../assets/Wheel/star.png";
     }
 </style>
 
-<script is:inline>
-    const popup2 = document.querySelector(".popup-error-container");
-    const close2 = document.getElementById("popup__close--2");
+<script is:inline define:vars={{ errorReviewLinks }}>
+    (() => {
+        const reviewLink = document.getElementById("error__review-link");
+        if (!reviewLink) return;
 
-    close2.addEventListener("click", () => {
-        popup2.style.animation = "revert-popup 1s forwards";
-        popup2.style.zIndex = "-1";
-    });
+        const restaurant = localStorage.getItem("wheelRestaurant");
+        if (errorReviewLinks[restaurant]) {
+            reviewLink.href = errorReviewLinks[restaurant];
+        }
+    })();
 </script>

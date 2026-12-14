@@ -932,24 +932,6 @@ import "@fontsource-variable/antonio";
 			return;
 		}
 
-		const [yearStr, monthStr, dayStr] = dateInput.value.split("-");
-		const year = parseInt(yearStr, 10);
-		const month = parseInt(monthStr, 10);
-		const day = parseInt(dayStr, 10);
-
-		const dateObj = new Date(year, month - 1, day);
-		const dayOfWeek = dateObj.getDay(); // 0 = Dom, 1 = Lun, 2 = Mar, 3 = Mié, 4 = Jue, 5 = Vie, 6 = Sáb
-
-		const isTuesdayOrWednesday = dayOfWeek === 2 || dayOfWeek === 3;
-		const isSep22 = month === 9 && day === 22;
-
-		if (isTuesdayOrWednesday && !isSep22) {
-			showErrorMsg("Lo sentimos, los restaurantes están cerrados los martes y miércoles.");
-			dateInput.value = "";
-			hourSelect.innerHTML = `<option value="" disabled selected>Seleccione una fecha antes</option>`;
-			return;
-		}
-
 		const validHours = getValidHours(dateInput.value);
 		if (validHours.length === 0) {
 			showErrorMsg("Lo sentimos, no hay horas disponibles para el día de hoy.");
@@ -1007,20 +989,6 @@ import "@fontsource-variable/antonio";
 		if (isValid && dateValue === "") {
 			showErrorMsg("Debe seleccionar una fecha.");
 			isValid = false;
-		} else if (isValid) {
-			const [yearStr, monthStr, dayStr] = dateValue.split("-");
-			const year = parseInt(yearStr, 10);
-			const month = parseInt(monthStr, 10);
-			const day = parseInt(dayStr, 10);
-			const dateObj = new Date(year, month - 1, day);
-			const dayOfWeek = dateObj.getDay();
-			const isTuesdayOrWednesday = dayOfWeek === 2 || dayOfWeek === 3;
-			const isSep22 = month === 9 && day === 22;
-
-			if (isTuesdayOrWednesday && !isSep22) {
-				showErrorMsg("Lo sentimos, los restaurantes están cerrados los martes y miércoles.");
-				isValid = false;
-			}
 		}
 
 		if (isValid && timeValue === "") {

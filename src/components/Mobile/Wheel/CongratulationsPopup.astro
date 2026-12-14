@@ -18,6 +18,7 @@ import Star from "../../../assets/Wheel/star.png";
 ---
 
 <div class="popup">
+    <i class="fa-solid fa-arrow-left popup__back" id="m-popup__back--3"></i>
     <header class="popup__header">
         <h1 class="popup__header__title">¡FELICIDADES!</h1>
         <p class="popup__header__txt">
@@ -85,7 +86,7 @@ import Star from "../../../assets/Wheel/star.png";
 <style lang="scss">
     .popup {
         width: 350px;
-        height: 415px;
+        height: 475px;
         position: absolute;
         border: 9px solid #603b2a;
         border-radius: 56px;
@@ -95,12 +96,30 @@ import Star from "../../../assets/Wheel/star.png";
         flex-direction: column;
         align-items: center;
         justify-content: space-evenly;
-        
+
+        &__back {
+            position: absolute;
+            font-weight: 600;
+            font-size: 23px;
+            left: 10px;
+            top: 20px;
+            color: #fff;
+            border-radius: 50%;
+            background-color: #603b2a;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
         &__header {
             display: flex;
             flex-direction: column;
             align-items: center;
             color: #603b2a;
+            padding-top: 55px;
 
             &__title {
                 font-family: "Bebas Neue", sans-serif;
@@ -121,7 +140,6 @@ import Star from "../../../assets/Wheel/star.png";
         }
 
         &__interactive-container {
-            margin-top: 10px;
             display: flex;
             flex-direction: column;
             align-items: flex-end;

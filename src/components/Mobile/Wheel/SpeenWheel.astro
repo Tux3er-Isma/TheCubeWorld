@@ -6,6 +6,7 @@ import CongratulationsPopup from "./CongratulationsPopup.astro";
 import TimePopup from "./TimePopup.astro";
 import WinnerPopup from "./WinnerPopup.astro";
 import LostPopup from "./LostPopup.astro";
+import RestaurantPopup from "./RestaurantPopup.astro";
 import ImageLoader from "../../Loaders/ImgLoader.astro";
 
 //Fonts
@@ -105,6 +106,9 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
                 </div>
             </div>
         </div>
+    </div>
+    <div class="m-popup-restaurant-container">
+        <RestaurantPopup />
     </div>
     <div class="m-popup-container">
         <Popup />
@@ -370,6 +374,14 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
     .m-fa-arrows-rotate {
         font-size: 34px;
         color: #fff;
+    }
+
+    .m-popup-restaurant-container {
+        opacity: 0;
+        position: absolute;
+        width: 350px;
+        height: 650px;
+        z-index: -1;
     }
 
     .m-popup-container {
@@ -913,6 +925,99 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
     let mGoogleSheetsData = [];
     let mGoogleSheetsSpinned = false;
 
+    // Selección del restaurante (se pide en el primer clic sobre la ruleta)
+    const mRestaurantPopup = document.querySelector(
+        ".m-popup-restaurant-container",
+    );
+    const mRestaurantButtons = document.querySelectorAll(
+        "#m-popup--restaurant [data-restaurant]",
+    );
+    const mWheelRestaurantKey = "wheelRestaurant";
+    const mWheelFlowRestartKey = "wheelFlowRestart";
+
+    const mGetWheelRestaurant = () =>
+        localStorage.getItem(mWheelRestaurantKey);
+
+    mRestaurantButtons.forEach((mButton) => {
+        mButton.addEventListener("click", () => {
+            localStorage.setItem(
+                mWheelRestaurantKey,
+                mButton.dataset.restaurant,
+            );
+            // Elegir restaurante (incluso el mismo) reinicia el flujo al paso 1
+            localStorage.setItem(mWheelFlowRestartKey, "true");
+            const mSelectedRestaurantText = document.getElementById(
+                "m-popup__selected-restaurant",
+            );
+            if (mSelectedRestaurantText) {
+                mSelectedRestaurantText.textContent = mButton.textContent.trim();
+            }
+            mRestaurantPopup.style.animation = "m-revert-popup 1s forwards";
+            mRestaurantPopup.style.zIndex = "-1";
+            // Reanudar el flujo normal del clic en la ruleta
+            mSpin.click();
+        });
+    });
+
+    // Botón de cerrar el popup de restaurante
+    const mRestaurantCloseBtn = document.getElementById(
+        "m-popup__close--restaurant",
+    );
+    if (mRestaurantCloseBtn) {
+        mRestaurantCloseBtn.addEventListener("click", () => {
+            mRestaurantPopup.style.animation = "m-revert-popup 1s forwards";
+            mRestaurantPopup.style.zIndex = "-1";
+        });
+    }
+
+    // Botón de retroceso (login, error y felicidades): volver a elegir restaurante
+    const mBackToRestaurant = () => {
+        localStorage.removeItem(mWheelRestaurantKey);
+        localStorage.setItem(mWheelFlowRestartKey, "true");
+        const mSelectedRestaurantText = document.getElementById(
+            "m-popup__selected-restaurant",
+        );
+        if (mSelectedRestaurantText) {
+            mSelectedRestaurantText.textContent = "";
+        }
+        [mPopup, mErrorPopup, mCongratulationsPopup].forEach((el) => {
+            el.style.animation = "m-revert-popup 1s forwards";
+            el.style.zIndex = "-1";
+        });
+        mRestaurantPopup.style.animation = "m-popup 1s forwards";
+        mRestaurantPopup.style.zIndex = "2";
+    };
+
+    ["m-popup__back--1", "m-popup__back--2", "m-popup__back--3"].forEach(
+        (id) => {
+            document
+                .getElementById(id)
+                ?.addEventListener("click", mBackToRestaurant);
+        },
+    );
+
+    mSpin.addEventListener(
+        "click",
+        (mEvent) => {
+            if (localStorage.getItem(mWheelFlowRestartKey) === "true") {
+                mEvent.stopImmediatePropagation();
+                localStorage.removeItem(mWheelFlowRestartKey);
+                mPopup.style.animation = "m-popup 1s forwards";
+                mPopup.style.zIndex = "2";
+                return;
+            }
+
+            if (mGetWheelRestaurant()) {
+                return;
+            }
+
+            mEvent.stopImmediatePropagation();
+            mRestaurantPopup.style.animation = "m-popup 1s forwards";
+            mRestaurantPopup.style.zIndex = "2";
+        },
+        true,
+    );
+
     const mDia = mCtx.canvas.width;
     const mRad = mDia / 2;
     const mPI = Math.PI;
@@ -1170,7 +1275,10 @@ import Leaf2 from "../../../assets/Wheel/leaf-2.png";
         // Cargar los datos de Google Sheets al inicio
         mGoogleSheetsData = await mGetInitialData();
 
-        if (mGoogleCredentials.children.length == 0) {
+        if (
+            mGoogleCredentials.children.length == 0 ||
+            localStorage.getItem(mWheelFlowRestartKey) === "true"
+        ) {
             mDrawWheel();
             mSpin.addEventListener("click", () => {
                 mPopup.style.animation = "m-popup 1s forwards";

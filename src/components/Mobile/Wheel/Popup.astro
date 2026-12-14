@@ -15,10 +15,22 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource/poppins/900.css";
 import Star from "../../../assets/Wheel/star.png";
+
+const mPopupReviewLinks = {
+    DAY: "https://maps.app.goo.gl/thE1gnR4mmZEnYzs9",
+    FUSION: "https://maps.app.goo.gl/EJFtdtZgTqdnXWpz6",
+    "DE LA FONT": "https://maps.app.goo.gl/HGGgru3QdDsf3XfX7",
+};
+
+const mPopupRestaurantNames = {
+    DAY: "The Cube Day",
+    FUSION: "The Cube Fusion",
+    "DE LA FONT": "The Cube De La Font",
+};
 ---
 
 <div class="popup" id="popup--1">
-    <i class="fa-solid fa-x popup__close" id="m-popup__close--1"></i>
+    <i class="fa-solid fa-arrow-left popup__back" id="m-popup__back--1"></i>
     <header class="popup__header">
         <h1 class="popup__header__title">¡ESPERA!</h1>
         <p class="popup__header__txt">
@@ -49,9 +61,10 @@ import Star from "../../../assets/Wheel/star.png";
         </div>
         <div class="popup__interactive-container__btn-container popup__interactive-container__btn-container--2">
             <p class="popup__interactive-container__btn-container__id">2</p>
-            <a title="Inicia sesión antes"
+            <a id="m-popup__review-link" title={session ? "Poner reseña" : "Inicia sesión antes"}
                 ><button
                     type="button"
+                    data-logged-in={session ? "true" : "false"}
                     class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--2"
                 >
                     <img
@@ -68,13 +81,7 @@ import Star from "../../../assets/Wheel/star.png";
             >
         </div>
     </div>
-    <div class="popup-credentials">
-        {
-            session?.user?.name && (
-                <p class="popup-credentials__name">{session.user.name}</p>
-            )
-        }
-    </div>
+    <p class="popup__restaurant-selected" id="m-popup__selected-restaurant"></p>
 </div>
 
 <style lang="scss">
@@ -91,11 +98,11 @@ import Star from "../../../assets/Wheel/star.png";
         align-items: center;
         justify-content: space-evenly;
 
-        &__close{
+        &__back {
             position: absolute;
             font-weight: 600;
             font-size: 23px;
-            right: 10px;
+            left: 10px;
             top: 20px;
             color: #fff;
             border-radius: 50%;
@@ -106,6 +113,18 @@ import Star from "../../../assets/Wheel/star.png";
             justify-content: center;
             align-items: center;
             cursor: pointer;
+        }
+
+        &__restaurant-selected {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #7b4902;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         &__header {
@@ -187,7 +206,6 @@ import Star from "../../../assets/Wheel/star.png";
                         width: 210px;
                         cursor: not-allowed;
 
-
                         &__txt {
                             color: #ff9500;
                         }
@@ -197,18 +215,41 @@ import Star from "../../../assets/Wheel/star.png";
                             height: 35px;
                         }
                     }
+
+                    &--2[data-logged-in="true"] {
+                        cursor: pointer;
+
+                        .popup__interactive-container__btn-container__btn__txt {
+                            color: #7b4902;
+                        }
+                    }
                 }
             }
         }
     }
 </style>
 
-<script is:inline>
-    const mPopup1 = document.querySelector('.m-popup-container');
-    const mClose1 = document.querySelector("#m-popup__close--1")
+<script is:inline define:vars={{ mPopupReviewLinks, mPopupRestaurantNames }}>
+    (() => {
+        const mRestaurant = localStorage.getItem("wheelRestaurant");
 
-    mClose1.addEventListener('click', () =>{
-        mPopup1.style.animation = "m-revert-popup 1s forwards";
-        mPopup1.style.zIndex = "-1";
-    })
+        const mSelectedRestaurant = document.getElementById(
+            "m-popup__selected-restaurant",
+        );
+        if (mSelectedRestaurant) {
+            mSelectedRestaurant.textContent = mPopupRestaurantNames[mRestaurant]
+                ? mPopupRestaurantNames[mRestaurant]
+                : "";
+        }
+
+        const mReviewLink = document.getElementById("m-popup__review-link");
+        const mReviewBtn = document.querySelector(
+            '#m-popup__review-link [data-logged-in="true"]',
+        );
+        if (!mReviewLink || !mReviewBtn) return;
+
+        if (mPopupReviewLinks[mRestaurant]) {
+            mReviewLink.href = mPopupReviewLinks[mRestaurant];
+        }
+    })();
 </script>

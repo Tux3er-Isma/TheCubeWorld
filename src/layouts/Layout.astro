@@ -79,6 +79,7 @@ import Logo from "../assets/Restaurants/r-3/sticker-3.png";
 		/>
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"
 		></script>
+		<slot name="head" />
 	</head>
 	<body>
 		<slot />
@@ -215,7 +216,7 @@ import Logo from "../assets/Restaurants/r-3/sticker-3.png";
 
 	const scrollHandler = function (e) {
 		const width = window.innerWidth;
-		if (width <= 954) return;
+		if (width <= 954 || window.__homeDisableHorizontalWheel) return;
 
 		e.preventDefault();
 

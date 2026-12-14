@@ -1,0 +1,163 @@
+---
+import "@fontsource/bebas-neue";
+import "@fontsource/abel";
+import "@fontsource/poppins/500.css";
+import DayLogo from "../../assets/Restaurants/r-1/sticker-1.png";
+import FusionLogo from "../../assets/Restaurants/r-2/sticker-2.png";
+import FontLogo from "../../assets/Restaurants/r-3/sticker-3.png";
+---
+
+<div class="popup" id="popup--restaurant">
+    <i class="fa-solid fa-x popup__close" id="popup__close--restaurant"></i>
+    <header class="popup__header">
+        <h1 class="popup__header__title">¿DÓNDE JUEGAS?</h1>
+        <p class="popup__header__txt">
+            Selecciona el restaurante donde quieres canjear tu premio.
+        </p>
+    </header>
+    <div class="popup__restaurant-list">
+        <button
+            type="button"
+            class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--restaurant"
+            data-restaurant="DAY"
+        >
+            <img
+                src={DayLogo.src}
+                alt="The Cube Day"
+                class="popup__interactive-container__btn-container__btn__icon"
+            />
+            <p class="popup__interactive-container__btn-container__btn__txt">
+                The Cube Day
+            </p>
+        </button>
+        <button
+            type="button"
+            class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--restaurant"
+            data-restaurant="FUSION"
+        >
+            <img
+                src={FusionLogo.src}
+                alt="The Cube Fusion"
+                class="popup__interactive-container__btn-container__btn__icon"
+            />
+            <p class="popup__interactive-container__btn-container__btn__txt">
+                The Cube Fusion
+            </p>
+        </button>
+        <button
+            type="button"
+            class="popup__interactive-container__btn-container__btn popup__interactive-container__btn-container__btn--restaurant"
+            data-restaurant="DE LA FONT"
+        >
+            <img
+                src={FontLogo.src}
+                alt="The Cube De La Font"
+                class="popup__interactive-container__btn-container__btn__icon"
+            />
+            <p class="popup__interactive-container__btn-container__btn__txt">
+                The Cube De La Font
+            </p>
+        </button>
+    </div>
+</div>
+
+<style lang="scss">
+    .popup {
+        width: 505.87px;
+        height: 480px;
+        position: absolute;
+        border: 9px solid #603b2a;
+        border-radius: 56px;
+        z-index: 2;
+        background-color: #fafafa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+
+        &__close {
+            position: absolute;
+            font-weight: 600;
+            font-size: 23px;
+            right: 30px;
+            top: 20px;
+            color: #fff;
+            border-radius: 50%;
+            background-color: #603b2a;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #603b2a;
+            padding: 0 30px;
+
+            &__title {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 64px;
+                line-height: 1;
+                text-align: center;
+            }
+
+            &__txt {
+                font-family: "Abel", sans-serif;
+                font-weight: 100;
+                font-size: 20px;
+                text-align: center;
+            }
+        }
+
+        &__restaurant-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        &__interactive-container {
+            &__btn-container {
+                &__btn {
+                    background-color: #fff;
+                    border: 3px solid #7b4902;
+                    border-radius: 39.5px;
+                    width: 318px;
+                    height: 57px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-around;
+                    font-size: 19px;
+                    color: #7b4902;
+                    font-family: "Poppins", sans-serif;
+                    cursor: pointer;
+
+                    &__icon {
+                        margin-left: 10px;
+                        width: 40px;
+                        height: 40px;
+                        object-fit: contain;
+                    }
+
+                    &__txt {
+                        font-family: "Poppins", sans-serif;
+                        font-size: 18.75px;
+                        font-weight: 500;
+                        margin-right: 10px;
+                    }
+
+                    &--restaurant {
+                        justify-content: flex-start;
+                        gap: 18px;
+                        padding: 0 26px;
+                    }
+                }
+            }
+        }
+    }
+</style>
